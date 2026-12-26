@@ -2,10 +2,12 @@
 # Logged, precheck-only M.I.B. individual-script launcher.
 SD=/net/mmx/fs/sda0
 V3="$SD/mod/neoui/v3"
-LOGDIR="$V3/logs"
+LOGDIR="$V3"
 SCRIPT="$V3/baseline_precheck.sh"
-if ! mkdir -p "$LOGDIR"; then
-    echo 'PRECHECK_LOG_FAILED=cannot create SD log directory; no vehicle files were accessed'
+if [ ! -d "$LOGDIR" ]; then
+    echo 'PRECHECK_LOG_FAILED=SD package directory is missing; no vehicle files were accessed'
+    echo "PRECHECK_LOG_PATH=$LOGDIR"
+    echo 'PRECHECK_LOG_HINT=copy the package directory to SD as mod/neoui/v3'
     exit 1
 fi
 N=1
