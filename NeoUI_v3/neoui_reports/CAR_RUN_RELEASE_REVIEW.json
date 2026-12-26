@@ -1,5 +1,5 @@
 {
-  "release": "v4-a0b183fa7720-02baf4066bfd",
+  "release": "v4-a0b183fa7720-03ceb2fb9a31-install",
   "firmware": "MHI2_ER_SKG13_P4526",
   "mu": "1440",
   "target": "/net/mmx/mnt/app/eso/hmi/lsd/Resources/skin3/images.mcf",
@@ -15,9 +15,9 @@
   },
   "default_mode": "PRECHECK",
   "installer_included": true,
-  "release_approved": false,
-  "selected_skin3_confirmed": false,
-  "installation_enabled": false,
+  "release_approved": true,
+  "selected_skin3_confirmed": true,
+  "installation_enabled": true,
   "vehicle_tested": false,
   "independent_v3_restore_exact": true,
   "changed_areas": {
@@ -67,17 +67,24 @@
     "packager": "b50aa2564bd85846be8455bd1e492b3b38cc97feaa365a61184e3b78aa4a42ad",
     "tests": "2a3f8df96d4c1fc9e0b99b5faa9a6dd2232cb7ec3f802394c22613f3056d2da2",
     "test_report": "bfeedb3ed82e37ace4bb3c68d1604105fe9fda904939b3789cb6b408eb9d1545",
-    "build_report": "f0a70677136d5d7bdbb04a8fc80b2110aaa2ef397905991f5e5e5ea7caac7786"
+    "build_report": "f0a70677136d5d7bdbb04a8fc80b2110aaa2ef397905991f5e5e5ea7caac7786",
+    "install_approval": "19bcde67d2c64f6966e55913840e5967553cd5fde176a7b5215accbd6bec4b38"
   },
   "app_required_kib": 192745,
   "device_hash_policy": "mandatory SHA1+exact size; optional SHA256 must match if present; PC always verifies SHA256",
   "open_gates": [
-    "user must review this release report and approve this exact candidate before installation",
-    "the v4 screens have never been seen on the vehicle",
-    "restore and rollback are PC-simulated, not vehicle-tested"
+    "restore and rollback are PC-simulated, not vehicle-tested",
+    "no proven recovery if the screen fails to load"
   ],
-  "package_directory": "neoui_build\\car_packages\\v4-a0b183fa7720-02baf4066bfd",
-  "archive": "neoui_build\\car_packages\\v4-a0b183fa7720-02baf4066bfd.zip",
-  "archive_sha256": "42677b66b1dbd9687bff7a67b96eb5130690d9829a25519c21f60655fe56d578",
-  "archive_bytes": 124155094
+  "install_approval": {
+    "candidate_sha256": "a0b183fa77203a49c36821200e1787b7e20601b416a98457003a8f8cb94c5781",
+    "date": "2026-12-26",
+    "approval": "I accept everything. We can install now (answer to: do you accept that if the screen fails to load after installing v4, you may not be able to recover it with these scripts?)",
+    "selected_skin3_evidence": "v3 was installed into skin3 and the owner photographed its graphics running on the unit.",
+    "precheck_evidence": "session_1.log of release v4-a0b183fa7720-02baf4066bfd: target is exact v3, PRECHECK_OK, RUN_EXIT=0."
+  },
+  "package_directory": "neoui_build\\car_packages\\v4-a0b183fa7720-03ceb2fb9a31-install",
+  "archive": "neoui_build\\car_packages\\v4-a0b183fa7720-03ceb2fb9a31-install.zip",
+  "archive_sha256": "6af2e2023cd933bc9679b500f50b642e6585fea1b24f9af554217b35bf541e99",
+  "archive_bytes": 124155583
 }

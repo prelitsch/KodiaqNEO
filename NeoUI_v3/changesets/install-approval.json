@@ -1,7 +1,7 @@
 {
-  "candidate_sha256": "a29276762ef1eb23939f82a9fe62c15e24e9b885a555daf63f16cac2ffbd2db1",
+  "candidate_sha256": "a0b183fa77203a49c36821200e1787b7e20601b416a98457003a8f8cb94c5781",
   "date": "2026-12-26",
-  "approval": "I accept that if the screen fails to load after the install, I may not be able to recover it with these scripts.",
-  "selected_skin3_evidence": "Owner photo of MENU with Radio held: cyan pressed line, which only the installed v2 skin3 record has.",
-  "precheck_evidence": "Owner photos of the car console, release v3-a29276762ef1-9f23d8aab687: PRECHECK_OK, RUN_EXIT=0."
+  "approval": "I accept everything. We can install now (answer to: do you accept that if the screen fails to load after installing v4, you may not be able to recover it with these scripts?)",
+  "selected_skin3_evidence": "v3 was installed into skin3 and the owner photographed its graphics running on the unit.",
+  "precheck_evidence": "session_1.log of release v4-a0b183fa7720-02baf4066bfd: target is exact v3, PRECHECK_OK, RUN_EXIT=0."
 }
