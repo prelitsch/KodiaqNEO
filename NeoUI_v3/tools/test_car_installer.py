@@ -144,14 +144,14 @@ class CarInstallerTests(unittest.TestCase):
         base=PROJECT/'neoui_workspace/installer_tests'; base.mkdir(parents=True,exist_ok=True)
         self.temp=tempfile.TemporaryDirectory(prefix='fixture-',dir=base)
         self.root=Path(self.temp.name); self.app=self.root/'net/mmx/mnt/app'; self.sd=self.root/'net/mmx/fs/sda0'
-        self.v3=self.sd/'mod/neoui/v3'; self.skin=self.app/'eso/hmi/lsd/Resources/skin3'; self.img=self.skin/'images.mcf'
-        self.old=b'SYNTHETIC_KNOWN_V2'; self.new=b'SYNTHETIC_KNOWN_V3'; self.v1=b'SYNTHETIC_V1'; self.mib=b'SYNTHETIC_MIB'
-        self.paths=dict(APP=self.app,SD=self.sd,V3=self.v3,SKIN=self.skin,IMG=self.img,PC=self.app/'eso/bin/apps/pc',
-                        PAYLOAD=self.v3/'payloads/NeoUI_v3_skin3.mcf',REF_V2=self.v3/'references/v2.mcf',REF_V1=self.v3/'references/v1.mcf',REF_MIB=self.v3/'references/mib.mcf',
-                        SD_BACKUP=self.v3/'backups/skin3_live_v2_before_v3.mcf',SD_ATTR=self.v3/'backups/skin3_live_v2_before_v3.attrs',
-                        SD_V3_BACKUP=self.v3/'backups/skin3_live_v3_before_restore.mcf',DEV_BACKUP=Path(str(self.img)+'.neoui-v2-before-v3'),
-                        STAGE=Path(str(self.img)+'.neoui-v3-stage'),RESTORE_STAGE=Path(str(self.img)+'.neoui-v2-restore-stage'))
-        for name,data in [('IMG',self.old),('PAYLOAD',self.new),('REF_V2',self.old),('REF_V1',self.v1),('REF_MIB',self.mib)]:
+        self.v4=self.sd/'mod/neoui/v4'; self.skin=self.app/'eso/hmi/lsd/Resources/skin3'; self.img=self.skin/'images.mcf'
+        self.old=b'SYNTHETIC_KNOWN_V3'; self.new=b'SYNTHETIC_KNOWN_V4'; self.v2=b'SYNTHETIC_V2'; self.mib=b'SYNTHETIC_MIB'
+        self.paths=dict(APP=self.app,SD=self.sd,V4=self.v4,SKIN=self.skin,IMG=self.img,PC=self.app/'eso/bin/apps/pc',
+                        PAYLOAD=self.v4/'payloads/NeoUI_v4_skin3.mcf',REF_V3=self.v4/'references/v3.mcf',REF_V2=self.v4/'references/v2.mcf',REF_MIB=self.v4/'references/mib.mcf',
+                        SD_BACKUP=self.v4/'backups/skin3_live_v3_before_v4.mcf',SD_ATTR=self.v4/'backups/skin3_live_v3_before_v4.attrs',
+                        SD_V4_BACKUP=self.v4/'backups/skin3_live_v4_before_restore.mcf',DEV_BACKUP=Path(str(self.img)+'.neoui-v3-before-v4'),
+                        STAGE=Path(str(self.img)+'.neoui-v4-stage'),RESTORE_STAGE=Path(str(self.img)+'.neoui-v3-restore-stage'))
+        for name,data in [('IMG',self.old),('PAYLOAD',self.new),('REF_V3',self.old),('REF_V2',self.v2),('REF_MIB',self.mib)]:
             p=self.paths[name];p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(data)
         put(self.paths['PC'],'#!/bin/sh\nexit 0\n')
         self.meta={}
@@ -175,12 +175,12 @@ class CarInstallerTests(unittest.TestCase):
     def flag(self,*names):
         for name in names:(self.root/'flags'/name).touch()
 
-    def marker(self,name='INSTALL_V3_NOW'):
-        (self.v3/name).touch()
+    def marker(self,name='INSTALL_V4_NOW'):
+        (self.v4/name).touch()
 
     def run_engine(self):
         values={k:posix(v) for k,v in self.paths.items()}
-        for prefix,data in [('OLD',self.old),('NEW',self.new),('V1',self.v1),('MIB',self.mib)]:
+        for prefix,data in [('OLD',self.old),('NEW',self.new),('V2',self.v2),('MIB',self.mib)]:
             values[prefix+'_SHA']=hashlib.sha1(data).hexdigest();values[prefix+'_BYTES']=str(len(data));values[prefix+'_SHA256']=hashlib.sha256(data).hexdigest()
         values.update(IMAGES_RES_SHA=self.meta['images.res'],VIEW_SHA=self.meta['viewhandler.zip'],AMBIENCE_SHA=self.meta['ambienceColorMap.res'],INFO_SHA=self.meta['info.txt'],RELEASE_APPROVED=str(self.approved),SKIN3_CONFIRMED=str(self.skin_confirmed))
         text='#!/bin/sh\nexport PATH='+shlex.quote(posix(self.bin))+'\n'
@@ -203,7 +203,7 @@ class CarInstallerTests(unittest.TestCase):
         self.assertIn('PRECHECK_COMPLETE_NOT_INSTALL_AUTHORIZATION',r.stdout)
         self.assertEqual(before,{p.relative_to(self.app):p.read_bytes() for p in self.app.rglob('*') if p.is_file()})
 
-    def test_capacity_budget_handles_future_payload_larger_than_v2(self):
+    def test_capacity_budget_handles_future_payload_larger_than_v3(self):
         self.new=b'NEW'*7000;self.paths['PAYLOAD'].write_bytes(self.new)
         r=self.run_engine();self.assertEqual(r.returncode,0,r.stdout)
         expected=(len(self.old)+1023)//1024+2*((len(self.new)+1023)//1024)+102400
@@ -214,10 +214,10 @@ class CarInstallerTests(unittest.TestCase):
         self.marker();r=self.run_engine();self.assertEqual(r.returncode,0,r.stdout);self.assertEqual(self.img.read_bytes(),self.new)
         self.assertEqual(self.paths['SD_BACKUP'].read_bytes(),self.old);self.assertEqual(self.paths['DEV_BACKUP'].read_bytes(),self.old)
         self.assertEqual(self.paths['SD_ATTR'].read_text().strip(),'640 0 0')
-        r=self.run_engine();self.assertNotEqual(r.returncode,0,r.stdout);self.assertIn('requires exact v2',r.stdout)
-        (self.v3/'INSTALL_V3_NOW').unlink();self.marker('RESTORE_V2')
+        r=self.run_engine();self.assertNotEqual(r.returncode,0,r.stdout);self.assertIn('requires exact v3',r.stdout)
+        (self.v4/'INSTALL_V4_NOW').unlink();self.marker('RESTORE_V3')
         r=self.run_engine();self.assertEqual(r.returncode,0,r.stdout);self.assertEqual(self.img.read_bytes(),self.old)
-        self.assertEqual(self.paths['SD_V3_BACKUP'].read_bytes(),self.new)
+        self.assertEqual(self.paths['SD_V4_BACKUP'].read_bytes(),self.new)
 
     def foreign_stage_owner(self):
         (self.root/'meta'/(self.paths['STAGE'].name+'.owner')).write_text('5 5\n')
@@ -248,7 +248,7 @@ class CarInstallerTests(unittest.TestCase):
         for scenario in ['conflict','diagnostic','stage','restore_stage','sd_partial']:
             with self.subTest(scenario=scenario):
                 self.reset();self.marker()
-                if scenario=='conflict':self.marker('RESTORE_V2')
+                if scenario=='conflict':self.marker('RESTORE_V3')
                 elif scenario=='diagnostic':self.marker('DIAGNOSTIC_ONLY')
                 else:
                     p={'stage':self.paths['STAGE'],'restore_stage':self.paths['RESTORE_STAGE'],'sd_partial':Path(str(self.paths['SD_BACKUP'])+'.partial')}[scenario]
@@ -306,17 +306,17 @@ class CarInstallerTests(unittest.TestCase):
     def real_runner(self, unlocked=False):
         values={k:posix(v) for k,v in self.paths.items()}
         text=(SOURCE/'run.sh.in').read_text(encoding='utf-8')
-        core=self.v3/'installer_core.sh';core.write_bytes((SOURCE/'installer_core.sh').read_bytes())
-        for prefix,data in [('OLD',self.old),('NEW',self.new),('V1',self.v1),('MIB',self.mib)]:
+        core=self.v4/'installer_core.sh';core.write_bytes((SOURCE/'installer_core.sh').read_bytes())
+        for prefix,data in [('OLD',self.old),('NEW',self.new),('V2',self.v2),('MIB',self.mib)]:
             for suffix,value in [('SHA',hashlib.sha1(data).hexdigest()),('BYTES',str(len(data))),('SHA256',hashlib.sha256(data).hexdigest())]:
                 text=text.replace(f'@{prefix}_{suffix}@',value)
         for token,name in [('IMAGES_RES_SHA','images.res'),('VIEW_SHA','viewhandler.zip'),('AMBIENCE_SHA','ambienceColorMap.res'),('INFO_SHA','info.txt')]:
             text=text.replace(f'@{token}@',self.meta[name])
         text=text.replace('@CORE_SHA@',hashlib.sha1(core.read_bytes()).hexdigest()).replace('@RELEASE_ID@','fixture')
         self.assertNotRegex(text,r'@[A-Z0-9_]+@')
-        for name,source in [('payloads/NeoUI_v3_skin3.mcf','PAYLOAD'),('references/skin3_v2_payload_reference.mcf','REF_V2'),
-                            ('references/skin3_v1_backup_before_v2.mcf','REF_V1'),('references/skin3_MIB_pre_NeoUI_backup.mcf','REF_MIB')]:
-            target=self.v3/name;target.write_bytes(self.paths[source].read_bytes())
+        for name,source in [('payloads/NeoUI_v4_skin3.mcf','PAYLOAD'),('references/skin3_v3_payload_reference.mcf','REF_V3'),
+                            ('references/skin3_v2_payload_reference.mcf','REF_V2'),('references/skin3_MIB_pre_NeoUI_backup.mcf','REF_MIB')]:
+            target=self.v4/name;target.write_bytes(self.paths[source].read_bytes())
         # Only device locations are redirected; every relative path comes from the template.
         for line,value in [('SD=/net/mmx/fs/sda0','SD='+shlex.quote(values['SD'])),('APP=/net/mmx/mnt/app','APP='+shlex.quote(values['APP'])),
                            ('SHA=/net/rcc/usr/bin/sha1sum','SHA='+shlex.quote(values['SHA']))]:
@@ -325,7 +325,7 @@ class CarInstallerTests(unittest.TestCase):
         if unlocked:
             import package_car_run
             text=package_car_run.unlock_runner(text)
-        run=self.v3/'run.sh';put(run,text)
+        run=self.v4/'run.sh';put(run,text)
         self.env.update({k:values[k] for k in ['SD','APP','IMG','PAYLOAD','STAGE','RESTORE_STAGE','DEV_BACKUP','SD_BACKUP']})
         return lambda:subprocess.run([SHELL,posix(run)],env=self.env,text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=45)
 
@@ -333,7 +333,7 @@ class CarInstallerTests(unittest.TestCase):
         call=self.real_runner(unlocked=True)
         r=call();self.assertEqual(r.returncode,0,r.stdout);self.assertEqual(self.img.read_bytes(),self.old)
         self.marker();r=call();self.assertEqual(r.returncode,0,r.stdout);self.assertIn('INSTALL_COMPLETED',r.stdout);self.assertEqual(self.img.read_bytes(),self.new)
-        (self.v3/'INSTALL_V3_NOW').unlink();self.marker('RESTORE_V2')
+        (self.v4/'INSTALL_V4_NOW').unlink();self.marker('RESTORE_V3')
         r=call();self.assertEqual(r.returncode,0,r.stdout);self.assertEqual(self.img.read_bytes(),self.old)
 
     def test_approval_covers_only_the_exact_candidate(self):
@@ -363,9 +363,9 @@ class CarInstallerTests(unittest.TestCase):
         self.assertNotEqual(r.returncode,0,r.stdout);self.assertEqual(self.img.read_bytes(),self.new)
         self.assertIn('INSTALL_BYTES_VERIFIED_BUT_REMOUNT_FAILED',r.stdout)
 
-    def test_restore_postwrite_failure_rolls_back_v3(self):
+    def test_restore_postwrite_failure_rolls_back_v4(self):
         self.marker();r=self.run_engine();self.assertEqual(r.returncode,0,r.stdout)
-        (self.v3/'INSTALL_V3_NOW').unlink();self.marker('RESTORE_V2');self.flag('rename_corrupt')
+        (self.v4/'INSTALL_V4_NOW').unlink();self.marker('RESTORE_V3');self.flag('rename_corrupt')
         r=self.run_engine();self.assertNotEqual(r.returncode,0,r.stdout);self.assertEqual(self.img.read_bytes(),self.new,r.stdout)
         self.assertIn('ROLLBACK_VERIFIED=',r.stdout)
 
@@ -379,45 +379,45 @@ class CarInstallerTests(unittest.TestCase):
     def run_launcher(self, extra=''):
         script=(SOURCE/'command.sh').read_text().replace('SD=/net/mmx/fs/sda0','SD='+shlex.quote(posix(self.sd)))
         script=script.replace('#!/bin/sh\n','#!/bin/sh\nexport PATH='+shlex.quote(posix(self.bin))+'\n',1)
-        run=self.v3/'run.sh'
+        run=self.v4/'run.sh'
         expected=hashlib.sha1(run.read_bytes()).hexdigest() if run.exists() else '0'*40
         if extra=='mismatch':expected='0'*40
         script=script.replace('@RUN_SHA@',expected).replace('SHA=/net/rcc/usr/bin/sha1sum','SHA='+shlex.quote(posix(self.paths['SHA'])))
-        if extra:script=script.replace('PROBE="$V3/.log-probe-$$"','PROBE="$V3/probe_fixture"')
+        if extra:script=script.replace('PROBE="$V4/.log-probe-$$"','PROBE="$V4/probe_fixture"')
         path=self.root/'launcher.sh';put(path,script)
         env=self.env|{'PATH':posix(self.bin)}
         return subprocess.run([SHELL,posix(path)],env=env,text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=30)
 
     def test_launcher_logs_stdout_stderr_exit_and_appends_sessions(self):
-        put(self.v3/'run.sh','#!/bin/sh\necho STDOUT_SENTINEL\necho STDERR_SENTINEL >&2\nexit 7\n')
+        put(self.v4/'run.sh','#!/bin/sh\necho STDOUT_SENTINEL\necho STDERR_SENTINEL >&2\nexit 7\n')
         for n in [1,2]:
             r=self.run_launcher();self.assertEqual(r.returncode,7,r.stdout)
-            log=(self.v3/f'sessions/session_{n}.log').read_text()
+            log=(self.v4/f'sessions/session_{n}.log').read_text()
             self.assertIn('STDOUT_SENTINEL',log);self.assertIn('STDERR_SENTINEL',log);self.assertIn('LAUNCHER_CHILD_EXIT=7',log)
-        self.assertEqual((self.v3/'NeoUI_v3_result.txt').read_text().count('STDOUT_SENTINEL'),2)
+        self.assertEqual((self.v4/'NeoUI_v4_result.txt').read_text().count('STDOUT_SENTINEL'),2)
         self.assertEqual(self.img.read_bytes(),self.old)
 
     def test_launcher_setup_lock_remount_and_missing_run_failures(self):
         for kind in ['lock','sessions','remount','missing']:
             with self.subTest(kind=kind):
                 self.reset()
-                if kind=='lock':(self.v3/'.run-lock').mkdir()
+                if kind=='lock':(self.v4/'.run-lock').mkdir()
                 elif kind=='sessions':self.flag('sessions_fail')
-                elif kind=='remount':(self.v3/'probe_fixture').write_text('EXISTING');self.flag('sd_remount_fail')
+                elif kind=='remount':(self.v4/'probe_fixture').write_text('EXISTING');self.flag('sd_remount_fail')
                 r=self.run_launcher(kind if kind=='remount' else '')
                 self.assertNotEqual(r.returncode,0,r.stdout);self.assertEqual(self.img.read_bytes(),self.old)
 
     def test_launcher_rejects_mixed_package_entry(self):
-        put(self.v3/'run.sh','#!/bin/sh\necho SHOULD_NOT_EXECUTE\nexit 0\n')
+        put(self.v4/'run.sh','#!/bin/sh\necho SHOULD_NOT_EXECUTE\nexit 0\n')
         r=self.run_launcher('mismatch')
         self.assertNotEqual(r.returncode,0,r.stdout);self.assertNotIn('SHOULD_NOT_EXECUTE',r.stdout)
-        log=(self.v3/'sessions/session_1.log').read_text();self.assertIn('entry script checksum mismatch',log)
+        log=(self.v4/'sessions/session_1.log').read_text();self.assertIn('entry script checksum mismatch',log)
         self.assertEqual(self.img.read_bytes(),self.old)
 
     def test_restore_requires_live_backup_and_saved_attributes(self):
         for scenario in ['backup_missing','attrs_missing','attrs_wrong']:
             with self.subTest(scenario=scenario):
-                self.reset();self.img.write_bytes(self.new);self.marker('RESTORE_V2')
+                self.reset();self.img.write_bytes(self.new);self.marker('RESTORE_V3')
                 self.paths['SD_BACKUP'].parent.mkdir(parents=True,exist_ok=True)
                 if scenario!='backup_missing':self.paths['SD_BACKUP'].write_bytes(self.old)
                 if scenario=='attrs_wrong':self.paths['SD_ATTR'].write_text('777 0 0\n')

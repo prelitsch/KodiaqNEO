@@ -6,11 +6,11 @@
   "installed_baseline": null,
   "selected_skin": null,
   "release_ready": false,
-  "current_artifact_role": "PC-validated v2-based visual build; car-run review package includes a locked installer and default PRECHECK",
+  "current_artifact_role": "PC-validated v4 redesign on top of the installed v3 payload; car package is locked until this exact candidate is approved",
   "v2_device_evidence": "User M.I.B. screenshots confirm current skin3 SHA1 and size match v2; user confirms normal startup and MENU after reboot; selected skin index remains unconfirmed",
   "future_markers": [
-    "INSTALL_V3_NOW",
-    "RESTORE_V2"
+    "INSTALL_V4_NOW",
+    "RESTORE_V3"
   ],
   "future_install_contract": "explicit review/authorization, mutually exclusive markers, identical mandatory precheck called by install in same invocation; no automatic arming",
   "current_authorization": "offline car-package preparation and user-run precheck with SD logging; installation requires subsequent release report review and explicit authorization",
@@ -35,6 +35,11 @@
       "sha1": "28e26e2603497571663a93b303e930a2d4787f50",
       "sha256": "cfe0aabb1e67e2ea06a07ea365fc24f69e3901e0508a02e87ab8525b92dac103",
       "bytes": 32861680
+    },
+    "neoui_v3": {
+      "sha1": "98e856d0193cc31985d10eee8f5c619a177607f0",
+      "sha256": "a29276762ef1eb23939f82a9fe62c15e24e9b885a555daf63f16cac2ffbd2db1",
+      "bytes": 32600052
     }
   }
 }
