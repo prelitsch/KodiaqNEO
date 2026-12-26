@@ -5,7 +5,7 @@ emit() { echo "NeoUI_v3: $*"; }
 checkpoint() { emit "$*" && sync; }
 bad() { emit "FAILED=$*"; return 1; }
 regular() { [ -f "$1" ] && [ ! -L "$1" ]; }
-hash() {
+file_sha1() {
     HASH_LINE=$("$SHA" "$1") || return 1
     echo "$HASH_LINE" | awk 'NR==1 && length($1)==40 && $1 !~ /[^0-9a-f]/ {v=$1;ok=1} END {if(NR!=1||!ok) exit 1; print v}'
 }
@@ -15,7 +15,7 @@ size() {
 }
 verify() {
     regular "$1" || { bad "not regular or symlink: $1"; return 1; }
-    VH=$(hash "$1") || { bad "hash failed: $1 (no retry/bypass)"; return 1; }
+    VH=$(file_sha1 "$1") || { bad "hash failed: $1 (no retry/bypass)"; return 1; }
     VB=$(size "$1") || { bad "size failed: $1"; return 1; }
     [ "$VH" = "$2" ] && [ "$VB" = "$3" ] || { bad "identity mismatch: $1 SHA1=$VH BYTES=$VB"; return 1; }
 }
@@ -28,7 +28,11 @@ attrs() {
       } END {if(NR!=1||!ok)exit 1}'
 }
 set_attrs() {
-    chmod "$SAVED_MODE" "$1" && chown "$SAVED_UID:$SAVED_GID" "$1" || return 1
+    chmod "$SAVED_MODE" "$1" || return 1
+    SA=$(attrs "$1") || return 1
+    [ "$SA" = "$SAVED_ATTR" ] && return 0
+    # chown is not proven to exist on this unit; it is needed only if the owner differs.
+    chown "$SAVED_UID:$SAVED_GID" "$1" || return 1
     SA=$(attrs "$1") || return 1
     [ "$SA" = "$SAVED_ATTR" ]
 }
@@ -60,9 +64,12 @@ firmware() {
 }
 precheck() {
     checkpoint "PRECHECK_BEGIN MODE=$ACTION" || return 1
-    for C in on awk wc ls df mount cp mv rm chmod chown sync cat mkdir; do
-        command -v "$C" >/dev/null 2>&1 || { bad "missing dependency: $C"; return 1; }
+    MISSING=
+    for C in on awk wc ls df mount cp mv rm chmod sync cat mkdir; do
+        command -v "$C" >/dev/null 2>&1 || MISSING="$MISSING $C"
     done
+    [ -z "$MISSING" ] || { bad "missing dependency:$MISSING"; return 1; }
+    if command -v chown >/dev/null 2>&1; then emit 'CHOWN=available'; else emit 'CHOWN=missing'; fi
     [ -x "$SHA" ] || { bad 'SHA1 utility missing'; return 1; }
     firmware || return 1
     verify "$PAYLOAD" "$NEW_SHA" "$NEW_BYTES" || return 1
@@ -70,8 +77,9 @@ precheck() {
     verify "$REF_V1" "$V1_SHA" "$V1_BYTES" || return 1
     verify "$REF_MIB" "$MIB_SHA" "$MIB_BYTES" || return 1
     regular "$IMG" || { bad 'target missing/linked'; return 1; }
-    CURRENT_SHA=$(hash "$IMG") || { bad 'current target hash unavailable'; return 1; }
+    CURRENT_SHA=$(file_sha1 "$IMG") || { bad 'current target hash unavailable'; return 1; }
     CURRENT_BYTES=$(size "$IMG") || return 1
+    echo 'TARGET_LS_RAW:'; ls -ldn "$IMG"
     CURRENT_ATTR=$(attrs "$IMG") || { bad 'unrecognized numeric owner/mode; reject special permission bits'; return 1; }
     emit "TARGET=$IMG SHA1=$CURRENT_SHA BYTES=$CURRENT_BYTES ATTR=$CURRENT_ATTR"
     case "$ACTION" in
@@ -90,7 +98,7 @@ precheck() {
     for SPEC in "images.res:$IMAGES_RES_SHA" "viewhandler.zip:$VIEW_SHA" "ambienceColorMap.res:$AMBIENCE_SHA" "info.txt:$INFO_SHA"; do
         NAME=${SPEC%%:*}; EXPECTED=${SPEC#*:}; F="$SKIN/$NAME"
         regular "$F" || { bad "metadata absent/linked: $NAME"; return 1; }
-        MH=$(hash "$F") || return 1
+        MH=$(file_sha1 "$F") || return 1
         emit "METADATA_$NAME=$MH"
         [ "$MH" = "$EXPECTED" ] || { bad "metadata hash mismatch: $NAME"; return 1; }
     done

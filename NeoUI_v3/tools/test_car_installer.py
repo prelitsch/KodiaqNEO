@@ -25,6 +25,14 @@ def posix(path):
     return '/'+text[0].lower()+text[2:] if len(text)>1 and text[1]==':' else text
 
 
+# The unit's /bin/sh is ksh, which predefines these aliases; bash does not. Without them a
+# function named e.g. `hash` parses on the PC and is a syntax error in the car.
+KSH_ALIASES = 'shopt -s expand_aliases\n'+''.join(f"alias {n}='{v}'\n" for n, v in {
+    'autoload': 'typeset -fu', 'functions': 'typeset -f', 'hash': 'alias -t --', 'history': 'fc -l',
+    'integer': 'typeset -i', 'local': 'typeset', 'login': 'exec login', 'nohup': 'nohup ',
+    'r': 'fc -e -', 'stop': 'kill -STOP', 'suspend': 'kill -STOP $$', 'type': 'whence -v'}.items())
+
+
 def put(path, text):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(text, encoding='utf-8', newline='\n')
@@ -153,6 +161,9 @@ class CarInstallerTests(unittest.TestCase):
         self.bin=self.root/'bin';self.bin.mkdir()
         for name in ['on','mount','df','sha1sum','ls','chmod','chown','cp','mv','sync','mkdir']:
             put(self.bin/name,MOCK)
+        # PATH holds nothing else, so a command the unit is not known to have fails the test.
+        for name in ['sh','awk','rm','cat','wc']:
+            put(self.bin/name,'#!/bin/sh\nexec /usr/bin/'+name+' "$@"\n')
         self.paths['SHA']=self.bin/'sha1sum'
         self.approved=1;self.skin_confirmed=1
         self.env=os.environ.copy();self.env['FIX']=posix(self.root)
@@ -172,9 +183,9 @@ class CarInstallerTests(unittest.TestCase):
         for prefix,data in [('OLD',self.old),('NEW',self.new),('V1',self.v1),('MIB',self.mib)]:
             values[prefix+'_SHA']=hashlib.sha1(data).hexdigest();values[prefix+'_BYTES']=str(len(data));values[prefix+'_SHA256']=hashlib.sha256(data).hexdigest()
         values.update(IMAGES_RES_SHA=self.meta['images.res'],VIEW_SHA=self.meta['viewhandler.zip'],AMBIENCE_SHA=self.meta['ambienceColorMap.res'],INFO_SHA=self.meta['info.txt'],RELEASE_APPROVED=str(self.approved),SKIN3_CONFIRMED=str(self.skin_confirmed))
-        text='#!/bin/sh\nexport PATH='+shlex.quote(posix(self.bin)+':/usr/bin:/bin')+'\n'
+        text='#!/bin/sh\nexport PATH='+shlex.quote(posix(self.bin))+'\n'
         text+='\n'.join(k+'='+shlex.quote(v) for k,v in values.items())+'\n'
-        text+='. '+shlex.quote(posix(SOURCE/'installer_core.sh'))+'\nneoui_main\nexit $?\n'
+        text+=KSH_ALIASES+'. '+shlex.quote(posix(SOURCE/'installer_core.sh'))+'\nneoui_main\nexit $?\n'
         harness=self.root/'harness.sh';put(harness,text)
         result=subprocess.run([SHELL,posix(harness)],env=self.env,text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=45)
         self.__class__.runs+=1
@@ -207,6 +218,21 @@ class CarInstallerTests(unittest.TestCase):
         (self.v3/'INSTALL_V3_NOW').unlink();self.marker('RESTORE_V2')
         r=self.run_engine();self.assertEqual(r.returncode,0,r.stdout);self.assertEqual(self.img.read_bytes(),self.old)
         self.assertEqual(self.paths['SD_V3_BACKUP'].read_bytes(),self.new)
+
+    def foreign_stage_owner(self):
+        (self.root/'meta'/(self.paths['STAGE'].name+'.owner')).write_text('5 5\n')
+
+    def test_unit_without_chown_installs_when_owner_already_matches(self):
+        (self.bin/'chown').unlink();self.marker();r=self.run_engine()
+        self.assertEqual(r.returncode,0,r.stdout);self.assertIn('CHOWN=missing',r.stdout);self.assertEqual(self.img.read_bytes(),self.new)
+
+    def test_unit_without_chown_refuses_a_differing_owner(self):
+        (self.bin/'chown').unlink();self.foreign_stage_owner();self.marker();r=self.run_engine()
+        self.assertNotEqual(r.returncode,0,r.stdout);self.assertEqual(self.img.read_bytes(),self.old,r.stdout)
+
+    def test_every_missing_command_is_reported_at_once(self):
+        (self.bin/'wc').unlink();(self.bin/'on').unlink();r=self.run_engine()
+        self.assertNotEqual(r.returncode,0,r.stdout);self.assertIn('missing dependency: on wc',r.stdout)
 
     def test_release_and_skin_gates_cannot_write(self):
         for gate in ['approved','skin_confirmed']:
@@ -247,7 +273,9 @@ class CarInstallerTests(unittest.TestCase):
     def test_app_write_failures_preserve_target_and_attempt_ro(self):
         for failure in ['rw_fail','device_backup_fail','stage_copy_fail','stage_corrupt','stage_hash_fail','chmod_fail','chown_fail','sync_before_rename_fail','rename_fail']:
             with self.subTest(failure=failure):
-                self.reset();self.marker();self.flag(failure);r=self.run_engine()
+                self.reset();self.marker();self.flag(failure)
+                if failure=='chown_fail':self.foreign_stage_owner()
+                r=self.run_engine()
                 self.assertNotEqual(r.returncode,0,r.stdout);self.assertEqual(self.img.read_bytes(),self.old,r.stdout)
                 self.assertIn('mount -ur '+posix(self.app),(self.root/'operations.log').read_text())
 
@@ -275,7 +303,7 @@ class CarInstallerTests(unittest.TestCase):
                 (self.root/'flags'/failure).unlink()
                 r=self.run_engine();self.assertEqual(r.returncode,0,r.stdout);self.assertEqual(self.img.read_bytes(),self.new)
 
-    def test_real_run_template_stays_locked(self):
+    def real_runner(self, unlocked=False):
         values={k:posix(v) for k,v in self.paths.items()}
         text=(SOURCE/'run.sh.in').read_text(encoding='utf-8')
         core=self.v3/'installer_core.sh';core.write_bytes((SOURCE/'installer_core.sh').read_bytes())
@@ -293,10 +321,33 @@ class CarInstallerTests(unittest.TestCase):
         for line,value in [('SD=/net/mmx/fs/sda0','SD='+shlex.quote(values['SD'])),('APP=/net/mmx/mnt/app','APP='+shlex.quote(values['APP'])),
                            ('SHA=/net/rcc/usr/bin/sha1sum','SHA='+shlex.quote(values['SHA']))]:
             self.assertIn(line+'\n',text);text=text.replace(line+'\n',value+'\n')
-        text=text.replace('export PATH\n','PATH='+shlex.quote(posix(self.bin)+':/usr/bin:/bin')+'\nexport PATH\n')
+        text=text.replace('export PATH\n','PATH='+shlex.quote(posix(self.bin))+'\nexport PATH\n'+KSH_ALIASES)
+        if unlocked:
+            import package_car_run
+            text=package_car_run.unlock_runner(text)
         run=self.v3/'run.sh';put(run,text)
         self.env.update({k:values[k] for k in ['SD','APP','IMG','PAYLOAD','STAGE','RESTORE_STAGE','DEV_BACKUP','SD_BACKUP']})
-        call=lambda:subprocess.run([SHELL,posix(run)],env=self.env,text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=45)
+        return lambda:subprocess.run([SHELL,posix(run)],env=self.env,text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=45)
+
+    def test_unlocked_entry_installs_only_with_marker_and_restores(self):
+        call=self.real_runner(unlocked=True)
+        r=call();self.assertEqual(r.returncode,0,r.stdout);self.assertEqual(self.img.read_bytes(),self.old)
+        self.marker();r=call();self.assertEqual(r.returncode,0,r.stdout);self.assertIn('INSTALL_COMPLETED',r.stdout);self.assertEqual(self.img.read_bytes(),self.new)
+        (self.v3/'INSTALL_V3_NOW').unlink();self.marker('RESTORE_V2')
+        r=call();self.assertEqual(r.returncode,0,r.stdout);self.assertEqual(self.img.read_bytes(),self.old)
+
+    def test_approval_covers_only_the_exact_candidate(self):
+        import package_car_run as p
+        path=self.root/'approval.json'
+        self.assertIsNone(p.approval_for('a'*64,path))
+        record=dict(candidate_sha256='a'*64,date='d',approval='a',selected_skin3_evidence='s',precheck_evidence='p')
+        path.write_text(json.dumps(record))
+        self.assertTrue(p.approval_for('a'*64,path));self.assertIsNone(p.approval_for('b'*64,path))
+        path.write_text(json.dumps(dict(record,approval='')))
+        with self.assertRaises(ValueError):p.approval_for('a'*64,path)
+
+    def test_real_run_template_stays_locked(self):
+        call=self.real_runner()
         r=call();self.assertEqual(r.returncode,0,r.stdout);self.assertIn('PRECHECK_COMPLETE_NOT_INSTALL_AUTHORIZATION',r.stdout)
         self.marker();r=call();self.assert_untouched(r);self.assertIn('RELEASE_LOCKED',r.stdout)
 
@@ -327,14 +378,14 @@ class CarInstallerTests(unittest.TestCase):
 
     def run_launcher(self, extra=''):
         script=(SOURCE/'command.sh').read_text().replace('SD=/net/mmx/fs/sda0','SD='+shlex.quote(posix(self.sd)))
-        script=script.replace('#!/bin/sh\n','#!/bin/sh\nexport PATH='+shlex.quote(posix(self.bin)+':/usr/bin:/bin')+'\n',1)
+        script=script.replace('#!/bin/sh\n','#!/bin/sh\nexport PATH='+shlex.quote(posix(self.bin))+'\n',1)
         run=self.v3/'run.sh'
         expected=hashlib.sha1(run.read_bytes()).hexdigest() if run.exists() else '0'*40
         if extra=='mismatch':expected='0'*40
         script=script.replace('@RUN_SHA@',expected).replace('SHA=/net/rcc/usr/bin/sha1sum','SHA='+shlex.quote(posix(self.paths['SHA'])))
         if extra:script=script.replace('PROBE="$V3/.log-probe-$$"','PROBE="$V3/probe_fixture"')
         path=self.root/'launcher.sh';put(path,script)
-        env=self.env|{'PATH':posix(self.bin)+':/usr/bin:/bin'}
+        env=self.env|{'PATH':posix(self.bin)}
         return subprocess.run([SHELL,posix(path)],env=env,text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=30)
 
     def test_launcher_logs_stdout_stderr_exit_and_appends_sessions(self):

@@ -28,4 +28,18 @@ Historical `DesignRehearsal` and `IconRehearsal` modes remain explicit v1 design
 
 ## Fine line icons, 2026-12-26
 
-The latest visual build now contains 35 redrawn nav and media records (see `VISUAL_CHANGELOG.md`). The car review package `v3-9d7b6601a7d1-ed28674487ba` predates them and still carries the previous candidate.
+The latest visual build now contains 35 redrawn nav and media records (see `VISUAL_CHANGELOG.md`). The current locked car review package is `v3-a29276762ef1-9f23d8aab687`, which contains them; older packages do not.
+
+First precheck on the car (2026-12-26) stopped with `LOG_SETUP_FAILED=missing rmdir; application untouched`. The lock is now a file, `chown` is used only when ownership differs, and the installer tests run with only unit-known commands on PATH (23 pass). The fixed package has not yet run on the car.
+
+Second precheck reached the launcher log (SD remount worked) and stopped with a ksh syntax error: `hash` is a predefined ksh alias. The function is now `file_sha1`, and the installer tests load the ksh default aliases (23 pass). Not yet run on the car.
+
+Third run, 2026-12-26, package `v3-a29276762ef1-9f23d8aab687`: **precheck passed on the car** (`PRECHECK_OK APPLICATION_WRITES=0`, `RUN_EXIT=0`; evidence: user photos of the console). MHI2_ER_SKG13_P4526 / MU1440; installed skin3 matches the v2 pilot; mode 777, owner 0:0; app free 326097 KiB (198420 required); four metadata hashes matched. Selected skin is still not confirmed and both install gates remain 0.
+
+Selected skin observation, 2026-12-26: user photo of MENU with Radio held shows a cyan pressed line. The original M.I.B. record is green and v2 is cyan, so the v2 skin3 is on screen. Both install gates are still 0, awaiting explicit install approval.
+
+2026-12-26: owner approved the v3 install and accepted that recovery is not guaranteed if the screen fails to load (`changesets/install-approval.json`, candidate-specific). Install package `v3-a29276762ef1-45e9fee56406-install` built; 25 installer tests pass. Not yet run on the car.
+
+## v3 on the car, 2026-12-26
+
+Owner installed `v3-a29276762ef1-45e9fee56406-install`; photos after it show MENU loading, fine line icons on the navigation bar (red mute slash intact), and the new disabled transport icons, playlist, setup and Bluetooth card on the media screen. Not yet seen: the installer console result, enabled and pressed media states, HOME, list highlights, vehicle screens. RESTORE has never run on the car. The car should now hold candidate SHA-1 `98e856d0193cc31985d10eee8f5c619a177607f0` (confirm with the next precheck); the next release must use it as the expected predecessor instead of v2.

@@ -7,9 +7,12 @@ SHA=/net/rcc/usr/bin/sha1sum
 EXPECTED_RUN_SHA=@RUN_SHA@
 LOG="$V3/NeoUI_v3_result.txt"
 LOCK="$V3/.run-lock"
-for CMD in sh mkdir rmdir cat sync mount rm; do
-    command -v "$CMD" >/dev/null 2>&1 || { echo "LOG_SETUP_FAILED=missing $CMD; application untouched"; exit 1; }
+# Only commands already seen working on this unit. There is no rmdir, so the lock is a file.
+MISSING=
+for CMD in sh mkdir cat sync mount rm; do
+    command -v "$CMD" >/dev/null 2>&1 || MISSING="$MISSING $CMD"
 done
+[ -z "$MISSING" ] || { echo "LOG_SETUP_FAILED=missing$MISSING; application untouched"; exit 1; }
 [ -d "$V3" ] || { echo 'LOG_SETUP_FAILED=SD package directory missing; application untouched'; exit 1; }
 PROBE="$V3/.log-probe-$$"
 REMOUNT=not_needed
@@ -22,14 +25,14 @@ fi
 READBACK=$(cat "$PROBE") || { echo 'LOG_SETUP_FAILED=probe read failed; application untouched'; exit 1; }
 [ "$READBACK" = NEOUI_SD_LOG_TEST ] || { echo 'LOG_SETUP_FAILED=probe readback mismatch; application untouched'; exit 1; }
 rm "$PROBE" && sync || { echo 'LOG_SETUP_FAILED=probe cleanup/sync failed; application untouched'; exit 1; }
-mkdir "$LOCK" || { echo 'LOG_SETUP_FAILED=run lock exists; preserve logs, stop and review; application untouched'; exit 1; }
-mkdir -p "$V3/sessions" || { rmdir "$LOCK"; echo 'LOG_SETUP_FAILED=cannot create sessions; application untouched'; exit 1; }
+(set -C; echo NEOUI_RUN_LOCK > "$LOCK") 2>/dev/null || { echo 'LOG_SETUP_FAILED=run lock exists; preserve logs, stop and review; application untouched'; exit 1; }
+mkdir -p "$V3/sessions" || { rm "$LOCK"; echo 'LOG_SETUP_FAILED=cannot create sessions; application untouched'; exit 1; }
 N=1
 while [ -e "$V3/sessions/session_$N.log" ]; do N=$((N+1)); done
 SESSION="$V3/sessions/session_$N.log"
-if ! (set -C; echo 'NEOUI_CAR_RUN_LOG=1' > "$SESSION"); then rmdir "$LOCK"; echo 'LOG_SETUP_FAILED=cannot create session; application untouched'; exit 1; fi
-if ! (echo '--- SESSION BEGIN ---' >> "$LOG"); then rmdir "$LOCK"; echo 'LOG_SETUP_FAILED=cannot append persistent log; application untouched'; exit 1; fi
-sync || { rmdir "$LOCK"; echo 'LOG_SETUP_FAILED=initial sync; application untouched'; exit 1; }
+if ! (set -C; echo 'NEOUI_CAR_RUN_LOG=1' > "$SESSION"); then rm "$LOCK"; echo 'LOG_SETUP_FAILED=cannot create session; application untouched'; exit 1; fi
+if ! (echo '--- SESSION BEGIN ---' >> "$LOG"); then rm "$LOCK"; echo 'LOG_SETUP_FAILED=cannot append persistent log; application untouched'; exit 1; fi
+sync || { rm "$LOCK"; echo 'LOG_SETUP_FAILED=initial sync; application untouched'; exit 1; }
 echo "Running NeoUI diagnostics; output is being saved to $SESSION"
 echo 'Wait for RUN_EXIT and the exact result. Do not interrupt or reboot during a write.'
 # Stays 1 if the session redirect itself fails.
@@ -62,6 +65,6 @@ if ! cat "$SESSION" >> "$LOG"; then
 fi
 echo '--- SESSION END ---' >> "$LOG" || STATUS=1
 sync || STATUS=1
-rmdir "$LOCK" || { echo 'LOG_WARNING=lock removal failed; preserve and review'; STATUS=1; }
+rm "$LOCK" || { echo 'LOG_WARNING=lock removal failed; preserve and review'; STATUS=1; }
 echo "LAUNCHER_EXIT=$STATUS SESSION_FILE=$SESSION"
 exit "$STATUS"

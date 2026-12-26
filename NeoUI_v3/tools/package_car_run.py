@@ -24,6 +24,26 @@ METADATA=dict(images_res='66dbe279caba75ad1fd4c0cccd5e636756da2de8',view='844c41
 def digest(path):return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+APPROVAL=PROJECT/'changesets/install-approval.json'
+
+
+def approval_for(candidate_sha256, path=APPROVAL):
+    """The owner's install approval covers one exact candidate; any other build stays locked."""
+    if not path.exists():return None
+    record=read_json(path)
+    if record.get('candidate_sha256')!=candidate_sha256:return None
+    if not all(record.get(k) for k in ['date','approval','selected_skin3_evidence','precheck_evidence']):
+        raise ValueError('install approval record is incomplete')
+    return record
+
+
+def unlock_runner(runner):
+    for gate in ['RELEASE_APPROVED','SKIN3_CONFIRMED']:
+        if runner.count(gate+'=0\n')!=1:raise ValueError('entry template gate not found exactly once: '+gate)
+        runner=runner.replace(gate+'=0\n',gate+'=1\n')
+    return runner
+
+
 def validate_build(ctx, folder):
     manifest=read_json(folder/'manifest.json')
     files=set()
@@ -80,7 +100,10 @@ def package():
             'entry_template':digest(SOURCE/'run.sh.in'),'packager':digest(Path(__file__)),
             'tests':digest(PROJECT/'tools/test_car_installer.py'),'test_report':digest(PROJECT/'neoui_build/car_run_test_report.json'),
             'visual_build_manifest':digest(folder/'manifest.json')}
+    approval=approval_for(manifest['candidate']['sha256'])
+    if approval:inputs['install_approval']=digest(APPROVAL)
     release='v3-'+manifest['candidate']['sha256'][:12]+'-'+hashlib.sha256(json.dumps(inputs,sort_keys=True).encode()).hexdigest()[:12]
+    if approval:release+='-install'
     out=PROJECT/'neoui_build/car_packages';out.mkdir(parents=True,exist_ok=True)
     destination=out/release
     policy=read_json(PROJECT/'release-policy.json')
@@ -114,6 +137,10 @@ def package():
                 app_required_kib=((32861680+1023)//1024+(len(data)+1023)//1024+(max(32861680,len(data))+1023)//1024+102400),
                 screenshot_app_free_kib=326097,device_hash_policy='mandatory SHA1+exact size; optional SHA256 must match if present; PC always verifies SHA256',
                 open_gates=['selected skin3 observation remains unconfirmed','user must review this release report before explicit installation approval','new QNX writer/logging/remount/error paths are PC-simulated, not vehicle-tested'])
+    if approval:
+        review.update(default_mode='PRECHECK',release_approved=True,selected_skin3_confirmed=True,installation_enabled=True,
+                      install_approval=approval,
+                      open_gates=['write and restore paths are PC-simulated, not vehicle-tested','no proven recovery if the screen fails to load'])
     with workspace_staging(out) as tmp:
         v3=tmp/'mod/neoui/v3';(v3/'payloads').mkdir(parents=True);(v3/'references').mkdir();(v3/'sessions').mkdir();(v3/'backups').mkdir()
         (v3/'payloads/NeoUI_v3_skin3.mcf').write_bytes(data)
@@ -128,6 +155,7 @@ def package():
         for key,value in constants.items():runner=runner.replace('@'+key+'@',value)
         if re.search(r'@[A-Z0-9_]+@',runner):raise ValueError('unresolved entry template placeholder')
         if 'RELEASE_APPROVED=0' not in runner or 'SKIN3_CONFIRMED=0' not in runner:raise ValueError('review package must remain locked')
+        if approval:runner=unlock_runner(runner)
         (v3/'run.sh').write_text(runner,encoding='ascii',newline='\n')
         launcher=(SOURCE/'command.sh').read_text().replace('@RUN_SHA@',hashlib.sha1((v3/'run.sh').read_bytes()).hexdigest())
         (tmp/'mod/command.sh').write_text(launcher,encoding='ascii',newline='\n')
@@ -141,7 +169,7 @@ def package():
         write_json(tmp/'SIMULATION_REPORT.json',test_report)
         inventory=[dict(file='mod/neoui/v3/references/'+n,identity=e,provenance=provenance) for n,(_,e,provenance) in refs.items()]
         write_json(tmp/'BACKUP_INVENTORY.json',dict(references=inventory,live_v2_backup='created and independently hashed from current images.mcf before any app write; reference payload is not relabeled as a live backup'))
-        docs=documents(review)
+        docs=install_documents(review) if approval else documents(review)
         for name,text in docs.items():(tmp/name).write_text(text,encoding='utf-8',newline='\n')
         sums=[hashlib.sha256(p.read_bytes()).hexdigest()+'  '+p.relative_to(tmp).as_posix() for p in sorted(tmp.rglob('*')) if p.is_file()]
         (tmp/'SHA256SUMS').write_text('\n'.join(sums)+'\n',encoding='ascii')
@@ -171,6 +199,36 @@ def package():
     write_json(PROJECT/'neoui_reports/CAR_RUN_RELEASE_REVIEW.json',review)
     (PROJECT/'neoui_reports/CAR_RUN_RELEASE_REVIEW.md').write_text(docs['RELEASE_MANIFEST.md']+'\n\nArchive: `'+review['archive']+'`\n\nZIP SHA256: `'+review['archive_sha256']+'`\n',encoding='utf-8')
     return review
+
+
+def install_documents(r):
+    manifest=f'''# NeoUI v3 INSTALL package {r['release']}
+
+STATUS: INSTALL-CAPABLE. Both gates are 1 for this exact candidate only, on the owner's recorded approval of {r['install_approval']['date']}. No marker is supplied: without INSTALL_V3_NOW a run is still PRECHECK only.
+
+Firmware MHI2_ER_SKG13_P4526 / MU1440. Replaces only {r['target']}.
+Expected v2: {r['expected_v2']['bytes']} bytes, SHA1 {r['expected_v2']['sha1']}.
+Candidate: {r['candidate']['bytes']} bytes, SHA1 {r['candidate']['sha1']}, SHA256 {r['candidate']['sha256']}.
+
+Approval: "{r['install_approval']['approval']}"
+Selected skin: {r['install_approval']['selected_skin3_evidence']}
+Precheck: {r['install_approval']['precheck_evidence']}
+Simulation: {r['simulation']['test_methods']} test methods on PC. Writing, restore and rollback have never run on this vehicle.
+'''
+    steps='''# Install, check, restore
+
+Before: copy the full unit backup to another drive, connect an external charger, keep the car parked.
+
+1. Copy mod/command.sh, mod/neoui/v3/run.sh and mod/neoui/v3/installer_core.sh to the same places on the SD card.
+2. Create an empty file mod/neoui/v3/INSTALL_V3_NOW (no extension). Eject safely.
+3. M.I.B. -> advanced_settings -> run_individual_script. Run once. Do not press Back, remove the card or switch off.
+4. Success is END=INSTALL_COMPLETED and RUN_EXIT=0. On any FAILED or CRITICAL line: do not rerun, do not reboot after CRITICAL, photograph the screen and keep the card.
+5. After success delete INSTALL_V3_NOW on the PC, then reboot the unit and check MENU, navigation and media.
+
+Restore v2: remove INSTALL_V3_NOW, create an empty mod/neoui/v3/RESTORE_V2, run the same script once, expect END=RESTORE_COMPLETED, delete the marker, reboot.
+'''
+    rollback=documents(r)['ROLLBACK.md'].replace('Restore is locked in this review package. In a future approved package, RESTORE_V2','RESTORE_V2')
+    return {'RELEASE_MANIFEST.md':manifest,'PRECHECK_AND_INSTALL.md':steps,'ROLLBACK.md':rollback}
 
 
 def documents(r):
