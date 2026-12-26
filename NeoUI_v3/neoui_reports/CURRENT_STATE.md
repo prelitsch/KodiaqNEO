@@ -43,3 +43,7 @@ Selected skin observation, 2026-12-26: user photo of MENU with Radio held shows 
 ## v3 on the car, 2026-12-26
 
 Owner installed `v3-a29276762ef1-45e9fee56406-install`; photos after it show MENU loading, fine line icons on the navigation bar (red mute slash intact), and the new disabled transport icons, playlist, setup and Bluetooth card on the media screen. Not yet seen: the installer console result, enabled and pressed media states, HOME, list highlights, vehicle screens. RESTORE has never run on the car. The car should now hold candidate SHA-1 `98e856d0193cc31985d10eee8f5c619a177607f0` (confirm with the next precheck); the next release must use it as the expected predecessor instead of v2.
+
+## v4 on the car, 2026-12-26
+
+Owner approved and installed `v4-a0b183fa7720-03ceb2fb9a31-install` and reports that it works and all the new designs show. The installer console result was not reviewed here, and RESTORE has never run on the car. The car should now hold candidate SHA-1 `2ae3321d2b7a832e36e6911276378098e010b86a` (confirm with the next precheck); the next release must use it as the expected predecessor instead of v3. The owner wants further design improvements later.
