@@ -28,7 +28,14 @@ neoui_reports/viewhandler_image_symbols.csv
 resources/masters/
 neoui_build/rehearsals/
 neoui_build/visual_builds/
+neoui_build/car_packages/
+neoui_build/car_run_test_report.json
+neoui_build/NeoUI_v3_stdout_only_precheck_20261112/
+neoui_workspace/installer_tests/
 neoui_workspace/baseline_receipts/
+neoui_workspace/baseline_screenshots_2026-11-12/
+neoui_workspace/cleanup_archive/
+neoui_workspace/skin3_catalog/
 neoui_workspace/python-path.txt
 neoui_reports/LIVE_BASELINE_REVIEW.json
 *.mcf

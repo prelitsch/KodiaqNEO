@@ -6,14 +6,14 @@
   "installed_baseline": null,
   "selected_skin": null,
   "release_ready": false,
-  "current_artifact_role": "v1-based offline design reference; never deploy over an assumed v2 baseline",
-  "v2_device_evidence": "AGENTS.md field-tested findings: installer reported successful replacement; fresh installed bytes and post-reboot graphics/functions unconfirmed",
+  "current_artifact_role": "PC-validated v2-based visual build; car-run review package includes a locked installer and default PRECHECK",
+  "v2_device_evidence": "User M.I.B. screenshots confirm current skin3 SHA1 and size match v2; user confirms normal startup and MENU after reboot; selected skin index remains unconfirmed",
   "future_markers": [
     "INSTALL_V3_NOW",
     "RESTORE_V2"
   ],
   "future_install_contract": "explicit review/authorization, mutually exclusive markers, identical mandatory precheck called by install in same invocation; no automatic arming",
-  "current_authorization": "user-authorized read-only baseline collection and offline v2-based build only; no in-vehicle writes or installation authorization",
+  "current_authorization": "offline car-package preparation and user-run precheck with SD logging; installation requires subsequent release report review and explicit authorization",
   "storage": {
     "units": "1024-byte blocks",
     "formula": "ceil(current_bytes/1024) + ceil(payload_bytes/1024) + ceil(rollback_staging_bytes/1024) + reserve_kib",

@@ -1,0 +1,65 @@
+#!/bin/sh
+# M.I.B. launcher: SD writes only here; complete child stdout/stderr saved.
+SD=/net/mmx/fs/sda0
+V3="$SD/mod/neoui/v3"
+RUN="$V3/run.sh"
+SHA=/net/rcc/usr/bin/sha1sum
+EXPECTED_RUN_SHA=@RUN_SHA@
+LOG="$V3/NeoUI_v3_result.txt"
+LOCK="$V3/.run-lock"
+for CMD in sh mkdir rmdir cat sync mount rm; do
+    command -v "$CMD" >/dev/null 2>&1 || { echo "LOG_SETUP_FAILED=missing $CMD; application untouched"; exit 1; }
+done
+[ -d "$V3" ] || { echo 'LOG_SETUP_FAILED=SD package directory missing; application untouched'; exit 1; }
+PROBE="$V3/.log-probe-$$"
+REMOUNT=not_needed
+if ! (set -C; echo NEOUI_SD_LOG_TEST > "$PROBE") 2>/dev/null; then
+    REMOUNT=attempted
+    echo 'SD log is not writable; attempting the previously observed SD-only remount.'
+    mount -uw "$SD/" || { echo 'LOG_SETUP_FAILED=SD remount failed; application untouched'; exit 1; }
+    (set -C; echo NEOUI_SD_LOG_TEST > "$PROBE") || { echo 'LOG_SETUP_FAILED=SD probe failed; application untouched'; exit 1; }
+fi
+READBACK=$(cat "$PROBE") || { echo 'LOG_SETUP_FAILED=probe read failed; application untouched'; exit 1; }
+[ "$READBACK" = NEOUI_SD_LOG_TEST ] || { echo 'LOG_SETUP_FAILED=probe readback mismatch; application untouched'; exit 1; }
+rm "$PROBE" && sync || { echo 'LOG_SETUP_FAILED=probe cleanup/sync failed; application untouched'; exit 1; }
+mkdir "$LOCK" || { echo 'LOG_SETUP_FAILED=run lock exists; preserve logs, stop and review; application untouched'; exit 1; }
+mkdir -p "$V3/sessions" || { rmdir "$LOCK"; echo 'LOG_SETUP_FAILED=cannot create sessions; application untouched'; exit 1; }
+N=1
+while [ -e "$V3/sessions/session_$N.log" ]; do N=$((N+1)); done
+SESSION="$V3/sessions/session_$N.log"
+if ! (set -C; echo 'NEOUI_CAR_RUN_LOG=1' > "$SESSION"); then rmdir "$LOCK"; echo 'LOG_SETUP_FAILED=cannot create session; application untouched'; exit 1; fi
+if ! (echo '--- SESSION BEGIN ---' >> "$LOG"); then rmdir "$LOCK"; echo 'LOG_SETUP_FAILED=cannot append persistent log; application untouched'; exit 1; fi
+sync || { rmdir "$LOCK"; echo 'LOG_SETUP_FAILED=initial sync; application untouched'; exit 1; }
+echo "Running NeoUI diagnostics; output is being saved to $SESSION"
+echo 'Wait for RUN_EXIT and the exact result. Do not interrupt or reboot during a write.'
+{
+    echo "SESSION=$N SD_REMOUNT_RW=$REMOUNT"
+    if [ -f "$RUN" ] && [ ! -L "$RUN" ]; then
+        RUN_HASH_LINE=$("$SHA" "$RUN")
+        HASH_STATUS=$?
+        set -- $RUN_HASH_LINE
+        if [ "$HASH_STATUS" -eq 0 ] && [ "$1" = "$EXPECTED_RUN_SHA" ]; then
+            sh "$RUN"
+            RESULT=$?
+        else
+            echo 'FAILED=entry script checksum mismatch/unavailable; mixed or damaged package; application untouched'
+            RESULT=1
+        fi
+    else
+        echo 'FAILED=run.sh missing or linked; application untouched'
+        RESULT=1
+    fi
+    echo "LAUNCHER_CHILD_EXIT=$RESULT"
+} >> "$SESSION" 2>&1
+STATUS=$RESULT
+sync
+cat "$SESSION"
+if ! cat "$SESSION" >> "$LOG"; then
+    echo 'LOG_WARNING=aggregate append failed; use the numbered session file; inspect actual child outcome'
+    STATUS=1
+fi
+echo '--- SESSION END ---' >> "$LOG" || STATUS=1
+sync || STATUS=1
+rmdir "$LOCK" || { echo 'LOG_WARNING=lock removal failed; preserve and review'; STATUS=1; }
+echo "LAUNCHER_EXIT=$STATUS SESSION_FILE=$SESSION"
+exit "$STATUS"

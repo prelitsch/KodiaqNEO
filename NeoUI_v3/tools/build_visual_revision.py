@@ -17,6 +17,7 @@ import zlib
 
 from mcf_inventory import parse, write_png
 from build_verified_v3 import rebuild, record_with_pixels
+from skin3_icon_masters import expanded_entries
 from visual_build import read_png_bytes
 
 PROJECT = Path(__file__).resolve().parents[1]
@@ -72,7 +73,7 @@ def inside(base, relative):
     return path
 
 
-def load_context(project=PROJECT):
+def load_context(project=PROJECT, include_icons=True):
     project = project.resolve()
     inputs = {}
     specs = [('v1', 'neoui_workspace/asset_dump/skin3_neoui_v1_payload.mcf', V1),
@@ -121,8 +122,17 @@ def load_context(project=PROJECT):
         inside(project/'resources/masters', str(item['master']).replace('\\', '/').removeprefix('resources/masters/'))
         if not str(item['master']).replace('\\', '/').startswith('resources/masters/'):
             raise ValueError('master outside resources/masters: '+name)
-    return dict(project=project, inputs=inputs, catalog=catalog, targets=targets,
-                v2_delta=v2_delta, protected=protected)
+    ctx = dict(project=project, inputs=inputs, catalog=catalog, targets=targets.copy(),
+               base_targets=targets, v2_delta=v2_delta, protected=protected, expansion={})
+    added_catalog = project/'resources/masters/skin3-icons/catalog.json'
+    if include_icons and added_catalog.parent.exists():
+        expansion, _ = expanded_entries(ctx)
+        if read_json(added_catalog) != expansion:
+            raise ValueError('expanded icon catalog differs from verified firmware mappings')
+        ctx['expansion'] = expansion
+        ctx['catalog'] = catalog | expansion
+        ctx['targets'].update(item['mcf_id'] for item in expansion.values())
+    return ctx
 
 
 def validate_container(ctx, path):
@@ -136,7 +146,7 @@ def validate_container(ctx, path):
             raise ValueError('unmapped/v2 MENU record changed: '+str(row['id']))
         if (row['width'], row['height'], row['mode']) != (old['width'], old['height'], old['mode']):
             raise ValueError('geometry/format changed: '+str(row['id']))
-        if row['id'] in ctx['targets']:
+        if row['id'] in ctx['targets'] and row['raw'] != old['raw']:
             validate_alpha(old['raw'], row['raw'], str(row['id']))
     if rebuild(data, rows, {}) != data:
         raise ValueError('candidate container alignment/no-op round trip')
@@ -144,10 +154,12 @@ def validate_container(ctx, path):
 
 
 def validate_alpha(original, edited, name):
+    if original == edited:
+        return
     if original[3::4] != edited[3::4]:
         raise ValueError('alpha mask changed: '+name)
-    for k in range(0, len(original), 4):
-        if not original[k+3] and original[k:k+4] != edited[k:k+4]:
+    for alpha_offset in range(3, len(original), 4):
+        if not original[alpha_offset] and original[alpha_offset-3:alpha_offset] != edited[alpha_offset-3:alpha_offset]:
             raise ValueError('transparent RGBA changed: '+name)
 
 
@@ -186,7 +198,7 @@ def prepare(ctx, master_root, declared, previous_data, previous_rows):
     replacements, entries, snapshots = {}, [], {}
     expected = {str(i['master']).replace('\\', '/').removeprefix('resources/masters/') for i in ctx['catalog'].values()}
     actual = {p.relative_to(master_root).as_posix() for p in master_root.rglob('*') if p.is_file() and p.suffix.lower() == '.png'}
-    if actual != expected or len(expected) != 54:
+    if actual != expected or len(expected) != len(ctx['catalog']):
         raise ValueError('master file inventory differs from mapped PNGs; missing='+str(sorted(expected-actual))+' extra='+str(sorted(actual-expected)))
     for name, item in sorted(ctx['catalog'].items()):
         i = item['mcf_id']
@@ -196,7 +208,8 @@ def prepare(ctx, master_root, declared, previous_data, previous_rows):
         raw = read_png_bytes(blob, *item['dimensions'])
         validate_alpha(v2[i]['raw'], raw, name)
         # Preserve exact encoded records for unchanged pixels (including PNG metadata-only edits).
-        record = next((r['record'] for r in (prior[i], design[i], v2[i]) if r['raw'] == raw), None)
+        original = design[i] if i in ctx['base_targets'] else v2[i]
+        record = next((r['record'] for r in (prior[i], original, v2[i]) if r['raw'] == raw), None)
         if record is None:
             record = record_with_pixels(v2[i], raw)
         edited = record != prior[i]['record']
@@ -252,7 +265,7 @@ def previews(folder, entries, v2, prior, candidate):
                      '</div><details><summary>States and aliases</summary>'+html.escape(symbols)+'</details></article>')
     page = '''<!doctype html><html lang="en"><meta charset="utf-8"><title>NeoUI v3 resource review</title>
 <style>body{background:#101720;color:#eff6fa;font:16px system-ui;margin:24px}article{border:1px solid #4a6170;padding:16px;margin:16px 0}h2{font-size:18px}article div{display:flex;flex-wrap:wrap;gap:12px}figure{margin:0;max-width:100%;overflow:auto}figcaption{padding:6px}img{display:block;max-width:100%;height:auto;background:repeating-conic-gradient(#34404c 0 25%,#1b2530 0 50%) 0/16px 16px}button{padding:10px;cursor:pointer}details{margin-top:12px}</style>
-<h1>NeoUI v3 · exact resource previews</h1><p>V2 / previous offline revision / new. All 54 mapped assets are shown at native size unless the viewport is smaller. These are decoded firmware assets, not full-screen or car-tested previews. Runtime tint, shared consumers and text remain controlled by the firmware. All v2 MENU records are retained exactly.</p>
+<h1>NeoUI v3 · exact resource previews</h1><p>V2 / previous offline revision / new. This page shows the original design set and any expanded icons whose encoded records differ from v2 or the previous build. These are decoded firmware assets. Runtime tint, shared consumers and text remain controlled by the firmware.</p>
 <button onclick="document.querySelectorAll('article[data-edited=false]').forEach(x=>x.hidden=!x.hidden)">Toggle unchanged assets</button>'''+''.join(cards)+'</html>'
     (gallery/'index.html').write_text(page, encoding='utf-8')
 
@@ -267,8 +280,13 @@ def build(ctx, declared=(), previous_build=None, audit=False, master_root=None, 
     data, entries, snapshots = prepare(ctx, master_root or project/'resources/masters', set(declared), parent_data, parent_rows)
     tool_hashes = {n: sha((project/'tools'/n).read_bytes()) for n in
                    ['build_visual_revision.py', 'mcf_inventory.py', 'build_verified_v3.py', 'visual_build.py']}
+    if ctx['expansion']:
+        for name in ('skin3_icon_masters.py', 'images_res.py', 'viewhandler_image_refs.py'):
+            tool_hashes[name] = sha((project/'tools'/name).read_bytes())
     inputs = dict(v2=V2, previous=sha(parent_data), masters={k: sha(v) for k,v in sorted(snapshots.items())},
                   tools=tool_hashes, python=sys.version, zlib=zlib.ZLIB_VERSION, declared=sorted(set(declared)))
+    if ctx['expansion']:
+        inputs['icon_catalog_sha256'] = sha((project/'resources/masters/skin3-icons/catalog.json').read_bytes())
     version = 'v3-'+sha(json.dumps(inputs, sort_keys=True).encode())[:20]
     if audit:
         return dict(status='OFFLINE INPUT AUDIT PASSED', edited_names=[e['name'] for e in entries if e['edited_from_previous']],
@@ -303,23 +321,31 @@ def build(ctx, declared=(), previous_build=None, audit=False, master_root=None, 
             path = inside(folder/'masters', relative)
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_bytes(blob)
-        previews(folder, entries, ctx['inputs']['v2']['byid'], prior, candidate)
+        v2 = ctx['inputs']['v2']['byid']
+        changed_v2 = {i for i, row in candidate.items() if row['record'] != v2[i]['record']}
+        expanded_changes = sorted(changed_v2 - ctx['base_targets'])
+        preview_entries = [e for e in entries if e['mcf_id'] in ctx['base_targets']
+                           or e['mcf_id'] in changed_v2 or e['edited_from_previous']]
+        previews(folder, preview_entries, v2, prior, candidate)
+        preserved_v2 = len(ctx['v2_delta'] - changed_v2)
+        preserved_menu = len((ctx['protected'] & ctx['v2_delta']) - changed_v2)
         manifest = dict(schema_version=1, version=version, status='PC-VALIDATED OFFLINE VISUAL BUILD; INSTALLATION BLOCKED',
                         firmware=FIRMWARE, mu=MU, target=TARGET, strategy='existing skin3 fallback; no new selectable slot',
                         source_v2=identity(ctx['inputs']['v2']['data']), previous=identity(parent_data), candidate=identity(validated),
                         inputs=inputs, entries=entries, changed_ids_against_previous=changed,
-                        changed_ids_against_v2=[r['id'] for r in rows if r['record'] != ctx['inputs']['v2']['byid'][r['id']]['record']],
+                        changed_ids_against_v2=[r['id'] for r in rows if r['id'] in changed_v2],
+                        expanded_icon_edits_against_v2=expanded_changes,
                         validation=dict(record_count=len(rows), all_records_decoded=True, all_crcs_verified=True,
                                         geometry_alpha_preserved=True, exact_record_whitelist=True,
-                                        v2_changes_preserved=94, v2_menu_foundation_changes_preserved=74,
-                                        protected_menu_foundation_records=len(ctx['protected']),
+                                        v2_changes_preserved=preserved_v2, v2_menu_foundation_changes_preserved=preserved_menu,
+                                        protected_menu_foundation_records=len(ctx['protected'] - changed_v2),
                                         deterministic=True, independent_restore_byte_identical=True),
                         release_ready=False, vehicle_tested=False, installer_included=False, installed_baseline_activated=False,
                         preview='previews/index.html')
         write_json(folder/'manifest.json', manifest)
         write_json(folder/'changeset.json', dict(previous=identity(parent_data), candidate=identity(data),
                    changes=[e for e in entries if e['edited_from_previous']]))
-        (folder/'README.md').write_text(f'# {version}\n\nOffline v2-based visual build. Open previews/index.html for all mapped variants and changeset.json for the exact edit delta. All 94 v2 changes (including 74 MENU/foundation changes) and every unmapped record remain byte-identical to v2. Recovery reconstructs the previous offline build, not an assumed installed version. No installation is authorized.\n', encoding='utf-8')
+        (folder/'README.md').write_text(f'# {version}\n\nOffline v2-based visual build. Open previews/index.html for the design set and edited variants, and changeset.json for the exact edit delta. {preserved_v2} of 94 v2 changes (including {preserved_menu} of 74 MENU/foundation changes) and every unmapped record remain byte-identical to v2. Expanded icon edits require separate review of runtime use and shared aliases before car packaging. Recovery reconstructs the previous offline build. No installation is authorized.\n', encoding='utf-8')
         sums = [sha(p.read_bytes())+'  '+p.relative_to(folder).as_posix() for p in sorted(folder.rglob('*')) if p.is_file()]
         (folder/'SHA256SUMS').write_text('\n'.join(sums)+'\n', encoding='ascii')
         if destination.exists():

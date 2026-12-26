@@ -1,5 +1,5 @@
 param(
-    [ValidateSet('Build','Audit','Test','DesignRehearsal','IconRehearsal','Release')]
+    [ValidateSet('Build','Audit','Test','CarTest','CarPackage','IconMasters','DesignRehearsal','IconRehearsal','Release')]
     [string]$Mode='Build',
     [string[]]$Changed=@(),
     [string]$PreviousBuild,
@@ -31,6 +31,9 @@ function Invoke-NeoTool([string]$Name,[string[]]$ToolArgs=@()) {
 }
 switch ($Mode) {
     'Test' { Invoke-NeoTool 'test_visual_revision.py' }
+    'CarTest' { Invoke-NeoTool 'test_car_installer.py' }
+    'CarPackage' { Invoke-NeoTool 'package_car_run.py' }
+    'IconMasters' { Invoke-NeoTool 'skin3_icon_masters.py' }
     'DesignRehearsal' { Invoke-NeoTool 'visual_build.py' }
     'IconRehearsal' { Invoke-NeoTool 'visual_build.py' @('--rehearse-icon') }
     default {

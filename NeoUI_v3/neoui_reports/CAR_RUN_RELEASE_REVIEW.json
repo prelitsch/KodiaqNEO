@@ -1,0 +1,71 @@
+{
+  "release": "v3-9d7b6601a7d1-56e90de25aa3",
+  "firmware": "MHI2_ER_SKG13_P4526",
+  "mu": "1440",
+  "target": "/net/mmx/mnt/app/eso/hmi/lsd/Resources/skin3/images.mcf",
+  "candidate": {
+    "bytes": 32797052,
+    "sha1": "2787801d63ae74483b3d005a673a10e1c723e5b1",
+    "sha256": "9d7b6601a7d1614b453a4b8428efeeff2daef9684471ff33f54fecb56d1cee09"
+  },
+  "expected_v2": {
+    "sha1": "28e26e2603497571663a93b303e930a2d4787f50",
+    "sha256": "cfe0aabb1e67e2ea06a07ea365fc24f69e3901e0508a02e87ab8525b92dac103",
+    "bytes": 32861680
+  },
+  "default_mode": "PRECHECK",
+  "installer_included": true,
+  "release_approved": false,
+  "selected_skin3_confirmed": false,
+  "installation_enabled": false,
+  "vehicle_tested": false,
+  "independent_v2_restore_exact": true,
+  "metadata_info_provenance": "M.I.B._More-Incredible-Bash-3.6.0.zip :: M.I.B._More-Incredible-Bash-3.6.0/mod/images/SKG13_P4526/skin3/info.txt",
+  "validation": {
+    "record_count": 2345,
+    "all_records_decoded": true,
+    "all_crcs_verified": true,
+    "geometry_alpha_preserved": true,
+    "exact_record_whitelist": true,
+    "v2_changes_preserved": 94,
+    "v2_menu_foundation_changes_preserved": 74,
+    "protected_menu_foundation_records": 106,
+    "deterministic": true,
+    "independent_restore_byte_identical": true
+  },
+  "simulation": {
+    "status": "PASS",
+    "test_methods": 17,
+    "engine_invocations": 52,
+    "failures": 0,
+    "errors": 0,
+    "context": "Git for Windows POSIX shell; synthetic files; mocked QNX firmware/mount/df/ownership/faults; not QNX hardware validation",
+    "core_sha256": "63c5aee0649a5dde7d877c0f6982eccae43d62a426c61ac825798cd6df2d53fb",
+    "launcher_sha256": "728eb6d55f479772cbb41e86db9a9547de885ad2b2e7d92d9d65f7768a7da2d8",
+    "runner_template_sha256": "8f6e477cffd7263b33beeabcb96afe1e48e4ece22dbafdd74804f3ed60e3da71",
+    "test_source_sha256": "ed96a5bad84d4903ee34b86044142a59297cb7a55351f8bc226cca9164083838",
+    "source_files_stable_during_suite": true,
+    "release_approved": false,
+    "vehicle_writes_performed": false
+  },
+  "source_digests": {
+    "core": "63c5aee0649a5dde7d877c0f6982eccae43d62a426c61ac825798cd6df2d53fb",
+    "launcher": "728eb6d55f479772cbb41e86db9a9547de885ad2b2e7d92d9d65f7768a7da2d8",
+    "entry_template": "8f6e477cffd7263b33beeabcb96afe1e48e4ece22dbafdd74804f3ed60e3da71",
+    "packager": "a6689d6aa68b61ca64532d2ad8dbd396760b4d1e582449075beca6c66b12a9d1",
+    "tests": "ed96a5bad84d4903ee34b86044142a59297cb7a55351f8bc226cca9164083838",
+    "test_report": "3195111b37a9cb7a629138d2cccdf5d36e0e9bf3fb329fb23fee2d7e38f2faea"
+  },
+  "app_required_kib": 198613,
+  "screenshot_app_free_kib": 326097,
+  "device_hash_policy": "mandatory SHA1+exact size; optional SHA256 must match if present; PC always verifies SHA256",
+  "open_gates": [
+    "selected skin3 observation remains unconfirmed",
+    "user must review this release report before explicit installation approval",
+    "new QNX writer/logging/remount/error paths are PC-simulated, not vehicle-tested"
+  ],
+  "package_directory": "neoui_build\\car_packages\\v3-9d7b6601a7d1-56e90de25aa3",
+  "archive": "neoui_build\\car_packages\\v3-9d7b6601a7d1-56e90de25aa3.zip",
+  "archive_sha256": "fa1b9848087a8867d5b9a0db5a259423dabf9534d747b51a974d02e55fb53d00",
+  "archive_bytes": 126840801
+}

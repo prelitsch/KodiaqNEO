@@ -22,7 +22,7 @@ from visual_build import read_png
 class VisualRevisionTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.ctx = b.load_context()
+        cls.ctx = b.load_context(include_icons=False)
         cls.root = b.PROJECT/'neoui_build/visual_builds'
         cls.root.mkdir(parents=True, exist_ok=True)
         paths = list((b.PROJECT/'resources/masters').rglob('*.png')) + [
