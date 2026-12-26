@@ -1,0 +1,3879 @@
+{
+ "source_new": "neoui_build/v5/NeoUI_v5_skin3.mcf",
+ "source_legacy": "../skin3_before_NeoUI.mcf",
+ "sha1_new": "ddf36f601c909b33056fde1fc3687483537bd2cc",
+ "method": "Records byte-identical between both files, rendered on a PC and reviewed by eye. Not a car screenshot. Indexed records (mode 0x1000) are shown as greyscale. Symbol names from neoui_reports/RESOLVED_RESOURCE_MAP.csv; where a symbol does not show the screen, the role is inferred from appearance.",
+ "total_records": 2345,
+ "untouched": 862,
+ "counts": {
+  "A": 128,
+  "B": 386,
+  "C": 190,
+  "D": 156,
+  "E": 2
+ },
+ "classes": {
+  "A": {
+   "meaning": "Old look, safe to restyle",
+   "groups": {
+    "menu_highlight": {
+     "count": 3,
+     "ids": [
+      2323,
+      2324,
+      2325
+     ],
+     "description": "MENU tile selected / pressed / normal frames (old green frame)",
+     "evidence": "Symbols BUTTONS_SKODA_SPECIFIC_MAIN_MENU_*; on-screen use not verified in the car",
+     "sheets": [
+      "neoui_previews/v5/remaining/A01_menu_highlight_01.png"
+     ]
+    },
+    "map_compass_rings": {
+     "count": 48,
+     "ids": [
+      1420,
+      1421,
+      1422,
+      1423,
+      1424,
+      1425,
+      1426,
+      1427,
+      1428,
+      1429,
+      1430,
+      1431,
+      1432,
+      1433,
+      1434,
+      1435,
+      1436,
+      1437,
+      1438,
+      1439,
+      1440,
+      1441,
+      1442,
+      1443,
+      1444,
+      1445,
+      1446,
+      1447,
+      1448,
+      1449,
+      1450,
+      1451,
+      1452,
+      1453,
+      1454,
+      1455,
+      1456,
+      1457,
+      1458,
+      1459,
+      1460,
+      1461,
+      1462,
+      1463,
+      1464,
+      1465,
+      1466,
+      1467
+     ],
+     "description": "North-arrow compass rings on the map, 2D and 3D, 16 directions",
+     "evidence": "Symbols ICONS_NAVI_N_ARROW_RING_*; map element, direction must stay unchanged",
+     "sheets": [
+      "neoui_previews/v5/remaining/A02_map_compass_rings_01.png"
+     ]
+    },
+    "crosshairs": {
+     "count": 3,
+     "ids": [
+      2322,
+      2343,
+      2344
+     ],
+     "description": "Green map cursor crosshair and sound-position crosshair",
+     "evidence": "Symbols ICONS_NAVI_CROSSHAIR_*, SPECIAL_NO_SCALE_SOUND_SOUND_CROSSHAIR_*",
+     "sheets": [
+      "neoui_previews/v5/remaining/A03_crosshairs_01.png"
+     ]
+    },
+    "button_plates": {
+     "count": 27,
+     "ids": [
+      179,
+      180,
+      850,
+      897,
+      898,
+      905,
+      906,
+      907,
+      919,
+      1062,
+      1063,
+      1104,
+      1106,
+      1107,
+      1108,
+      1138,
+      1146,
+      1150,
+      1151,
+      1387,
+      1393,
+      1525,
+      1571,
+      1888,
+      1920,
+      1942,
+      1943
+     ],
+     "description": "Sharp-cornered dark and silver button plates, frames and popups",
+     "evidence": "Symbols BUTTONS_TYPE*/BACKGROUNDS_*; screen for most TYPE numbers unknown, role inferred from appearance",
+     "sheets": [
+      "neoui_previews/v5/remaining/A04_button_plates_01.png"
+     ]
+    },
+    "selection_glows": {
+     "count": 3,
+     "ids": [
+      1941,
+      1956,
+      2184
+     ],
+     "description": "White glow underlines on buttons and overlays",
+     "evidence": "Symbols BUTTONS_TYPE800/TYPE070, APPCONNECT_OVERLAY; role inferred from appearance",
+     "sheets": [
+      "neoui_previews/v5/remaining/A05_selection_glows_01.png"
+     ]
+    },
+    "bars_and_knobs": {
+     "count": 13,
+     "ids": [
+      29,
+      30,
+      45,
+      46,
+      47,
+      61,
+      70,
+      74,
+      109,
+      1545,
+      1582,
+      1583,
+      1584
+     ],
+     "description": "Leftover progress/scroll bar pieces and glossy round knobs",
+     "evidence": "Symbols PROGRESSBAR/SCROLLBAR/TYPE450/460; some may be tinted by the car at run time",
+     "sheets": [
+      "neoui_previews/v5/remaining/A06_bars_and_knobs_01.png"
+     ]
+    },
+    "drivegreen": {
+     "count": 12,
+     "ids": [
+      31,
+      32,
+      33,
+      34,
+      177,
+      974,
+      1524,
+      2089,
+      2106,
+      2107,
+      2108,
+      2109
+     ],
+     "description": "DriveGreen eco screen: leaf, icons, peak markers, graph background",
+     "evidence": "Symbols *_SKODA_SPECIFIC_THINK_BLUE_GREENLINE_*, SAVING_TIPS_BORDER",
+     "sheets": [
+      "neoui_previews/v5/remaining/A07_drivegreen_01.png"
+     ]
+    },
+    "sport_offroad_dials": {
+     "count": 9,
+     "ids": [
+      1314,
+      1315,
+      1316,
+      1317,
+      2016,
+      2017,
+      2031,
+      2035,
+      2049
+     ],
+     "description": "Off-road / sport instrument faces and temperature icons",
+     "evidence": "Symbols SPORT_INSTRUMENT, OFFROAD_*, SPORT_HMI; whether this car shows them is inferred",
+     "sheets": [
+      "neoui_previews/v5/remaining/A08_sport_offroad_dials_01.png"
+     ]
+    },
+    "pictures_placeholders": {
+     "count": 7,
+     "ids": [
+      545,
+      546,
+      1533,
+      1534,
+      2125,
+      2220,
+      2327
+     ],
+     "description": "No-image placeholders, picture viewer default, Wi-Fi globe, navigation loading world map",
+     "evidence": "Symbols IMAGE_ERROR, IMAGE_DEFAULT, PICTURE_VIEWER_DEFAULT, WLAN_BACKGROUND, LOADING_NAVI",
+     "sheets": [
+      "neoui_previews/v5/remaining/A09_pictures_placeholders_01.png"
+     ]
+    },
+    "fuel_poi_badges": {
+     "count": 3,
+     "ids": [
+      401,
+      402,
+      403
+     ],
+     "description": "Glossy blue fuel / LPG / CNG badges",
+     "evidence": "Symbols ICONS_NAVI_POI_*GAS*; may act as map markers, confirm before restyling",
+     "sheets": [
+      "neoui_previews/v5/remaining/A10_fuel_poi_badges_01.png"
+     ]
+    }
+   }
+  },
+  "B": {
+   "meaning": "Old look but should stay",
+   "groups": {
+    "warning_status_lamps": {
+     "count": 105,
+     "ids": [
+      197,
+      198,
+      199,
+      200,
+      201,
+      202,
+      203,
+      204,
+      205,
+      207,
+      208,
+      209,
+      210,
+      211,
+      212,
+      213,
+      214,
+      215,
+      216,
+      217,
+      218,
+      219,
+      220,
+      221,
+      222,
+      223,
+      224,
+      225,
+      226,
+      227,
+      228,
+      229,
+      230,
+      231,
+      232,
+      233,
+      234,
+      235,
+      236,
+      237,
+      238,
+      239,
+      240,
+      241,
+      242,
+      243,
+      244,
+      245,
+      246,
+      247,
+      248,
+      249,
+      250,
+      251,
+      252,
+      253,
+      254,
+      255,
+      256,
+      257,
+      258,
+      259,
+      260,
+      261,
+      262,
+      263,
+      264,
+      265,
+      266,
+      267,
+      268,
+      269,
+      270,
+      271,
+      272,
+      273,
+      274,
+      275,
+      276,
+      277,
+      278,
+      279,
+      280,
+      281,
+      282,
+      283,
+      284,
+      285,
+      286,
+      287,
+      288,
+      289,
+      290,
+      291,
+      292,
+      293,
+      294,
+      295,
+      296,
+      297,
+      298,
+      299,
+      300,
+      301,
+      302
+     ]
+    },
+    "sos_emergency": {
+     "count": 7,
+     "ids": [
+      337,
+      981,
+      1175,
+      1755,
+      1842,
+      1913,
+      1914
+     ]
+    },
+    "road_route_turn_arrows": {
+     "count": 77,
+     "ids": [
+      23,
+      63,
+      64,
+      65,
+      76,
+      77,
+      78,
+      79,
+      129,
+      130,
+      432,
+      433,
+      434,
+      435,
+      436,
+      437,
+      438,
+      439,
+      732,
+      733,
+      924,
+      925,
+      926,
+      927,
+      928,
+      929,
+      930,
+      931,
+      932,
+      933,
+      934,
+      935,
+      936,
+      937,
+      938,
+      939,
+      940,
+      941,
+      942,
+      943,
+      1208,
+      1209,
+      1210,
+      1211,
+      1212,
+      1213,
+      1214,
+      1215,
+      1216,
+      1217,
+      1218,
+      1219,
+      1220,
+      1221,
+      1222,
+      1223,
+      1224,
+      1225,
+      1226,
+      1227,
+      1228,
+      1229,
+      1230,
+      1231,
+      1232,
+      1233,
+      1234,
+      1235,
+      1236,
+      1237,
+      1238,
+      1239,
+      1240,
+      1241,
+      1242,
+      1243,
+      1944
+     ]
+    },
+    "map_pins_and_markers": {
+     "count": 11,
+     "ids": [
+      393,
+      394,
+      395,
+      396,
+      397,
+      398,
+      399,
+      400,
+      409,
+      451,
+      1244
+     ]
+    },
+    "traffic_camera_vehicle_warnings": {
+     "count": 10,
+     "ids": [
+      691,
+      797,
+      1161,
+      1162,
+      1183,
+      1184,
+      1185,
+      1186,
+      1187,
+      2288
+     ]
+    },
+    "flags": {
+     "count": 41,
+     "ids": [
+      548,
+      549,
+      550,
+      551,
+      552,
+      553,
+      554,
+      555,
+      556,
+      557,
+      558,
+      559,
+      560,
+      561,
+      562,
+      563,
+      564,
+      565,
+      566,
+      567,
+      568,
+      569,
+      570,
+      571,
+      572,
+      573,
+      574,
+      575,
+      576,
+      577,
+      578,
+      579,
+      580,
+      581,
+      582,
+      583,
+      584,
+      585,
+      586,
+      587,
+      588
+     ]
+    },
+    "logos_brands_qr": {
+     "count": 34,
+     "ids": [
+      96,
+      97,
+      98,
+      110,
+      111,
+      112,
+      629,
+      848,
+      849,
+      983,
+      1169,
+      1171,
+      1174,
+      1176,
+      1326,
+      1377,
+      1378,
+      1419,
+      1513,
+      1529,
+      1670,
+      1671,
+      1672,
+      1737,
+      1739,
+      1740,
+      1741,
+      1742,
+      1884,
+      1885,
+      1923,
+      1989,
+      1990,
+      1991
+     ]
+    },
+    "letters_digits_text": {
+     "count": 88,
+     "ids": [
+      160,
+      161,
+      589,
+      826,
+      828,
+      835,
+      836,
+      837,
+      852,
+      853,
+      854,
+      855,
+      856,
+      857,
+      858,
+      859,
+      860,
+      861,
+      862,
+      863,
+      864,
+      865,
+      866,
+      867,
+      868,
+      869,
+      870,
+      871,
+      872,
+      873,
+      874,
+      875,
+      876,
+      877,
+      878,
+      879,
+      880,
+      881,
+      882,
+      883,
+      884,
+      885,
+      886,
+      887,
+      888,
+      889,
+      890,
+      891,
+      892,
+      903,
+      904,
+      1468,
+      1469,
+      1470,
+      1471,
+      1472,
+      1473,
+      1474,
+      1475,
+      1476,
+      1477,
+      1478,
+      1479,
+      1480,
+      1481,
+      1482,
+      1483,
+      1484,
+      1485,
+      1486,
+      1487,
+      1488,
+      1489,
+      2110,
+      2111,
+      2112,
+      2113,
+      2114,
+      2115,
+      2116,
+      2117,
+      2118,
+      2119,
+      2120,
+      2121,
+      2122,
+      2123,
+      2124
+     ]
+    },
+    "colour_keys": {
+     "count": 4,
+     "ids": [
+      615,
+      616,
+      617,
+      618
+     ]
+    },
+    "test_patterns": {
+     "count": 9,
+     "ids": [
+      2291,
+      2292,
+      2293,
+      2294,
+      2295,
+      2296,
+      2297,
+      2299,
+      2300
+     ]
+    }
+   }
+  },
+  "C": {
+   "meaning": "No visible design to change (blank, solid, mask, faint, plain, or consistent)",
+   "ids": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    12,
+    13,
+    14,
+    16,
+    17,
+    18,
+    20,
+    22,
+    36,
+    37,
+    38,
+    41,
+    49,
+    67,
+    68,
+    72,
+    75,
+    80,
+    81,
+    82,
+    85,
+    86,
+    145,
+    147,
+    148,
+    149,
+    150,
+    151,
+    152,
+    165,
+    166,
+    167,
+    171,
+    172,
+    174,
+    175,
+    176,
+    178,
+    181,
+    182,
+    184,
+    186,
+    188,
+    189,
+    191,
+    823,
+    847,
+    851,
+    895,
+    896,
+    901,
+    908,
+    922,
+    923,
+    961,
+    962,
+    964,
+    969,
+    970,
+    972,
+    973,
+    975,
+    976,
+    1079,
+    1105,
+    1112,
+    1115,
+    1136,
+    1137,
+    1139,
+    1144,
+    1145,
+    1149,
+    1156,
+    1257,
+    1320,
+    1322,
+    1323,
+    1324,
+    1325,
+    1327,
+    1370,
+    1379,
+    1388,
+    1394,
+    1522,
+    1526,
+    1527,
+    1528,
+    1530,
+    1532,
+    1541,
+    1542,
+    1543,
+    1544,
+    1546,
+    1568,
+    1570,
+    1581,
+    1627,
+    1675,
+    1676,
+    1677,
+    1678,
+    1679,
+    1680,
+    1708,
+    1710,
+    1711,
+    1724,
+    1725,
+    1729,
+    1744,
+    1745,
+    1746,
+    1747,
+    1748,
+    1749,
+    1750,
+    1751,
+    1752,
+    1753,
+    1756,
+    1787,
+    1790,
+    1791,
+    1886,
+    1887,
+    1889,
+    1906,
+    1911,
+    1915,
+    1917,
+    1918,
+    1921,
+    1922,
+    1924,
+    1957,
+    1958,
+    1959,
+    1995,
+    2002,
+    2014,
+    2048,
+    2050,
+    2051,
+    2063,
+    2064,
+    2065,
+    2066,
+    2067,
+    2068,
+    2069,
+    2070,
+    2071,
+    2072,
+    2073,
+    2074,
+    2075,
+    2085,
+    2086,
+    2090,
+    2091,
+    2128,
+    2130,
+    2131,
+    2151,
+    2153,
+    2159,
+    2160,
+    2284,
+    2286,
+    2287,
+    2290,
+    2298,
+    2302,
+    2303,
+    2319,
+    2334,
+    2339,
+    2342,
+    2345
+   ]
+  },
+  "D": {
+   "meaning": "Other car versions, markets, equipment, per-language help",
+   "groups": {
+    "per_language_help_pictures": {
+     "count": 58,
+     "ids": [
+      2222,
+      2223,
+      2224,
+      2225,
+      2226,
+      2227,
+      2228,
+      2229,
+      2230,
+      2231,
+      2232,
+      2233,
+      2234,
+      2235,
+      2236,
+      2237,
+      2238,
+      2239,
+      2240,
+      2241,
+      2242,
+      2243,
+      2244,
+      2245,
+      2246,
+      2247,
+      2248,
+      2249,
+      2250,
+      2251,
+      2252,
+      2253,
+      2254,
+      2255,
+      2256,
+      2257,
+      2258,
+      2259,
+      2260,
+      2261,
+      2262,
+      2263,
+      2264,
+      2265,
+      2266,
+      2267,
+      2268,
+      2269,
+      2270,
+      2271,
+      2272,
+      2273,
+      2274,
+      2275,
+      2276,
+      2277,
+      2278,
+      2279
+     ]
+    },
+    "hybrid_electric": {
+     "count": 49,
+     "ids": [
+      9,
+      10,
+      21,
+      62,
+      106,
+      146,
+      193,
+      194,
+      844,
+      1148,
+      1349,
+      1514,
+      1572,
+      1573,
+      1574,
+      1575,
+      1576,
+      1577,
+      1578,
+      1579,
+      1580,
+      1673,
+      1674,
+      1728,
+      1925,
+      1926,
+      2003,
+      2004,
+      2005,
+      2006,
+      2007,
+      2008,
+      2009,
+      2010,
+      2011,
+      2012,
+      2013,
+      2052,
+      2053,
+      2054,
+      2055,
+      2056,
+      2057,
+      2058,
+      2059,
+      2060,
+      2061,
+      2062,
+      2129
+     ]
+    },
+    "vw_think_blue_and_brand": {
+     "count": 30,
+     "ids": [
+      24,
+      25,
+      26,
+      27,
+      28,
+      1147,
+      1531,
+      1536,
+      1537,
+      1539,
+      1626,
+      1945,
+      1946,
+      1947,
+      1948,
+      1949,
+      1950,
+      1951,
+      1952,
+      1953,
+      1954,
+      1955,
+      2152,
+      2154,
+      2155,
+      2156,
+      2157,
+      2158,
+      2285,
+      2308
+     ]
+    },
+    "range_monitor": {
+     "count": 5,
+     "ids": [
+      2183,
+      2185,
+      2186,
+      2187,
+      2301
+     ]
+    },
+    "tv_tuner_optional": {
+     "count": 4,
+     "ids": [
+      1064,
+      1065,
+      1066,
+      1625
+     ]
+    },
+    "other_markets": {
+     "count": 4,
+     "ids": [
+      162,
+      163,
+      164,
+      2326
+     ]
+    },
+    "other_audio_and_profile_images": {
+     "count": 6,
+     "ids": [
+      2304,
+      2305,
+      2306,
+      2307,
+      2310,
+      2311
+     ]
+    }
+   }
+  },
+  "E": {
+   "meaning": "Unclear",
+   "groups": {
+    "swipe_animation_red_blocks": {
+     "count": 2,
+     "ids": [
+      195,
+      196
+     ]
+    }
+   }
+  }
+ },
+ "symbols": {
+  "1": [
+   "BACKGROUNDS_SEAT_SPECIFIC_CAR_SEP_BARS_ECO_BAR_CURSOR_PNGJ",
+   "BACKGROUNDS_SEAT_SPECIFIC_CAR_SEP_BARS_ECO_BAR_POINTS_PNGD",
+   "BACKGROUNDS_SEAT_SPECIFIC_CAR_SEP_ECO_ECO_BLUE_PNG",
+   "BACKGROUNDS_SEAT_SPECIFIC_CAR_SEP_ECO_ECO_GREY_PNG"
+  ],
+  "2": [
+   "BACKGROUNDS_MAIN_MENU_MAIN_MENU_SPOT_PNG",
+   "BACKGROUNDS_OPS_MINI_OVERLAY_OPS_MINI_OVERLAY_GRADIENT_PNG",
+   "BACKGROUNDS_PREVIEW_SPELLER_PREVIEW_SPELLER_GRADIENT_PNG",
+   "BACKGROUNDS_RVC_BUTTONCONTAINER_RVC_BUTTONCONTAINER_GRADIENT_PNG"
+  ],
+  "3": [
+   "BACKGROUNDS_HANDWRITING_STROKE_PNG"
+  ],
+  "4": [
+   "BACKGROUNDS_SDS_DIVIDE_VERTICAL_PNG0"
+  ],
+  "5": [
+   "BACKGROUNDS_SDS_DIVIDE_HORIZONTAL_PNGO"
+  ],
+  "6": [
+   "BACKGROUNDS_MAIN_MENU_MAIN_MENU_DIVIDER_VERTICAL_PNG"
+  ],
+  "7": [
+   "BACKGROUNDS_RVC_BUTTONCONTAINER_RVC_ALPHA_50_PNG"
+  ],
+  "8": [
+   "BACKGROUNDS_LIST_DIVIDE_HORIZONTAL_SPELLER_PNG"
+  ],
+  "9": [
+   "BACKGROUNDS_ZERO_EMISSION_ZERO_EMISSION_BAR_PEAK_RECUPERATION_PNGH"
+  ],
+  "10": [
+   "BACKGROUNDS_ZERO_EMISSION_ZERO_EMISSION_BAR_PEAK_PREVIOUS_PNGP"
+  ],
+  "12": [
+   "BACKGROUNDS_MIRROR_ALPHA_C_PNG"
+  ],
+  "13": [
+   "SPECIAL_NO_SCALE_CAR_TIRE_PRESSURE_CAR_PRESSURE_DIVIDER_PNGA"
+  ],
+  "14": [
+   "BACKGROUNDS_MIRROR_ALPHA_B_PNG"
+  ],
+  "16": [
+   "BACKGROUNDS_PREMIUM_GENERAL_DIVIDER_LIST_HORIZONTAL_PNG3"
+  ],
+  "17": [
+   "BACKGROUNDS_LIST_DIVIDE_HORIZONTAL_HYBRID_PNG1",
+   "BACKGROUNDS_LIST_DIVIDE_HORIZONTAL_SCROLLING_PNG"
+  ],
+  "18": [
+   "BACKGROUNDS_LIST_DIVIDE_HORIZONTAL_OVERLAY_PNG"
+  ],
+  "20": [
+   "BACKGROUNDS_CURSOR_IMAGE_PNG"
+  ],
+  "21": [
+   "BACKGROUNDS_ZERO_EMISSION_CURRENT_EMISSION_BAR_EDGE_PNGC"
+  ],
+  "22": [
+   "BACKGROUNDS_LIST_DIVIDE_VERTICAL_PNG"
+  ],
+  "23": [
+   "SPECIAL_NO_SCALE_LANE_GUIDANCE_SEPARATOR_PNG"
+  ],
+  "24": [
+   "BACKGROUNDS_THINK_BLUE_THINK_BLUE_PEAK_PREVIOUS_PNGH"
+  ],
+  "25": [
+   "BACKGROUNDS_THINK_BLUE_THINK_BLUE_PEAK_HYBRID_CONSUMPTION_PNGC"
+  ],
+  "26": [
+   "BACKGROUNDS_THINK_BLUE_THINK_BLUE_PEAK_DOWN_PREVIOUS_PNG"
+  ],
+  "27": [
+   "BACKGROUNDS_THINK_BLUE_THINK_BLUE_PEAK_DOWN_HYBRID_CONSUMPTION_PNG"
+  ],
+  "28": [
+   "BACKGROUNDS_THINK_BLUE_THINK_BLUE_PEAK_DOWN_CONSUMPTION_PNG8"
+  ],
+  "29": [
+   "BACKGROUNDS_SCROLLBAR_COVERFLOW_SCROLLBAR_COVERFLOW_FG_C_06_PNGH"
+  ],
+  "30": [
+   "BACKGROUNDS_SCROLLBAR_COVERFLOW_SCROLLBAR_COVERFLOW_BG_06_PNG"
+  ],
+  "31": [
+   "BACKGROUNDS_SKODA_SPECIFIC_THINK_BLUE_GREENLINE_PEAK_DOWN_CONS_PNG"
+  ],
+  "32": [
+   "BACKGROUNDS_SKODA_SPECIFIC_THINK_BLUE_GREENLINE_PEAK_DOWN_PNGL"
+  ],
+  "33": [
+   "BACKGROUNDS_SKODA_SPECIFIC_THINK_BLUE_GREENLINE_PEAK_CONS_NEG_PNGH"
+  ],
+  "34": [
+   "BACKGROUNDS_SKODA_SPECIFIC_THINK_BLUE_GREENLINE_PEAK_CONS_PNGI"
+  ],
+  "36": [
+   "BACKGROUNDS_VIDEO_OVERLAY_PNG"
+  ],
+  "37": [
+   "BACKGROUNDS_LIST_FRAME_SPLITSCREEN_PNG"
+  ],
+  "38": [
+   "BACKGROUNDS_PREMIUM_PHONE_MIRROR_ALPHA_PHONE_A_PNG"
+  ],
+  "41": [
+   "BACKGROUNDS_PREMIUM_INDICATOR_DOTS_DOT_PASSIVE_06_PNGA"
+  ],
+  "45": [
+   "BACKGROUNDS_PROGRESSBAR_VOLUME_PROGRESSBAR_VOLUME_FG_C_04_PNGF"
+  ],
+  "46": [
+   "BACKGROUNDS_PROGRESSBAR_PROGRESSBAR_BG_06_PNGD",
+   "BACKGROUNDS_PROGRESSBAR_VOLUME_PROGRESSBAR_VOLUME_BG_06_PNGF"
+  ],
+  "47": [
+   "BACKGROUNDS_PROGRESSBAR_VOLUME_PROGRESSBAR_VOLUME_BG_04_PNGD"
+  ],
+  "49": [
+   "BACKGROUNDS_LIST_FRAME_FOOTER_LIST_FRAME_FOOTER_C_PNG"
+  ],
+  "61": [
+   "BACKGROUNDS_PROGRESSBAR_MEDIA_PROGRESSBAR_MEDIA_BG_06_PNGP"
+  ],
+  "62": [
+   "BACKGROUNDS_PROGRESSBAR_ETRAK_PROGRESSBAR_ETRAK_FG_C_06_PNGJ"
+  ],
+  "63": [
+   "ICONS_NAVI_ALTERNATIVE_ROUTE_ALTERNATIVE_ROUTE_COLOR_SHORTEST_PNGK"
+  ],
+  "64": [
+   "ICONS_NAVI_ALTERNATIVE_ROUTE_ALTERNATIVE_ROUTE_COLOR_FASTEST_PNG"
+  ],
+  "65": [
+   "ICONS_NAVI_ALTERNATIVE_ROUTE_ALTERNATIVE_ROUTE_COLOR_ECO_PNG"
+  ],
+  "67": [
+   "BACKGROUNDS_CLIMATE_POP_UP_CLIMATE_POP_UP_DIVIDE_HORIZONTAL_PNG"
+  ],
+  "68": [
+   "BACKGROUNDS_SKODA_SPECIFIC_AMBIENT_AMBIENT_BACKGROUND_PNG"
+  ],
+  "70": [
+   "BACKGROUNDS_PROGRESSBAR_ECO_DETAIL_PROGRESSBAR_ECO_DETAIL_FG_C_04_PNGN"
+  ],
+  "72": [
+   "BACKGROUNDS_PROGRESSBAR_ECO_DETAIL_PROGRESSBAR_ECO_DETAIL_BG_04_PNGB"
+  ],
+  "74": [
+   "BACKGROUNDS_PROGRESSBAR_ECO_PROGRESSBAR_ECO_FG_C_04_PNG"
+  ],
+  "75": [
+   "DUMMY_GRAPHIC_PNG"
+  ],
+  "76": [
+   "SPECIAL_NO_SCALE_LANE_GUIDANCE_END_OPEN_R_PNG8"
+  ],
+  "77": [
+   "SPECIAL_NO_SCALE_LANE_GUIDANCE_END_OPEN_L_PNG9"
+  ],
+  "78": [
+   "SPECIAL_NO_SCALE_LANE_GUIDANCE_END_CLOSE_R_PNG"
+  ],
+  "79": [
+   "SPECIAL_NO_SCALE_LANE_GUIDANCE_END_CLOSE_L_PNG"
+  ],
+  "80": [
+   "BACKGROUNDS_PREMIUM_SPLITSCREEN_EXITVIEW_EXITVIEW_TILE_OVERLAY_TOP_PNG"
+  ],
+  "81": [
+   "BACKGROUNDS_PREMIUM_SPLITSCREEN_EXITVIEW_EXITVIEW_TILE_OVERLAY_PNG"
+  ],
+  "82": [
+   "BACKGROUNDS_PREMIUM_AUDIO_TUNER_TUNER_TEXT_BACKGROUND_PNG"
+  ],
+  "85": [
+   "BACKGROUNDS_LIST_MASK_DETAIL_SPECIAL_PNG"
+  ],
+  "86": [
+   "BACKGROUNDS_LIST_MASK_PNG",
+   "BACKGROUNDS_LIST_MASK_PNG1",
+   "BACKGROUNDS_LIST_MASK_SETUP_PNG"
+  ],
+  "96": [
+   "ICONS_GENERAL_STATUS_LINE_QI_PASSIVE_PNG"
+  ],
+  "97": [
+   "ICONS_GENERAL_STATUS_LINE_QI_ERROR_PNG"
+  ],
+  "98": [
+   "ICONS_GENERAL_STATUS_LINE_QI_ACTIVE_PNG4"
+  ],
+  "106": [
+   "ICONS_CAR_HYBRID_MODE_E_MODE_OFF_INFO_E_MODE_OFF_INFO_06_PNG"
+  ],
+  "109": [
+   "BACKGROUNDS_CAPACITY_BAR_CAPACITY_BAR_BG_06_PNG"
+  ],
+  "110": [
+   "ICONS_GENERAL_STATUS_LINE_VICS_ONLINE_PNG6"
+  ],
+  "111": [
+   "ICONS_GENERAL_STATUS_LINE_VICS_DISABLED_PNG7"
+  ],
+  "112": [
+   "ICONS_GENERAL_STATUS_LINE_VICS_AVAILABLE_PNG"
+  ],
+  "129": [
+   "ICONS_CAR_BORDCOMPUTER_INDICATOR_RIGHT_INDICATOR_RIGHT_ON_PNGI"
+  ],
+  "130": [
+   "ICONS_CAR_BORDCOMPUTER_INDICATOR_RIGHT_INDICATOR_RIGHT_OFF_PNG"
+  ],
+  "145": [
+   "DUMMY_ICON_GLOW_PNG",
+   "DUMMY_TRANSPARENT_PNG"
+  ],
+  "146": [
+   "BACKGROUNDS_ZERO_EMISSION_ZERO_EMISSION_BAR_RECUPERATION_PNG"
+  ],
+  "147": [
+   "BACKGROUNDS_BACKGROUND_NAVI_PNG3",
+   "BACKGROUNDS_BLACKSCREEN_PNG",
+   "BACKGROUNDS_BLACKSCREEN_PNG8",
+   "BACKGROUNDS_THINK_BLUE_THINK_BLUE_BAR_PNG"
+  ],
+  "148": [
+   "BACKGROUNDS_ZERO_EMISSION_ZERO_EMISSION_BAR_ALPHA_PNG"
+  ],
+  "149": [
+   "BACKGROUNDS_THINK_BLUE_THINK_BLUE_BAR_ALPHA_PNG4"
+  ],
+  "150": [
+   "BACKGROUNDS_POI_MAP_OVERLAY_PNG"
+  ],
+  "151": [
+   "BACKGROUNDS_BACKGROUND_PUSH_UP_PNG"
+  ],
+  "152": [
+   "BACKGROUNDS_BACKGROUND_POP_UP_PNG"
+  ],
+  "160": [
+   "ICONS_GENERAL_STATUS_LINE_PUK_PNG"
+  ],
+  "161": [
+   "ICONS_GENERAL_STATUS_LINE_PIN_PNG"
+  ],
+  "162": [
+   "ICONS_GENERAL_STATUS_LINE_ETC_LAST_PAYMENT_PNG",
+   "ICONS_GENERAL_STATUS_LINE_ETC_OK_PNG"
+  ],
+  "163": [
+   "ICONS_GENERAL_STATUS_LINE_ETC_NOT_READY_PNG9"
+  ],
+  "164": [
+   "ICONS_GENERAL_STATUS_LINE_ETC_ERROR_PNG6"
+  ],
+  "165": [
+   "BACKGROUNDS_RVC_BUTTONCONTAINER_RVC_BUTTONCONTAINER_BIRDVIEW_DISPLAYMODE_PNG",
+   "BACKGROUNDS_RVC_BUTTONCONTAINER_RVC_BUTTONCONTAINER_BIRDVIEW_INTERACTIVEMODE_PNG"
+  ],
+  "166": [
+   "BACKGROUNDS_FRAME_PNG"
+  ],
+  "167": [
+   "BACKGROUNDS_SDS_HEADLINE_BOTTOM_WHITE_PNG",
+   "BACKGROUNDS_SDS_HEADLINE_BOTTOM_WHITE_PNG4"
+  ],
+  "171": [
+   "BUTTONS_SKODA_SPECIFIC_TVTUNER_DTV_BUTTON_BACKGROUND_UP_SEPARATOR_PNGS"
+  ],
+  "172": [
+   "BUTTONS_SKODA_SPECIFIC_TVTUNER_DTV_BUTTON_BACKGROUND_RIGHT_SEPARATOR_PNG"
+  ],
+  "174": [
+   "BUTTONS_SKODA_SPECIFIC_TVTUNER_DTV_BUTTON_BACKGROUND_LEFT_SEPARATOR_PNGR"
+  ],
+  "175": [
+   "BUTTONS_SKODA_SPECIFIC_TVTUNER_DTV_BUTTON_BACKGROUND_DOWN_SEPARATOR_PNG"
+  ],
+  "176": [
+   "BACKGROUNDS_SAVING_TIPS_MASK_PNG"
+  ],
+  "177": [
+   "BACKGROUNDS_SAVING_TIPS_BORDER_PNG"
+  ],
+  "178": [
+   "BACKGROUNDS_SAVING_TIPS_AREA_PNG"
+  ],
+  "179": [
+   "BACKGROUNDS_MIRROR_LINK_BUTTONCONTAINER_MIRROR_LINK_BUTTONCONTAINER_INTERACTIVEMODE_PNG"
+  ],
+  "180": [
+   "BACKGROUNDS_MAP_BUTTONCONTAINER_MAP_BUTTONCONTAINER_DISPLAYMODE_PNGK"
+  ],
+  "181": [
+   "BACKGROUNDS_MAP_BUTTONCONTAINER_MAP_BUTTONCONTAINER_DISABLED_PNG"
+  ],
+  "182": [
+   "BACKGROUNDS_FLYING_WINDOW_FLYING_WINDOW_ARROW_RIGHT_ALPHA_PNGB"
+  ],
+  "184": [
+   "BACKGROUNDS_FLYING_WINDOW_FLYING_WINDOW_ARROW_LEFT_ALPHA_PNG"
+  ],
+  "186": [
+   "BACKGROUNDS_SUBSPELLER_SUBSPELLER_ARROW_ALPHA_PNG6"
+  ],
+  "188": [
+   "BACKGROUNDS_PREVIEW_SPELLER_PREVIEW_SPELLER_ARROW_ALPHA_PNG"
+  ],
+  "189": [
+   "BACKGROUNDS_FLYING_WINDOW_FLYING_WINDOW_ARROW_UP_ALPHA_PNG"
+  ],
+  "191": [
+   "BACKGROUNDS_FLYING_WINDOW_FLYING_WINDOW_ARROW_DOWN_ALPHA_PNG"
+  ],
+  "193": [
+   "BACKGROUNDS_ZERO_EMISSION_ZERO_EMISSION_BAR_GRADIENT_RECUPERATION_PNGL"
+  ],
+  "194": [
+   "BACKGROUNDS_ZERO_EMISSION_ZERO_EMISSION_BAR_GRADIENT_PREVIOUS_PNG"
+  ],
+  "195": [
+   "ICONS_GENERAL_SWIPE_ANIM_SWIPE_ANIM_00_PNG",
+   "ICONS_GENERAL_SWIPE_ANIM_SWIPE_ANIM_01_PNG",
+   "ICONS_GENERAL_SWIPE_ANIM_SWIPE_ANIM_02_PNG",
+   "ICONS_GENERAL_SWIPE_ANIM_SWIPE_ANIM_03_PNG"
+  ],
+  "196": [
+   "ICONS_GENERAL_SWIPE_ANIM_SWIPE_ANIM_10_PNG",
+   "ICONS_GENERAL_SWIPE_ANIM_SWIPE_ANIM_11_PNG"
+  ],
+  "197": [
+   "SPECIAL_NO_SCALE_CAR_WARNICONS_WINTERREIFEN_KMH_L_PNG"
+  ],
+  "198": [
+   "SPECIAL_NO_SCALE_CAR_WARNICONS_WAHLHEBEL_L_W_PNG"
+  ],
+  "199": [
+   "SPECIAL_NO_SCALE_CAR_WARNICONS_TC_OFF_L_Y_PNG5"
+  ],
+  "200": [
+   "SPECIAL_NO_SCALE_CAR_WARNICONS_RTA_L_Y_PNG"
+  ],
+  "201": [
+   "SPECIAL_NO_SCALE_CAR_WARNICONS_RLE_L_Y_PNG"
+  ],
+  "202": [
+   "SPECIAL_NO_SCALE_CAR_WARNICONS_RLE_L_R_PNG"
+  ],
+  "203": [
+   "SPECIAL_NO_SCALE_CAR_WARNICONS_PRE_CRASH_L_Y_PNG"
+  ],
+  "204": [
+   "SPECIAL_NO_SCALE_CAR_WARNICONS_POWER_LIMIT_L_Y_PNG"
+  ],
+  "205": [
+   "SPECIAL_NO_SCALE_CAR_WARNICONS_PARK_L_R_PNG4"
+  ],
+  "207": [
+   "SPECIAL_NO_SCALE_CAR_WARNICONS_MORE_WARNINGS_MORE_WARNINGS_L_Y_06_PNG8"
+  ],
+  "208": [
+   "SPECIAL_NO_SCALE_CAR_WARNICONS_K_1_23_L_Y_PNG8"
+  ],
+  "209": [
+   "SPECIAL_NO_SCALE_CAR_WARNICONS_K_1_19_L_W_PNG"
+  ],
+  "210": [
+   "SPECIAL_NO_SCALE_CAR_WARNICONS_KAFFEE_TASSE_L_W_PNG8"
+  ],
+  "211": [
+   "SPECIAL_NO_SCALE_CAR_WARNICONS_I_1_58_L_W_PNG8"
+  ],
+  "212": [
+   "SPECIAL_NO_SCALE_CAR_WARNICONS_HYBRID_L_Y_PNG8"
+  ],
+  "213": [
+   "SPECIAL_NO_SCALE_CAR_WARNICONS_HYBRID_L_W_PNG8"
+  ],
+  "214": [
+   "SPECIAL_NO_SCALE_CAR_WARNICONS_HYBRID_L_R_PNG8"
+  ],
+  "215": [
+   "SPECIAL_NO_SCALE_CAR_WARNICONS_H_2_19_L_Y_PNG8"
+  ],
+  "216": [
+   "SPECIAL_NO_SCALE_CAR_WARNICONS_H_2_19_L_W_PNG8"
+  ],
+  "217": [
+   "SPECIAL_NO_SCALE_CAR_WARNICONS_H_2_16_L_Y_PNG8"
+  ],
+  "218": [
+   "SPECIAL_NO_SCALE_CAR_WARNICONS_H_2_16_L_W_PNG"
+  ],
+  "219": [
+   "SPECIAL_NO_SCALE_CAR_WARNICONS_H_2_16_OFF_L_Y_PNG8"
+  ],
+  "220": [
+   "SPECIAL_NO_SCALE_CAR_WARNICONS_H_2_15_L_Y_PNG8"
+  ],
+  "221": [
+   "SPECIAL_NO_SCALE_CAR_WARNICONS_H_2_13_L_Y_PNG"
+  ],
+  "222": [
+   "SPECIAL_NO_SCALE_CAR_WARNICONS_H_2_13_OFF_L_Y_PNG8"
+  ],
+  "223": [
+   "SPECIAL_NO_SCALE_CAR_WARNICONS_H_2_04_L_Y_PNG8"
+  ],
+  "224": [
+   "SPECIAL_NO_SCALE_CAR_WARNICONS_H_1_32_L_Y_PNG8"
+  ],
+  "225": [
+   "SPECIAL_NO_SCALE_CAR_WARNICONS_H_1_19_L_Y_PNG8"
+  ],
+  "226": [
+   "SPECIAL_NO_SCALE_CAR_WARNICONS_H_1_11_L_Y_PNG8"
+  ],
+  "227": [
+   "SPECIAL_NO_SCALE_CAR_WARNICONS_H_1_03_L_Y_PNG8"
+  ],
+  "228": [
+   "SPECIAL_NO_SCALE_CAR_WARNICONS_H_1_01_L_Y_PNG8"
+  ],
+  "229": [
+   "SPECIAL_NO_SCALE_CAR_WARNICONS_H_1_01_L_W_PNG8"
+  ],
+  "230": [
+   "SPECIAL_NO_SCALE_CAR_WARNICONS_H_1_01_L_R_PNG8"
+  ],
+  "231": [
+   "SPECIAL_NO_SCALE_CAR_WARNICONS_G_4_19_L_Y_PNG8"
+  ],
+  "232": [
+   "SPECIAL_NO_SCALE_CAR_WARNICONS_G_4_19_L_W_PNG8"
+  ],
+  "233": [
+   "SPECIAL_NO_SCALE_CAR_WARNICONS_G_4_19_L_R_PNG8"
+  ],
+  "234": [
+   "SPECIAL_NO_SCALE_CAR_WARNICONS_G_4_01_L_Y_PNG8"
+  ],
+  "235": [
+   "SPECIAL_NO_SCALE_CAR_WARNICONS_G_4_01_L_R_PNG8"
+  ],
+  "236": [
+   "SPECIAL_NO_SCALE_CAR_WARNICONS_G_3_15_L_Y_PNG8"
+  ],
+  "237": [
+   "SPECIAL_NO_SCALE_CAR_WARNICONS_G_3_12_L_Y_PNG8"
+  ],
+  "238": [
+   "SPECIAL_NO_SCALE_CAR_WARNICONS_G_3_12_L_W_PNG8"
+  ],
+  "239": [
+   "SPECIAL_NO_SCALE_CAR_WARNICONS_G_3_12_L_R_PNG8"
+  ],
+  "240": [
+   "SPECIAL_NO_SCALE_CAR_WARNICONS_G_3_06_L_Y_PNG8"
+  ],
+  "241": [
+   "SPECIAL_NO_SCALE_CAR_WARNICONS_G_3_06_L_R_PNG8"
+  ],
+  "242": [
+   "SPECIAL_NO_SCALE_CAR_WARNICONS_G_3_04_L_Y_PNG8"
+  ],
+  "243": [
+   "SPECIAL_NO_SCALE_CAR_WARNICONS_G_2_10_L_Y_PNG8"
+  ],
+  "244": [
+   "SPECIAL_NO_SCALE_CAR_WARNICONS_G_2_09_L_Y_PNG8"
+  ],
+  "245": [
+   "SPECIAL_NO_SCALE_CAR_WARNICONS_G_2_04_L_Y_PNG8"
+  ],
+  "246": [
+   "SPECIAL_NO_SCALE_CAR_WARNICONS_G_2_01_L_Y_PNG8"
+  ],
+  "247": [
+   "SPECIAL_NO_SCALE_CAR_WARNICONS_G_2_01_L_W_PNG8"
+  ],
+  "248": [
+   "SPECIAL_NO_SCALE_CAR_WARNICONS_G_1_23_L_Y_PNG8"
+  ],
+  "249": [
+   "SPECIAL_NO_SCALE_CAR_WARNICONS_G_1_23_L_W_PNG"
+  ],
+  "250": [
+   "SPECIAL_NO_SCALE_CAR_WARNICONS_G_1_23_OFF_L_W_PNGA"
+  ],
+  "251": [
+   "SPECIAL_NO_SCALE_CAR_WARNICONS_G_1_23_OFF_USER_L_W_PNG"
+  ],
+  "252": [
+   "SPECIAL_NO_SCALE_CAR_WARNICONS_G_1_21_L_Y_PNG8"
+  ],
+  "253": [
+   "SPECIAL_NO_SCALE_CAR_WARNICONS_G_1_21_L_W_PNG8"
+  ],
+  "254": [
+   "SPECIAL_NO_SCALE_CAR_WARNICONS_G_1_21_L_R_PNG"
+  ],
+  "255": [
+   "SPECIAL_NO_SCALE_CAR_WARNICONS_G_1_21_FEHLER_L_Y_PNG"
+  ],
+  "256": [
+   "SPECIAL_NO_SCALE_CAR_WARNICONS_G_1_21_FEHLER_L_R_PNG"
+  ],
+  "257": [
+   "SPECIAL_NO_SCALE_CAR_WARNICONS_G_1_17_L_Y_PNG8"
+  ],
+  "258": [
+   "SPECIAL_NO_SCALE_CAR_WARNICONS_G_1_13_L_Y_PNG8"
+  ],
+  "259": [
+   "SPECIAL_NO_SCALE_CAR_WARNICONS_G_1_13_L_R_PNG8"
+  ],
+  "260": [
+   "SPECIAL_NO_SCALE_CAR_WARNICONS_G_1_12_L_Y_PNG8"
+  ],
+  "261": [
+   "SPECIAL_NO_SCALE_CAR_WARNICONS_G_1_12_L_R_PNG8"
+  ],
+  "262": [
+   "SPECIAL_NO_SCALE_CAR_WARNICONS_G_1_11_L_W_PNG8"
+  ],
+  "263": [
+   "SPECIAL_NO_SCALE_CAR_WARNICONS_G_1_11_L_R_PNG8"
+  ],
+  "264": [
+   "SPECIAL_NO_SCALE_CAR_WARNICONS_F_2_20_L_Y_PNG"
+  ],
+  "265": [
+   "SPECIAL_NO_SCALE_CAR_WARNICONS_E_ZAPFSAEULE_L_Y_PNG8"
+  ],
+  "266": [
+   "SPECIAL_NO_SCALE_CAR_WARNICONS_E_1_06_L_Y_PNG8"
+  ],
+  "267": [
+   "SPECIAL_NO_SCALE_CAR_WARNICONS_E_1_06_L_R_PNG8"
+  ],
+  "268": [
+   "SPECIAL_NO_SCALE_CAR_WARNICONS_E_1_01_L_Y_PNG8"
+  ],
+  "269": [
+   "SPECIAL_NO_SCALE_CAR_WARNICONS_E_1_01_L_R_PNG9"
+  ],
+  "270": [
+   "SPECIAL_NO_SCALE_CAR_WARNICONS_ESP_OFF_L_Y_PNG"
+  ],
+  "271": [
+   "SPECIAL_NO_SCALE_CAR_WARNICONS_ESC_OFF_L_Y_PNG"
+  ],
+  "272": [
+   "SPECIAL_NO_SCALE_CAR_WARNICONS_DUMMY_Y_PNG"
+  ],
+  "273": [
+   "SPECIAL_NO_SCALE_CAR_WARNICONS_DUMMY_R_PNG"
+  ],
+  "274": [
+   "SPECIAL_NO_SCALE_CAR_WARNICONS_DUMMY_PNG"
+  ],
+  "275": [
+   "SPECIAL_NO_SCALE_CAR_WARNICONS_DREHZAHL_L_Y_PNG8"
+  ],
+  "276": [
+   "SPECIAL_NO_SCALE_CAR_WARNICONS_C_1_07_L_Y_PNG8"
+  ],
+  "277": [
+   "SPECIAL_NO_SCALE_CAR_WARNICONS_C_1_01_L_Y_PNG7"
+  ],
+  "278": [
+   "SPECIAL_NO_SCALE_CAR_WARNICONS_BRAKE_L_R_PNG"
+  ],
+  "279": [
+   "SPECIAL_NO_SCALE_CAR_WARNICONS_BRAKE_WEAR_L_R_PNG"
+  ],
+  "280": [
+   "SPECIAL_NO_SCALE_CAR_WARNICONS_BERGASSISTENT_L_Y_PNG"
+  ],
+  "281": [
+   "SPECIAL_NO_SCALE_CAR_WARNICONS_B_1_12_L_Y_PNG8"
+  ],
+  "282": [
+   "SPECIAL_NO_SCALE_CAR_WARNICONS_B_1_11_L_R_PNG8"
+  ],
+  "283": [
+   "SPECIAL_NO_SCALE_CAR_WARNICONS_B_1_09_L_Y_PNG8"
+  ],
+  "284": [
+   "SPECIAL_NO_SCALE_CAR_WARNICONS_B_1_03_L_W_PNG8"
+  ],
+  "285": [
+   "SPECIAL_NO_SCALE_CAR_WARNICONS_B_1_02_L_Y_PNG"
+  ],
+  "286": [
+   "SPECIAL_NO_SCALE_CAR_WARNICONS_AUSSENSOUND_L_Y_PNG"
+  ],
+  "287": [
+   "SPECIAL_NO_SCALE_CAR_WARNICONS_ACHTUNG_L_W_PNG"
+  ],
+  "288": [
+   "SPECIAL_NO_SCALE_CAR_WARNICONS_A_3_08_L_Y_PNG8"
+  ],
+  "289": [
+   "SPECIAL_NO_SCALE_CAR_WARNICONS_A_3_01_L_Y_PNG8"
+  ],
+  "290": [
+   "SPECIAL_NO_SCALE_CAR_WARNICONS_A_1_25_L_Y_PNG8"
+  ],
+  "291": [
+   "SPECIAL_NO_SCALE_CAR_WARNICONS_A_1_25_L_W_PNG8"
+  ],
+  "292": [
+   "SPECIAL_NO_SCALE_CAR_WARNICONS_A_1_23_L_Y_PNG"
+  ],
+  "293": [
+   "SPECIAL_NO_SCALE_CAR_WARNICONS_A_1_23_OFF_L_Y_PNG8"
+  ],
+  "294": [
+   "SPECIAL_NO_SCALE_CAR_WARNICONS_A_1_15_L_Y_PNG8"
+  ],
+  "295": [
+   "SPECIAL_NO_SCALE_CAR_WARNICONS_A_1_14_L_Y_PNG8"
+  ],
+  "296": [
+   "SPECIAL_NO_SCALE_CAR_WARNICONS_A_1_13_L_Y_PNG8"
+  ],
+  "297": [
+   "SPECIAL_NO_SCALE_CAR_WARNICONS_A_1_12_L_Y_PNG8"
+  ],
+  "298": [
+   "SPECIAL_NO_SCALE_CAR_WARNICONS_A_1_11_L_Y_PNG8"
+  ],
+  "299": [
+   "SPECIAL_NO_SCALE_CAR_WARNICONS_A_1_10_L_W_PNG5"
+  ],
+  "300": [
+   "SPECIAL_NO_SCALE_CAR_WARNICONS_ASW_L_Y_PNG"
+  ],
+  "301": [
+   "SPECIAL_NO_SCALE_CAR_WARNICONS_ARA_L_W_PNG"
+  ],
+  "302": [
+   "SPECIAL_NO_SCALE_CAR_WARNICONS_AGCC_L_Y_PNGF"
+  ],
+  "337": [
+   "ICONS_PHONE_PHONE_MAIN_SOS_SOS_06_PNGD"
+  ],
+  "393": [
+   "ICONS_NAVI_PINS_PIN_F_PNG"
+  ],
+  "394": [
+   "ICONS_NAVI_PINS_PIN_E_PNG"
+  ],
+  "395": [
+   "ICONS_NAVI_PINS_PIN_D_PNG"
+  ],
+  "396": [
+   "ICONS_NAVI_PINS_PIN_C_PNG"
+  ],
+  "397": [
+   "ICONS_NAVI_PINS_PIN_B_PNG"
+  ],
+  "398": [
+   "ICONS_NAVI_PINS_PIN_A_PNG"
+  ],
+  "399": [
+   "ICONS_NAVI_PINS_PIN_0_PNGA"
+  ],
+  "400": [
+   "ICONS_NAVI_POI_WARNING_OVERLAY_POI_WARNING_OVERLAY_PNG"
+  ],
+  "401": [
+   "ICONS_NAVI_POI_NATURAL_GAS_FILLING_STATION_PNG"
+  ],
+  "402": [
+   "ICONS_NAVI_POI_LPG_GAS_STATION_PNG"
+  ],
+  "403": [
+   "ICONS_NAVI_POI_GAS_STATION_PNG"
+  ],
+  "409": [
+   "ICONS_NAVI_MAP_LONGPRESS_GOOGLE_PIN_GOOGLE_PIN_06_PNGF"
+  ],
+  "432": [
+   "ICONS_NAVI_DIRECTION_ARROWS_DIRECTION_ARROW_315_DIRECTION_ARROW_315_PNGR"
+  ],
+  "433": [
+   "ICONS_NAVI_DIRECTION_ARROWS_DIRECTION_ARROW_270_DIRECTION_ARROW_270_PNGR"
+  ],
+  "434": [
+   "ICONS_NAVI_DIRECTION_ARROWS_DIRECTION_ARROW_225_DIRECTION_ARROW_225_PNGR"
+  ],
+  "435": [
+   "ICONS_NAVI_DIRECTION_ARROWS_DIRECTION_ARROW_180_DIRECTION_ARROW_180_PNGR"
+  ],
+  "436": [
+   "ICONS_NAVI_DIRECTION_ARROWS_DIRECTION_ARROW_135_DIRECTION_ARROW_135_PNGR"
+  ],
+  "437": [
+   "ICONS_NAVI_DIRECTION_ARROWS_DIRECTION_ARROW_090_DIRECTION_ARROW_090_PNGR"
+  ],
+  "438": [
+   "ICONS_NAVI_DIRECTION_ARROWS_DIRECTION_ARROW_045_DIRECTION_ARROW_045_PNGR"
+  ],
+  "439": [
+   "ICONS_NAVI_DIRECTION_ARROWS_DIRECTION_ARROW_000_DIRECTION_ARROW_000_PNG"
+  ],
+  "451": [
+   "ICONS_NAVI_CURRENT_CAR_POSITION_CURRENT_CAR_POSITION_C_06_PNG4"
+  ],
+  "545": [
+   "ICONS_GENERAL_IMAGE_ERROR_IMAGE_ERROR_06_PNG"
+  ],
+  "546": [
+   "ICONS_GENERAL_IMAGE_DEFAULT_FILEBROWSER_IMAGE_DEFAULT_FILEBROWSER_PNG",
+   "ICONS_GENERAL_IMAGE_DEFAULT_IMAGE_DEFAULT_C_06_PNG"
+  ],
+  "548": [
+   "ICONS_GENERAL_FLAGS_LANGUAGE_SETUP_ZH_TW_PNG",
+   "ICONS_GENERAL_FLAGS_LANGUAGE_ZH_TW_PNG"
+  ],
+  "549": [
+   "ICONS_GENERAL_FLAGS_LANGUAGE_SETUP_ZH_MO_PNG",
+   "ICONS_GENERAL_FLAGS_LANGUAGE_ZH_MO_PNG"
+  ],
+  "550": [
+   "ICONS_GENERAL_FLAGS_LANGUAGE_SETUP_ZH_HK_PNG",
+   "ICONS_GENERAL_FLAGS_LANGUAGE_ZH_HK_PNG"
+  ],
+  "551": [
+   "ICONS_GENERAL_FLAGS_LANGUAGE_SETUP_ZH_CN_PNG",
+   "ICONS_GENERAL_FLAGS_LANGUAGE_ZH_CN_PNG"
+  ],
+  "552": [
+   "ICONS_GENERAL_FLAGS_LANGUAGE_SETUP_UK_UA_PNG",
+   "ICONS_GENERAL_FLAGS_LANGUAGE_UK_UA_PNG"
+  ],
+  "553": [
+   "ICONS_GENERAL_FLAGS_LANGUAGE_SETUP_TR_TR_PNG",
+   "ICONS_GENERAL_FLAGS_LANGUAGE_TR_TR_PNG"
+  ],
+  "554": [
+   "ICONS_GENERAL_FLAGS_LANGUAGE_SETUP_TH_TH_PNG",
+   "ICONS_GENERAL_FLAGS_LANGUAGE_TH_TH_PNG"
+  ],
+  "555": [
+   "ICONS_GENERAL_FLAGS_LANGUAGE_SETUP_SV_SE_PNG",
+   "ICONS_GENERAL_FLAGS_LANGUAGE_SV_SE_PNG"
+  ],
+  "556": [
+   "ICONS_GENERAL_FLAGS_LANGUAGE_SETUP_SR_RS_PNG",
+   "ICONS_GENERAL_FLAGS_LANGUAGE_SR_RS_PNG"
+  ],
+  "557": [
+   "ICONS_GENERAL_FLAGS_LANGUAGE_SETUP_SL_SL_PNG",
+   "ICONS_GENERAL_FLAGS_LANGUAGE_SL_SL_PNG"
+  ],
+  "558": [
+   "ICONS_GENERAL_FLAGS_LANGUAGE_SETUP_SK_SK_PNG",
+   "ICONS_GENERAL_FLAGS_LANGUAGE_SK_SK_PNG"
+  ],
+  "559": [
+   "ICONS_GENERAL_FLAGS_LANGUAGE_RU_RU_PNG",
+   "ICONS_GENERAL_FLAGS_LANGUAGE_SETUP_RU_RU_PNG"
+  ],
+  "560": [
+   "ICONS_GENERAL_FLAGS_LANGUAGE_RO_RO_PNG",
+   "ICONS_GENERAL_FLAGS_LANGUAGE_SETUP_RO_RO_PNG"
+  ],
+  "561": [
+   "ICONS_GENERAL_FLAGS_LANGUAGE_PT_PT_PNG",
+   "ICONS_GENERAL_FLAGS_LANGUAGE_SETUP_PT_PT_PNG"
+  ],
+  "562": [
+   "ICONS_GENERAL_FLAGS_LANGUAGE_PT_BR_PNG",
+   "ICONS_GENERAL_FLAGS_LANGUAGE_SETUP_PT_BR_PNG"
+  ],
+  "563": [
+   "ICONS_GENERAL_FLAGS_LANGUAGE_PL_PL_PNG",
+   "ICONS_GENERAL_FLAGS_LANGUAGE_SETUP_PL_PL_PNG"
+  ],
+  "564": [
+   "ICONS_GENERAL_FLAGS_LANGUAGE_NO_NO_PNG",
+   "ICONS_GENERAL_FLAGS_LANGUAGE_SETUP_NO_NO_PNG"
+  ],
+  "565": [
+   "ICONS_GENERAL_FLAGS_LANGUAGE_NL_NL_PNG",
+   "ICONS_GENERAL_FLAGS_LANGUAGE_SETUP_NL_NL_PNG"
+  ],
+  "566": [
+   "ICONS_GENERAL_FLAGS_LANGUAGE_MS_MY_PNG",
+   "ICONS_GENERAL_FLAGS_LANGUAGE_SETUP_MS_MY_PNG"
+  ],
+  "567": [
+   "ICONS_GENERAL_FLAGS_LANGUAGE_LV_LV_PNG",
+   "ICONS_GENERAL_FLAGS_LANGUAGE_SETUP_LV_LV_PNG"
+  ],
+  "568": [
+   "ICONS_GENERAL_FLAGS_LANGUAGE_LT_LT_PNG",
+   "ICONS_GENERAL_FLAGS_LANGUAGE_SETUP_LT_LT_PNG"
+  ],
+  "569": [
+   "ICONS_GENERAL_FLAGS_LANGUAGE_KO_KR_PNG",
+   "ICONS_GENERAL_FLAGS_LANGUAGE_SETUP_KO_KR_PNG"
+  ],
+  "570": [
+   "ICONS_GENERAL_FLAGS_LANGUAGE_JA_JP_PNG",
+   "ICONS_GENERAL_FLAGS_LANGUAGE_SETUP_JA_JP_PNG"
+  ],
+  "571": [
+   "ICONS_GENERAL_FLAGS_LANGUAGE_IT_IT_PNG",
+   "ICONS_GENERAL_FLAGS_LANGUAGE_SETUP_IT_IT_PNG"
+  ],
+  "572": [
+   "ICONS_GENERAL_FLAGS_LANGUAGE_HU_HU_PNG",
+   "ICONS_GENERAL_FLAGS_LANGUAGE_SETUP_HU_HU_PNG"
+  ],
+  "573": [
+   "ICONS_GENERAL_FLAGS_LANGUAGE_HR_HR_PNG",
+   "ICONS_GENERAL_FLAGS_LANGUAGE_SETUP_HR_HR_PNG"
+  ],
+  "574": [
+   "ICONS_GENERAL_FLAGS_LANGUAGE_FR_FR_PNG",
+   "ICONS_GENERAL_FLAGS_LANGUAGE_SETUP_FR_FR_PNG"
+  ],
+  "575": [
+   "ICONS_GENERAL_FLAGS_LANGUAGE_FR_CA_PNG",
+   "ICONS_GENERAL_FLAGS_LANGUAGE_SETUP_FR_CA_PNG"
+  ],
+  "576": [
+   "ICONS_GENERAL_FLAGS_LANGUAGE_FI_FI_PNG",
+   "ICONS_GENERAL_FLAGS_LANGUAGE_SETUP_FI_FI_PNG"
+  ],
+  "577": [
+   "ICONS_GENERAL_FLAGS_LANGUAGE_ET_EE_PNG",
+   "ICONS_GENERAL_FLAGS_LANGUAGE_SETUP_ET_EE_PNG"
+  ],
+  "578": [
+   "ICONS_GENERAL_FLAGS_LANGUAGE_ES_US_PNG",
+   "ICONS_GENERAL_FLAGS_LANGUAGE_SETUP_ES_US_PNG"
+  ],
+  "579": [
+   "ICONS_GENERAL_FLAGS_LANGUAGE_ES_ES_PNG",
+   "ICONS_GENERAL_FLAGS_LANGUAGE_SETUP_ES_ES_PNG"
+  ],
+  "580": [
+   "ICONS_GENERAL_FLAGS_LANGUAGE_EN_CN_PNG",
+   "ICONS_GENERAL_FLAGS_LANGUAGE_EN_JP_PNG",
+   "ICONS_GENERAL_FLAGS_LANGUAGE_EN_KR_PNG",
+   "ICONS_GENERAL_FLAGS_LANGUAGE_EN_TW_PNG"
+  ],
+  "581": [
+   "ICONS_GENERAL_FLAGS_LANGUAGE_EN_GB_PNG",
+   "ICONS_GENERAL_FLAGS_LANGUAGE_EN_SA_PNG",
+   "ICONS_GENERAL_FLAGS_LANGUAGE_SETUP_EN_GB_PNG",
+   "ICONS_GENERAL_FLAGS_LANGUAGE_SETUP_EN_SA_PNG"
+  ],
+  "582": [
+   "ICONS_GENERAL_FLAGS_LANGUAGE_EL_GE_PNG",
+   "ICONS_GENERAL_FLAGS_LANGUAGE_SETUP_EL_GE_PNG"
+  ],
+  "583": [
+   "ICONS_GENERAL_FLAGS_LANGUAGE_DE_DE_PNG",
+   "ICONS_GENERAL_FLAGS_LANGUAGE_SETUP_DE_DE_PNG"
+  ],
+  "584": [
+   "ICONS_GENERAL_FLAGS_LANGUAGE_DA_DK_PNG",
+   "ICONS_GENERAL_FLAGS_LANGUAGE_SETUP_DA_DK_PNG"
+  ],
+  "585": [
+   "ICONS_GENERAL_FLAGS_LANGUAGE_CZ_CZ_PNG",
+   "ICONS_GENERAL_FLAGS_LANGUAGE_SETUP_CZ_CZ_PNG"
+  ],
+  "586": [
+   "ICONS_GENERAL_FLAGS_LANGUAGE_BS_BA_PNG",
+   "ICONS_GENERAL_FLAGS_LANGUAGE_SETUP_BS_BA_PNG"
+  ],
+  "587": [
+   "ICONS_GENERAL_FLAGS_LANGUAGE_BG_BG_PNG",
+   "ICONS_GENERAL_FLAGS_LANGUAGE_SETUP_BG_BG_PNG"
+  ],
+  "588": [
+   "ICONS_GENERAL_FLAGS_LANGUAGE_AR_SA_PNG",
+   "ICONS_GENERAL_FLAGS_LANGUAGE_SETUP_AR_SA_PNG"
+  ],
+  "589": [
+   "ICONS_GENERAL_FLAGS_LANGUAGE_AUTOMATIC_PNG"
+  ],
+  "615": [
+   "ICONS_DTV_TELETEXT_COLOR_YELLOW_TELETEXT_COLOR_YELLOW_06_PNG"
+  ],
+  "616": [
+   "ICONS_DTV_TELETEXT_COLOR_RED_TELETEXT_COLOR_RED_06_PNG"
+  ],
+  "617": [
+   "ICONS_DTV_TELETEXT_COLOR_GREEN_TELETEXT_COLOR_GREEN_06_PNG"
+  ],
+  "618": [
+   "ICONS_DTV_TELETEXT_COLOR_BLUE_TELETEXT_COLOR_BLUE_06_PNG"
+  ],
+  "629": [
+   "ICONS_DTV_DOLBY_DOLBY_C_06_PNG"
+  ],
+  "691": [
+   "ICONS_CAR_RVC_WARNING_SIGN_WARNING_SIGN_PNG1"
+  ],
+  "732": [
+   "ICONS_CAR_BORDCOMPUTER_INDICATOR_LEFT_INDICATOR_LEFT_ON_PNGG"
+  ],
+  "733": [
+   "ICONS_CAR_BORDCOMPUTER_INDICATOR_LEFT_INDICATOR_LEFT_OFF_PNG"
+  ],
+  "797": [
+   "ICONS_AUDIO_FUNCTION_NOT_AVAILABLE_FUNCTION_NOT_AVAILABLE_PNG9"
+  ],
+  "823": [
+   "BACKGROUNDS_MAIN_MENU_MAIN_MENU_INDICATOR_MAIN_MENU_INDICATOR_BG_PNG"
+  ],
+  "826": [
+   "ICONS_GENERAL_STATUS_LINE_SIGNAL_STRENGTH_UMTS_3G_PNG"
+  ],
+  "828": [
+   "ICONS_GENERAL_STATUS_LINE_SIGNAL_STRENGTH_LTE_PNG"
+  ],
+  "835": [
+   "ICONS_GENERAL_STATUS_LINE_ONLINE_STATUS_WLAN_PNG"
+  ],
+  "836": [
+   "ICONS_GENERAL_STATUS_LINE_ONLINE_STATUS_UMTS_3G_PNG"
+  ],
+  "837": [
+   "ICONS_GENERAL_STATUS_LINE_ONLINE_STATUS_LTE_PNG8"
+  ],
+  "844": [
+   "ICONS_GENERAL_STATUS_LINE_GTE_PNG"
+  ],
+  "847": [
+   "BACKGROUNDS_ZERO_EMISSION_CURRENT_EMISSION_BAR_ALPHA_PNG"
+  ],
+  "848": [
+   "ICONS_NAVI_ONLINE_SERVICES_STREETVIEW_SELECT_STREETVIEW_SELECT_06_PNGP"
+  ],
+  "849": [
+   "ICONS_NAVI_ONLINE_SERVICES_STREETVIEW_SELECT_STREETVIEW_SELECT_02_PNGW"
+  ],
+  "850": [
+   "BACKGROUNDS_RVC_BUTTONCONTAINER_RVC_BUTTONCONTAINER_DISPLAYMODE_PNG"
+  ],
+  "851": [
+   "BACKGROUNDS_RVC_BUTTONCONTAINER_RVC_BUTTONCONTAINER_ALPHA_PNG"
+  ],
+  "852": [
+   "ICONS_PHONE_NUMBER_A_Z_KYR_WXYZ_KYR_WXYZ_KYR_C_06_PNG"
+  ],
+  "853": [
+   "ICONS_PHONE_NUMBER_A_Z_KYR_TUV_KYR_TUV_KYR_C_06_PNG"
+  ],
+  "854": [
+   "ICONS_PHONE_NUMBER_A_Z_KYR_PQRS_KYR_PQRS_KYR_C_06_PNG"
+  ],
+  "855": [
+   "ICONS_PHONE_NUMBER_A_Z_KYR_MNO_KYR_MNO_KYR_C_06_PNG"
+  ],
+  "856": [
+   "ICONS_PHONE_NUMBER_A_Z_KYR_JKL_KYR_JKL_KYR_C_06_PNG"
+  ],
+  "857": [
+   "ICONS_PHONE_NUMBER_A_Z_KYR_GHI_KYR_GHI_KYR_C_06_PNG"
+  ],
+  "858": [
+   "ICONS_PHONE_NUMBER_A_Z_KYR_DEF_KYR_DEF_KYR_C_06_PNG"
+  ],
+  "859": [
+   "ICONS_PHONE_NUMBER_A_Z_KYR_ABC_KYR_ABC_KYR_C_06_PNG8"
+  ],
+  "860": [
+   "ICONS_PHONE_NUMBER_A_Z_KOR_WXYZ_WXYZ_C_06_PNG6"
+  ],
+  "861": [
+   "ICONS_PHONE_NUMBER_A_Z_KOR_TUV_TUV_C_06_PNG"
+  ],
+  "862": [
+   "ICONS_PHONE_NUMBER_A_Z_KOR_SPACE_SPACE_C_06_PNG8"
+  ],
+  "863": [
+   "ICONS_PHONE_NUMBER_A_Z_KOR_PLUS_PLUS_C_06_PNG8"
+  ],
+  "864": [
+   "ICONS_PHONE_NUMBER_A_Z_KOR_PQRS_PQRS_C_06_PNG"
+  ],
+  "865": [
+   "ICONS_PHONE_NUMBER_A_Z_KOR_MAILBOX_MAILBOX_C_06_PNG6"
+  ],
+  "866": [
+   "ICONS_PHONE_NUMBER_A_Z_KOR_MNO_MNO_C_06_PNG6"
+  ],
+  "867": [
+   "ICONS_PHONE_NUMBER_A_Z_KOR_JKL_JKL_C_06_PNG6"
+  ],
+  "868": [
+   "ICONS_PHONE_NUMBER_A_Z_KOR_GHI_GHI_C_06_PNG6"
+  ],
+  "869": [
+   "ICONS_PHONE_NUMBER_A_Z_KOR_DEF_DEF_C_06_PNG6"
+  ],
+  "870": [
+   "ICONS_PHONE_NUMBER_A_Z_KOR_ABC_ABC_C_06_PNG8"
+  ],
+  "871": [
+   "ICONS_PHONE_NUMBER_A_Z_JPN_WXYZ_WXYZ_C_06_PNG6"
+  ],
+  "872": [
+   "ICONS_PHONE_NUMBER_A_Z_JPN_TUV_TUV_C_06_PNG"
+  ],
+  "873": [
+   "ICONS_PHONE_NUMBER_A_Z_JPN_SPACE_SPACE_C_06_PNG8"
+  ],
+  "874": [
+   "ICONS_PHONE_NUMBER_A_Z_JPN_PLUS_PLUS_C_06_PNG8"
+  ],
+  "875": [
+   "ICONS_PHONE_NUMBER_A_Z_JPN_PQRS_PQRS_C_06_PNG"
+  ],
+  "876": [
+   "ICONS_PHONE_NUMBER_A_Z_JPN_MAILBOX_MAILBOX_C_06_PNG6"
+  ],
+  "877": [
+   "ICONS_PHONE_NUMBER_A_Z_JPN_MNO_MNO_C_06_PNG6"
+  ],
+  "878": [
+   "ICONS_PHONE_NUMBER_A_Z_JPN_JKL_JKL_C_06_PNG6"
+  ],
+  "879": [
+   "ICONS_PHONE_NUMBER_A_Z_JPN_GHI_GHI_C_06_PNG6"
+  ],
+  "880": [
+   "ICONS_PHONE_NUMBER_A_Z_JPN_DEF_DEF_C_06_PNG6"
+  ],
+  "881": [
+   "ICONS_PHONE_NUMBER_A_Z_JPN_ABC_ABC_C_06_PNG4"
+  ],
+  "882": [
+   "ICONS_PHONE_NUMBER_A_Z_WXYZ_WXYZ_C_06_PNG2"
+  ],
+  "883": [
+   "ICONS_PHONE_NUMBER_A_Z_TUV_TUV_C_06_PNG6"
+  ],
+  "884": [
+   "ICONS_PHONE_NUMBER_A_Z_SPACE_SPACE_C_06_PNG4"
+  ],
+  "885": [
+   "ICONS_PHONE_NUMBER_A_Z_PLUS_PLUS_C_06_PNG4"
+  ],
+  "886": [
+   "ICONS_PHONE_NUMBER_A_Z_PQRS_PQRS_C_06_PNG"
+  ],
+  "887": [
+   "ICONS_PHONE_NUMBER_A_Z_MAILBOX_MAILBOX_C_06_PNG2"
+  ],
+  "888": [
+   "ICONS_PHONE_NUMBER_A_Z_MNO_MNO_C_06_PNG2"
+  ],
+  "889": [
+   "ICONS_PHONE_NUMBER_A_Z_JKL_JKL_C_06_PNG2"
+  ],
+  "890": [
+   "ICONS_PHONE_NUMBER_A_Z_GHI_GHI_C_06_PNG2"
+  ],
+  "891": [
+   "ICONS_PHONE_NUMBER_A_Z_DEF_DEF_C_06_PNG2"
+  ],
+  "892": [
+   "ICONS_PHONE_NUMBER_A_Z_ABC_ABC_C_06_PNG"
+  ],
+  "895": [
+   "BUTTONS_SKODA_SPECIFIC_SPELLERS_SPELLER_BACKGROUND_NORMAL_PNGH",
+   "BUTTONS_SKODA_SPECIFIC_SPELLERS_SPELLER_BACKGROUND_NORMAL_PNGJ"
+  ],
+  "896": [
+   "BUTTONS_SKODA_SPECIFIC_SPELLERS_SPELLER_BACKGROUND_DISABLED_PNGB",
+   "BUTTONS_SKODA_SPECIFIC_SPELLERS_SPELLER_BACKGROUND_DISABLED_PNGJ"
+  ],
+  "897": [
+   "BUTTONS_TYPE560_TYPE560_10_PNG"
+  ],
+  "898": [
+   "BUTTONS_TYPE560_TYPE560_06_PNG"
+  ],
+  "901": [
+   "SPECIAL_NO_SCALE_CLOCK_OFF_OFFROAD_CLOCK_OFF_OVERLAY_PNG"
+  ],
+  "903": [
+   "ICONS_GENERAL_STATUS_LINE_TP_PNG"
+  ],
+  "904": [
+   "ICONS_GENERAL_STATUS_LINE_NO_TP_PNG"
+  ],
+  "905": [
+   "BUTTONS_TYPE492_TYPE492_06_PNG"
+  ],
+  "906": [
+   "BUTTONS_TYPE490_TYPE490_06_PNG"
+  ],
+  "907": [
+   "BUTTONS_TYPE481_TYPE481_06_PNG"
+  ],
+  "908": [
+   "BACKGROUNDS_DATE_INDICATOR_PNG"
+  ],
+  "919": [
+   "BUTTONS_PREMIUM_TYPE6960_TYPE6960_06_PNG"
+  ],
+  "922": [
+   "BUTTONS_TYPE200_TYPE200_02_SEPARATOR_RIGHT_PNG",
+   "BUTTONS_TYPE200_TYPE200_06_SEPARATOR_RIGHT_PNG"
+  ],
+  "923": [
+   "BUTTONS_TYPE200_TYPE200_02_PNG",
+   "BUTTONS_TYPE200_TYPE200_06_PNG"
+  ],
+  "924": [
+   "SPECIAL_NO_SCALE_LANE_GUIDANCE_MORE_PNG8"
+  ],
+  "925": [
+   "SPECIAL_NO_SCALE_LANE_GUIDANCE_LANE_EMPTY_PNG8"
+  ],
+  "926": [
+   "SPECIAL_NO_SCALE_LANE_GUIDANCE_180_R_PASSIVE_PNG"
+  ],
+  "927": [
+   "SPECIAL_NO_SCALE_LANE_GUIDANCE_180_R_ACTIVE_PNG"
+  ],
+  "928": [
+   "SPECIAL_NO_SCALE_LANE_GUIDANCE_180_L_PASSIVE_PNG"
+  ],
+  "929": [
+   "SPECIAL_NO_SCALE_LANE_GUIDANCE_180_L_ACTIVE_PNG"
+  ],
+  "930": [
+   "SPECIAL_NO_SCALE_LANE_GUIDANCE_135_R_PASSIVE_PNG"
+  ],
+  "931": [
+   "SPECIAL_NO_SCALE_LANE_GUIDANCE_135_R_ACTIVE_PNG"
+  ],
+  "932": [
+   "SPECIAL_NO_SCALE_LANE_GUIDANCE_135_L_PASSIVE_PNG"
+  ],
+  "933": [
+   "SPECIAL_NO_SCALE_LANE_GUIDANCE_135_L_ACTIVE_PNG"
+  ],
+  "934": [
+   "SPECIAL_NO_SCALE_LANE_GUIDANCE_090_R_PASSIVE_PNG"
+  ],
+  "935": [
+   "SPECIAL_NO_SCALE_LANE_GUIDANCE_090_R_ACTIVE_PNG"
+  ],
+  "936": [
+   "SPECIAL_NO_SCALE_LANE_GUIDANCE_090_L_PASSIVE_PNG"
+  ],
+  "937": [
+   "SPECIAL_NO_SCALE_LANE_GUIDANCE_090_L_ACTIVE_PNG"
+  ],
+  "938": [
+   "SPECIAL_NO_SCALE_LANE_GUIDANCE_045_R_PASSIVE_PNG"
+  ],
+  "939": [
+   "SPECIAL_NO_SCALE_LANE_GUIDANCE_045_R_ACTIVE_PNG"
+  ],
+  "940": [
+   "SPECIAL_NO_SCALE_LANE_GUIDANCE_045_L_PASSIVE_PNG"
+  ],
+  "941": [
+   "SPECIAL_NO_SCALE_LANE_GUIDANCE_045_L_ACTIVE_PNG9"
+  ],
+  "942": [
+   "SPECIAL_NO_SCALE_LANE_GUIDANCE_000_PASSIVE_PNG"
+  ],
+  "943": [
+   "SPECIAL_NO_SCALE_LANE_GUIDANCE_000_ACTIVE_PNG3"
+  ],
+  "961": [
+   "BACKGROUNDS_PREVIEW_SPELLER_PREVIEW_SPELLER_LIST_MASK_PNGC"
+  ],
+  "962": [
+   "DUMMY_SELECTED_PNG"
+  ],
+  "964": [
+   "BUTTONS_SKODA_SPECIFIC_AMBIENT_TYPE299_02_PNG3",
+   "BUTTONS_SKODA_SPECIFIC_AMBIENT_TYPE299_06_PNG8"
+  ],
+  "969": [
+   "BACKGROUNDS_PUSH_UP_WINDOWS_PUSH_UP_ARROW_ALPHA_DOWN_PNG"
+  ],
+  "970": [
+   "BACKGROUNDS_PUSH_UP_WINDOWS_PUSH_UP_ARROW_ALPHA_PNG8"
+  ],
+  "972": [
+   "BUTTONS_TYPE393_TYPE393_06_PNG"
+  ],
+  "973": [
+   "BUTTONS_TYPE391_TYPE391_06_PNG"
+  ],
+  "974": [
+   "BACKGROUNDS_SKODA_SPECIFIC_THINK_BLUE_GREENLINE_DRIVING_ACC_BRAKE_PNGL"
+  ],
+  "975": [
+   "BACKGROUNDS_SPORT_INSTRUMENT_MARK_LARGE_PNG6",
+   "BACKGROUNDS_SPORT_INSTRUMENT_MARK_MEDIUM_PNG",
+   "BACKGROUNDS_SPORT_INSTRUMENT_MARK_SMALL_PNG7"
+  ],
+  "976": [
+   "BACKGROUNDS_RVC_WARNING_PNGK"
+  ],
+  "981": [
+   "ICONS_PHONE_CONTROLBAR_EMERGENCY_EMERGENCY_C_06_PNGB"
+  ],
+  "983": [
+   "ICONS_PHONE_CONTROLBAR_CAR_PLAY_CAR_PLAY_C_06_PNG"
+  ],
+  "1062": [
+   "BUTTONS_TYPE275_TYPE275_06_PNG"
+  ],
+  "1063": [
+   "BUTTONS_TYPE275_TYPE275_02_PNG"
+  ],
+  "1064": [
+   "BACKGROUNDS_DTV_CONTROL_BG_DTV_CONTROL_SEPARATOR_RIGHT_PNG"
+  ],
+  "1065": [
+   "BACKGROUNDS_DTV_CONTROL_BG_DTV_CONTROL_SEPARATOR_LEFT_PNG8"
+  ],
+  "1066": [
+   "BACKGROUNDS_DTV_CONTROL_BG_DTV_CONTROL_BG_PNG"
+  ],
+  "1079": [
+   "ICONS_GENERAL_MINISLIDER_FRONT_MINISLIDER_FRONT_01_B_06_PNGD",
+   "ICONS_GENERAL_MINISLIDER_FRONT_MINISLIDER_FRONT_02_B_06_PNGD",
+   "ICONS_GENERAL_MINISLIDER_FRONT_MINISLIDER_FRONT_03_B_06_PNGD",
+   "ICONS_GENERAL_MINISLIDER_FRONT_MINISLIDER_FRONT_04_B_06_PNGD"
+  ],
+  "1104": [
+   "BUTTONS_TYPE605_TYPE605_06_PNG"
+  ],
+  "1105": [
+   "BUTTONS_TYPE604_TYPE604_00_PNG",
+   "BUTTONS_TYPE604_TYPE604_04_PNG",
+   "BUTTONS_TYPE605_TYPE605_00_PNG",
+   "BUTTONS_TYPE605_TYPE605_04_PNG"
+  ],
+  "1106": [
+   "BUTTONS_TYPE605_TYPE605_02_PNG"
+  ],
+  "1107": [
+   "BUTTONS_TYPE604_TYPE604_06_PNG"
+  ],
+  "1108": [
+   "BUTTONS_TYPE604_TYPE604_02_PNG"
+  ],
+  "1112": [
+   "BACKGROUNDS_SUBSPELLER_SETUP_SUBSPELLER_SETUP_ARROW_DOWN_NORMAL_MASK_PNG"
+  ],
+  "1115": [
+   "BUTTONS_TYPE010_TYPE010_04_PNG",
+   "BUTTONS_TYPE010_TYPE010_06_PNG"
+  ],
+  "1136": [
+   "BUTTONS_SKODA_SPECIFIC_MAINSCREEN_BUTTONS_MAINSCREEN_06_BUTTONS_PNGN"
+  ],
+  "1137": [
+   "BUTTONS_SKODA_SPECIFIC_MAINSCREEN_BUTTONS_MAINSCREEN_00_BUTTONS_PNGB",
+   "BUTTONS_SKODA_SPECIFIC_MAINSCREEN_BUTTONS_MAINSCREEN_00_BUTTONS_PNGN"
+  ],
+  "1138": [
+   "BACKGROUNDS_POI_LIST_FRAME_PNG"
+  ],
+  "1139": [
+   "BACKGROUNDS_CLIMATE_POP_UP_CLIMATE_POP_UP_BG_PNG"
+  ],
+  "1144": [
+   "BACKGROUNDS_SDS_WINDOW_PNG"
+  ],
+  "1145": [
+   "BACKGROUNDS_SDS_LISTMASK_PNG"
+  ],
+  "1146": [
+   "BACKGROUNDS_SDS_SPEECH_BUBBLE_PNG"
+  ],
+  "1147": [
+   "BACKGROUNDS_THINK_BLUE_THINK_BLUE_BAR_PREVIOUS_PNG"
+  ],
+  "1148": [
+   "BACKGROUNDS_THINK_BLUE_THINK_BLUE_BAR_HYBRID_CONSUMPTION_01_PNG",
+   "BACKGROUNDS_THINK_BLUE_THINK_BLUE_BAR_HYBRID_CONSUMPTION_02_PNGJ",
+   "BACKGROUNDS_THINK_BLUE_THINK_BLUE_BAR_HYBRID_CONSUMPTION_03_PNGJ",
+   "BACKGROUNDS_THINK_BLUE_THINK_BLUE_BAR_HYBRID_CONSUMPTION_04_PNGJ"
+  ],
+  "1149": [
+   "BACKGROUNDS_MANUAL_TUNER_MANUAL_TUNER_C_PNG3"
+  ],
+  "1150": [
+   "BACKGROUNDS_SKODA_SPECIFIC_NAVI_BUTTON_SPLITSCREEN_NORMAL_SEPARATOR_PNGH"
+  ],
+  "1151": [
+   "BACKGROUNDS_SKODA_SPECIFIC_NAVI_BUTTON_SPLITSCREEN_NORMAL_PNGK"
+  ],
+  "1156": [
+   "BUTTONS_TYPE306_TYPE306_06_PNG"
+  ],
+  "1161": [
+   "ICONS_PREMIUM_NAVI_TMC_MULTIPLE_BESIDE_ROUTE_TMC_MULTIPLE_BESIDE_ROUTE_PNG"
+  ],
+  "1162": [
+   "ICONS_PREMIUM_NAVI_TMC_MULTIPLE_TMC_MULTIPLE_PNG"
+  ],
+  "1169": [
+   "ICONS_PREMIUM_GENERAL_MAIN_MENU_MIRROR_LINK_MIRROR_S_LINK_06_PNG"
+  ],
+  "1171": [
+   "ICONS_PREMIUM_GENERAL_MAIN_MENU_CAR_PLAY_CAR_PLAY_S_06_PNG"
+  ],
+  "1174": [
+   "ICONS_PREMIUM_GENERAL_MAIN_MENU_ANDROID_AUTO_ANDROID_AUTO_S_06_PNG"
+  ],
+  "1175": [
+   "ICONS_PHONE_SOS_SOS_06_PNG"
+  ],
+  "1176": [
+   "ICONS_PHONE_QI_QI_PNG"
+  ],
+  "1183": [
+   "ICONS_NAVI_TMC_DEFAULT_CHN_TMC_DEFAULT_CHN_PNG",
+   "ICONS_NAVI_TMC_DEFAULT_TMC_DEFAULT_PNG",
+   "ICONS_NAVI_TMC_DEFAULT_TWN_TMC_DEFAULT_TWN_PNG"
+  ],
+  "1184": [
+   "ICONS_NAVI_TMC_DEFAULT_NAR_TMC_DEFAULT_NAR_PNG"
+  ],
+  "1185": [
+   "ICONS_NAVI_TMC_DEFAULT_BESIDE_ROUTE_CHN_TMC_DEFAULT_BESIDE_ROUTE_CHN_PNG",
+   "ICONS_NAVI_TMC_DEFAULT_BESIDE_ROUTE_TMC_DEFAULT_BESIDE_ROUTE_PNG",
+   "ICONS_NAVI_TMC_DEFAULT_BESIDE_ROUTE_TWN_TMC_DEFAULT_BESIDE_ROUTE_TWN_PNG"
+  ],
+  "1186": [
+   "ICONS_NAVI_TMC_DEFAULT_BESIDE_ROUTE_NAR_TMC_DEFAULT_BESIDE_ROUTE_NAR_PNG"
+  ],
+  "1187": [
+   "ICONS_NAVI_SPEED_CAMERA_SPEED_CAMERA_PNG"
+  ],
+  "1208": [
+   "ICONS_NAVI_MNVR_MNVR_UTURN_R_PNG"
+  ],
+  "1209": [
+   "ICONS_NAVI_MNVR_MNVR_UTURN_L_PNG"
+  ],
+  "1210": [
+   "ICONS_NAVI_MNVR_MNVR_TURN135_R_PNG"
+  ],
+  "1211": [
+   "ICONS_NAVI_MNVR_MNVR_TURN135_L_PNG"
+  ],
+  "1212": [
+   "ICONS_NAVI_MNVR_MNVR_TURN090_R_PNG"
+  ],
+  "1213": [
+   "ICONS_NAVI_MNVR_MNVR_TURN090_L_PNG"
+  ],
+  "1214": [
+   "ICONS_NAVI_MNVR_MNVR_TURN045_R_PNG"
+  ],
+  "1215": [
+   "ICONS_NAVI_MNVR_MNVR_TURN045_L_PNG"
+  ],
+  "1216": [
+   "ICONS_NAVI_MNVR_MNVR_TURN000_PNG"
+  ],
+  "1217": [
+   "ICONS_NAVI_MNVR_MNVR_RDBT180_PNG"
+  ],
+  "1218": [
+   "ICONS_NAVI_MNVR_MNVR_RDBT135_R_PNG"
+  ],
+  "1219": [
+   "ICONS_NAVI_MNVR_MNVR_RDBT135_L_PNG"
+  ],
+  "1220": [
+   "ICONS_NAVI_MNVR_MNVR_RDBT090_R_PNG"
+  ],
+  "1221": [
+   "ICONS_NAVI_MNVR_MNVR_RDBT090_L_PNG"
+  ],
+  "1222": [
+   "ICONS_NAVI_MNVR_MNVR_RDBT045_R_PNG"
+  ],
+  "1223": [
+   "ICONS_NAVI_MNVR_MNVR_RDBT045_L_PNG"
+  ],
+  "1224": [
+   "ICONS_NAVI_MNVR_MNVR_RDBT000_PNG"
+  ],
+  "1225": [
+   "ICONS_NAVI_MNVR_MNVR_PREPARE_UTURN_C0_PNG4"
+  ],
+  "1226": [
+   "ICONS_NAVI_MNVR_MNVR_PREPARE_UTURN_40_PNG3"
+  ],
+  "1227": [
+   "ICONS_NAVI_MNVR_MNVR_PREPARE_TURN_C0_PNG"
+  ],
+  "1228": [
+   "ICONS_NAVI_MNVR_MNVR_PREPARE_TURN_40_PNG"
+  ],
+  "1229": [
+   "ICONS_NAVI_MNVR_MNVR_PREPARE_TURN_00_PNG"
+  ],
+  "1230": [
+   "ICONS_NAVI_MNVR_MNVR_PREPARE_RDBT_PNG5"
+  ],
+  "1231": [
+   "ICONS_NAVI_MNVR_MNVR_MICHIGAN_UTURN_C0_PNG"
+  ],
+  "1232": [
+   "ICONS_NAVI_MNVR_MNVR_MICHIGAN_UTURN_40_PNG"
+  ],
+  "1233": [
+   "ICONS_NAVI_MNVR_MNVR_FORK3_C0_PNG"
+  ],
+  "1234": [
+   "ICONS_NAVI_MNVR_MNVR_FORK3_40_PNG"
+  ],
+  "1235": [
+   "ICONS_NAVI_MNVR_MNVR_FORK3_00_PNG"
+  ],
+  "1236": [
+   "ICONS_NAVI_MNVR_MNVR_FORK2_C0_PNG"
+  ],
+  "1237": [
+   "ICONS_NAVI_MNVR_MNVR_FORK2_40_PNG"
+  ],
+  "1238": [
+   "ICONS_NAVI_MNVR_MNVR_EXIT_R_PNG"
+  ],
+  "1239": [
+   "ICONS_NAVI_MNVR_MNVR_EXIT_L_PNG2"
+  ],
+  "1240": [
+   "ICONS_NAVI_MNVR_MNVR_DOUBLE_TURN_C0_PNG2"
+  ],
+  "1241": [
+   "ICONS_NAVI_MNVR_MNVR_DOUBLE_TURN_40_PNG3"
+  ],
+  "1242": [
+   "ICONS_NAVI_MNVR_MNVR_BORDER_CROSSING_PNG"
+  ],
+  "1243": [
+   "ICONS_NAVI_MNVR_MNVR_ARRIVED_PNG"
+  ],
+  "1244": [
+   "ICONS_NAVI_MAP_LONGPRESS_LONGPRESS_PIN_LONGPRESS_PIN_06_PNG"
+  ],
+  "1257": [
+   "ICONS_GENERAL_PROGRESS_ANIM_MEDIUM_PROGRESS_ANIM_MEDIUM_000_B_PNG7",
+   "ICONS_GENERAL_PROGRESS_ANIM_MEDIUM_PROGRESS_ANIM_MEDIUM_015_B_PNGL",
+   "ICONS_GENERAL_PROGRESS_ANIM_MEDIUM_PROGRESS_ANIM_MEDIUM_030_B_PNGL",
+   "ICONS_GENERAL_PROGRESS_ANIM_MEDIUM_PROGRESS_ANIM_MEDIUM_045_B_PNGL"
+  ],
+  "1314": [
+   "ICONS_CAR_SPORT_HMI_OIL_TEMPERATURE_F_OIL_TEMPERATURE_F_PNGF"
+  ],
+  "1315": [
+   "ICONS_CAR_SPORT_HMI_OIL_TEMPERATURE_C_OIL_TEMPERATURE_C_PNGN"
+  ],
+  "1316": [
+   "ICONS_CAR_SPORT_HMI_COOLANT_TEMPERATURE_F_COOLANT_TEMPERATURE_F_PNGN"
+  ],
+  "1317": [
+   "ICONS_CAR_SPORT_HMI_COOLANT_TEMPERATURE_C_COOLANT_TEMPERATURE_C_PNG"
+  ],
+  "1320": [
+   "BACKGROUNDS_PREMIUM_AUDIO_AUDIO_BLURRED_BACKGROUND_SMALL_MASK_PNG"
+  ],
+  "1322": [
+   "BACKGROUNDS_FOOTER_INFO_PNG0"
+  ],
+  "1323": [
+   "BACKGROUNDS_FOOTER_BACKGROUND_NAV_PNG"
+  ],
+  "1324": [
+   "BACKGROUNDS_FOOTER_BACKGROUND_PNG"
+  ],
+  "1325": [
+   "BUTTONS_TYPE181_TYPE181_06_PNG"
+  ],
+  "1326": [
+   "ICONS_AUDIO_DOLBY_PRO_LOGIC_MAIN_DOLBY_PRO_LOGIC_MAIN_PNG"
+  ],
+  "1327": [
+   "ICONS_PHONE_CONNECTING_ANIM_CONNECTING_ANIM_00_PNG",
+   "ICONS_PHONE_CONNECTING_ANIM_CONNECTING_ANIM_22_PNG"
+  ],
+  "1349": [
+   "ICONS_CAR_GTE_GTE_PNGQ"
+  ],
+  "1370": [
+   "BACKGROUNDS_FLYING_WINDOW_FLYING_WINDOW_ALPHA_PNG6",
+   "BACKGROUNDS_PREVIEW_SPELLER_PREVIEW_SPELLER_ALPHA_PNG",
+   "BACKGROUNDS_PUSH_UP_WINDOWS_PUSH_UP_ALPHA_PNG2",
+   "BACKGROUNDS_SUBSPELLER_SUBSPELLER_WINDOW_ALPHA_PNG"
+  ],
+  "1377": [
+   "ICONS_NAVI_ONLINE_SERVICES_GOOGLE_LOGO_MAP_GOOGLE_LOGO_MAP_06_PNGL"
+  ],
+  "1378": [
+   "ICONS_NAVI_ONLINE_SERVICES_GOOGLE_LOGO_MAP_GOOGLE_LOGO_MAP_02_PNGY"
+  ],
+  "1379": [
+   "BACKGROUNDS_SCROLLBAR_BANK_SCROLLBAR_BANK_P_06_PNG"
+  ],
+  "1387": [
+   "BUTTONS_TYPE292_TYPE292_06_PNG"
+  ],
+  "1388": [
+   "BACKGROUNDS_CALL_OVERLAY_SPOT_PNG"
+  ],
+  "1393": [
+   "BACKGROUNDS_SYSTEM_INFO_PNGO"
+  ],
+  "1394": [
+   "BACKGROUNDS_RANGE_MONITOR_SLIDER_RANGE_ALPHA_PNG"
+  ],
+  "1419": [
+   "ICONS_NAVI_ONLINE_SERVICES_STREETVIEW_ZOOM_STREETVIEW_ZOOM_1_PNG",
+   "ICONS_NAVI_ONLINE_SERVICES_STREETVIEW_ZOOM_STREETVIEW_ZOOM_2_PNG",
+   "ICONS_NAVI_ONLINE_SERVICES_STREETVIEW_ZOOM_STREETVIEW_ZOOM_3_PNG",
+   "ICONS_NAVI_ONLINE_SERVICES_STREETVIEW_ZOOM_STREETVIEW_ZOOM_4_PNG"
+  ],
+  "1420": [
+   "ICONS_NAVI_N_ARROW_RING_N_ARROW_3D_INVERTED_N_ARROW_337_06_PNG",
+   "ICONS_NAVI_N_ARROW_RING_N_ARROW_3D_N_ARROW_337_C_06_PNGB"
+  ],
+  "1421": [
+   "ICONS_NAVI_N_ARROW_RING_N_ARROW_3D_INVERTED_N_ARROW_315_06_PNG",
+   "ICONS_NAVI_N_ARROW_RING_N_ARROW_3D_N_ARROW_315_C_06_PNGB"
+  ],
+  "1422": [
+   "ICONS_NAVI_N_ARROW_RING_N_ARROW_3D_INVERTED_N_ARROW_292_06_PNG",
+   "ICONS_NAVI_N_ARROW_RING_N_ARROW_3D_N_ARROW_292_C_06_PNGB"
+  ],
+  "1423": [
+   "ICONS_NAVI_N_ARROW_RING_N_ARROW_3D_INVERTED_N_ARROW_270_06_PNG",
+   "ICONS_NAVI_N_ARROW_RING_N_ARROW_3D_N_ARROW_270_C_06_PNGB"
+  ],
+  "1424": [
+   "ICONS_NAVI_N_ARROW_RING_N_ARROW_3D_INVERTED_N_ARROW_247_06_PNG",
+   "ICONS_NAVI_N_ARROW_RING_N_ARROW_3D_N_ARROW_247_C_06_PNGB"
+  ],
+  "1425": [
+   "ICONS_NAVI_N_ARROW_RING_N_ARROW_3D_INVERTED_N_ARROW_225_06_PNG",
+   "ICONS_NAVI_N_ARROW_RING_N_ARROW_3D_N_ARROW_225_C_06_PNGB"
+  ],
+  "1426": [
+   "ICONS_NAVI_N_ARROW_RING_N_ARROW_3D_INVERTED_N_ARROW_202_06_PNG",
+   "ICONS_NAVI_N_ARROW_RING_N_ARROW_3D_N_ARROW_202_C_06_PNGB"
+  ],
+  "1427": [
+   "ICONS_NAVI_N_ARROW_RING_N_ARROW_3D_INVERTED_N_ARROW_180_06_PNG",
+   "ICONS_NAVI_N_ARROW_RING_N_ARROW_3D_N_ARROW_180_C_06_PNGB"
+  ],
+  "1428": [
+   "ICONS_NAVI_N_ARROW_RING_N_ARROW_3D_INVERTED_N_ARROW_157_06_PNG",
+   "ICONS_NAVI_N_ARROW_RING_N_ARROW_3D_N_ARROW_157_C_06_PNGB"
+  ],
+  "1429": [
+   "ICONS_NAVI_N_ARROW_RING_N_ARROW_3D_INVERTED_N_ARROW_135_06_PNG",
+   "ICONS_NAVI_N_ARROW_RING_N_ARROW_3D_N_ARROW_135_C_06_PNGB"
+  ],
+  "1430": [
+   "ICONS_NAVI_N_ARROW_RING_N_ARROW_3D_INVERTED_N_ARROW_112_06_PNG",
+   "ICONS_NAVI_N_ARROW_RING_N_ARROW_3D_N_ARROW_112_C_06_PNGB"
+  ],
+  "1431": [
+   "ICONS_NAVI_N_ARROW_RING_N_ARROW_3D_INVERTED_N_ARROW_090_06_PNG",
+   "ICONS_NAVI_N_ARROW_RING_N_ARROW_3D_N_ARROW_090_C_06_PNGB"
+  ],
+  "1432": [
+   "ICONS_NAVI_N_ARROW_RING_N_ARROW_3D_INVERTED_N_ARROW_067_06_PNG",
+   "ICONS_NAVI_N_ARROW_RING_N_ARROW_3D_N_ARROW_067_C_06_PNGB"
+  ],
+  "1433": [
+   "ICONS_NAVI_N_ARROW_RING_N_ARROW_3D_INVERTED_N_ARROW_045_06_PNG",
+   "ICONS_NAVI_N_ARROW_RING_N_ARROW_3D_N_ARROW_045_C_06_PNGB"
+  ],
+  "1434": [
+   "ICONS_NAVI_N_ARROW_RING_N_ARROW_3D_INVERTED_N_ARROW_022_06_PNG",
+   "ICONS_NAVI_N_ARROW_RING_N_ARROW_3D_N_ARROW_022_C_06_PNGB"
+  ],
+  "1435": [
+   "ICONS_NAVI_N_ARROW_RING_N_ARROW_3D_INVERTED_N_ARROW_000_06_PNG",
+   "ICONS_NAVI_N_ARROW_RING_N_ARROW_3D_N_ARROW_000_C_06_PNG"
+  ],
+  "1436": [
+   "ICONS_NAVI_N_ARROW_RING_N_ARROW_2D_NC_N_ARROW_337_PNG"
+  ],
+  "1437": [
+   "ICONS_NAVI_N_ARROW_RING_N_ARROW_2D_NC_N_ARROW_315_PNG"
+  ],
+  "1438": [
+   "ICONS_NAVI_N_ARROW_RING_N_ARROW_2D_NC_N_ARROW_292_PNG"
+  ],
+  "1439": [
+   "ICONS_NAVI_N_ARROW_RING_N_ARROW_2D_NC_N_ARROW_270_PNG"
+  ],
+  "1440": [
+   "ICONS_NAVI_N_ARROW_RING_N_ARROW_2D_NC_N_ARROW_247_PNG"
+  ],
+  "1441": [
+   "ICONS_NAVI_N_ARROW_RING_N_ARROW_2D_NC_N_ARROW_225_PNG"
+  ],
+  "1442": [
+   "ICONS_NAVI_N_ARROW_RING_N_ARROW_2D_NC_N_ARROW_202_PNG"
+  ],
+  "1443": [
+   "ICONS_NAVI_N_ARROW_RING_N_ARROW_2D_NC_N_ARROW_180_PNG"
+  ],
+  "1444": [
+   "ICONS_NAVI_N_ARROW_RING_N_ARROW_2D_NC_N_ARROW_157_PNG"
+  ],
+  "1445": [
+   "ICONS_NAVI_N_ARROW_RING_N_ARROW_2D_NC_N_ARROW_135_PNG"
+  ],
+  "1446": [
+   "ICONS_NAVI_N_ARROW_RING_N_ARROW_2D_NC_N_ARROW_112_PNG"
+  ],
+  "1447": [
+   "ICONS_NAVI_N_ARROW_RING_N_ARROW_2D_NC_N_ARROW_090_PNG"
+  ],
+  "1448": [
+   "ICONS_NAVI_N_ARROW_RING_N_ARROW_2D_NC_N_ARROW_067_PNG"
+  ],
+  "1449": [
+   "ICONS_NAVI_N_ARROW_RING_N_ARROW_2D_NC_N_ARROW_045_PNG"
+  ],
+  "1450": [
+   "ICONS_NAVI_N_ARROW_RING_N_ARROW_2D_NC_N_ARROW_022_PNG"
+  ],
+  "1451": [
+   "ICONS_NAVI_N_ARROW_RING_N_ARROW_2D_NC_N_ARROW_000_PNGI"
+  ],
+  "1452": [
+   "ICONS_NAVI_N_ARROW_RING_N_ARROW_2D_INVERTED_N_ARROW_337_06_PNG",
+   "ICONS_NAVI_N_ARROW_RING_N_ARROW_2D_N_ARROW_337_C_06_PNGB"
+  ],
+  "1453": [
+   "ICONS_NAVI_N_ARROW_RING_N_ARROW_2D_INVERTED_N_ARROW_315_06_PNG",
+   "ICONS_NAVI_N_ARROW_RING_N_ARROW_2D_N_ARROW_315_C_06_PNGB"
+  ],
+  "1454": [
+   "ICONS_NAVI_N_ARROW_RING_N_ARROW_2D_INVERTED_N_ARROW_292_06_PNG",
+   "ICONS_NAVI_N_ARROW_RING_N_ARROW_2D_N_ARROW_292_C_06_PNGB"
+  ],
+  "1455": [
+   "ICONS_NAVI_N_ARROW_RING_N_ARROW_2D_INVERTED_N_ARROW_270_06_PNG",
+   "ICONS_NAVI_N_ARROW_RING_N_ARROW_2D_N_ARROW_270_C_06_PNGB"
+  ],
+  "1456": [
+   "ICONS_NAVI_N_ARROW_RING_N_ARROW_2D_INVERTED_N_ARROW_247_06_PNG",
+   "ICONS_NAVI_N_ARROW_RING_N_ARROW_2D_N_ARROW_247_C_06_PNGB"
+  ],
+  "1457": [
+   "ICONS_NAVI_N_ARROW_RING_N_ARROW_2D_INVERTED_N_ARROW_225_06_PNG",
+   "ICONS_NAVI_N_ARROW_RING_N_ARROW_2D_N_ARROW_225_C_06_PNGB"
+  ],
+  "1458": [
+   "ICONS_NAVI_N_ARROW_RING_N_ARROW_2D_INVERTED_N_ARROW_202_06_PNG",
+   "ICONS_NAVI_N_ARROW_RING_N_ARROW_2D_N_ARROW_202_C_06_PNGB"
+  ],
+  "1459": [
+   "ICONS_NAVI_N_ARROW_RING_N_ARROW_2D_INVERTED_N_ARROW_180_06_PNG",
+   "ICONS_NAVI_N_ARROW_RING_N_ARROW_2D_N_ARROW_180_C_06_PNGB"
+  ],
+  "1460": [
+   "ICONS_NAVI_N_ARROW_RING_N_ARROW_2D_INVERTED_N_ARROW_157_06_PNG",
+   "ICONS_NAVI_N_ARROW_RING_N_ARROW_2D_N_ARROW_157_C_06_PNGB"
+  ],
+  "1461": [
+   "ICONS_NAVI_N_ARROW_RING_N_ARROW_2D_INVERTED_N_ARROW_135_06_PNG",
+   "ICONS_NAVI_N_ARROW_RING_N_ARROW_2D_N_ARROW_135_C_06_PNGB"
+  ],
+  "1462": [
+   "ICONS_NAVI_N_ARROW_RING_N_ARROW_2D_INVERTED_N_ARROW_112_06_PNG",
+   "ICONS_NAVI_N_ARROW_RING_N_ARROW_2D_N_ARROW_112_C_06_PNGB"
+  ],
+  "1463": [
+   "ICONS_NAVI_N_ARROW_RING_N_ARROW_2D_INVERTED_N_ARROW_090_06_PNG",
+   "ICONS_NAVI_N_ARROW_RING_N_ARROW_2D_N_ARROW_090_C_06_PNGB"
+  ],
+  "1464": [
+   "ICONS_NAVI_N_ARROW_RING_N_ARROW_2D_INVERTED_N_ARROW_067_06_PNG",
+   "ICONS_NAVI_N_ARROW_RING_N_ARROW_2D_N_ARROW_067_C_06_PNGB"
+  ],
+  "1465": [
+   "ICONS_NAVI_N_ARROW_RING_N_ARROW_2D_INVERTED_N_ARROW_045_06_PNG",
+   "ICONS_NAVI_N_ARROW_RING_N_ARROW_2D_N_ARROW_045_C_06_PNGB"
+  ],
+  "1466": [
+   "ICONS_NAVI_N_ARROW_RING_N_ARROW_2D_INVERTED_N_ARROW_022_06_PNG",
+   "ICONS_NAVI_N_ARROW_RING_N_ARROW_2D_N_ARROW_022_C_06_PNGB"
+  ],
+  "1467": [
+   "ICONS_NAVI_N_ARROW_RING_N_ARROW_2D_INVERTED_N_ARROW_000_06_PNG",
+   "ICONS_NAVI_N_ARROW_RING_N_ARROW_2D_N_ARROW_000_C_06_PNGF"
+  ],
+  "1468": [
+   "ICONS_NAVI_N_ARROW_CHARACTER_CHARACTER_Z_3D_C_06_PNG",
+   "ICONS_NAVI_N_ARROW_CHARACTER_CHARACTER_Z_3D_INVERTED_06_PNG"
+  ],
+  "1469": [
+   "ICONS_NAVI_N_ARROW_CHARACTER_CHARACTER_Z_2D_C_06_PNG",
+   "ICONS_NAVI_N_ARROW_CHARACTER_CHARACTER_Z_2D_INVERTED_06_PNG",
+   "ICONS_NAVI_N_ARROW_CHARACTER_CHARACTER_Z_2D_PNG"
+  ],
+  "1470": [
+   "ICONS_NAVI_N_ARROW_CHARACTER_CHARACTER_UA_3D_C_06_PNGG",
+   "ICONS_NAVI_N_ARROW_CHARACTER_CHARACTER_UA_3D_INVERTED_06_PNG"
+  ],
+  "1471": [
+   "ICONS_NAVI_N_ARROW_CHARACTER_CHARACTER_UA_2D_C_06_PNGF",
+   "ICONS_NAVI_N_ARROW_CHARACTER_CHARACTER_UA_2D_INVERTED_06_PNG",
+   "ICONS_NAVI_N_ARROW_CHARACTER_CHARACTER_UA_2D_PNG"
+  ],
+  "1472": [
+   "ICONS_NAVI_N_ARROW_CHARACTER_CHARACTER_S_3D_C_06_PNG",
+   "ICONS_NAVI_N_ARROW_CHARACTER_CHARACTER_S_3D_INVERTED_06_PNG"
+  ],
+  "1473": [
+   "ICONS_NAVI_N_ARROW_CHARACTER_CHARACTER_S_2D_C_06_PNG",
+   "ICONS_NAVI_N_ARROW_CHARACTER_CHARACTER_S_2D_INVERTED_06_PNG",
+   "ICONS_NAVI_N_ARROW_CHARACTER_CHARACTER_S_2D_PNG"
+  ],
+  "1474": [
+   "ICONS_NAVI_N_ARROW_CHARACTER_CHARACTER_N_3D_C_06_PNG",
+   "ICONS_NAVI_N_ARROW_CHARACTER_CHARACTER_N_3D_INVERTED_06_PNG"
+  ],
+  "1475": [
+   "ICONS_NAVI_N_ARROW_CHARACTER_CHARACTER_N_2D_C_06_PNG",
+   "ICONS_NAVI_N_ARROW_CHARACTER_CHARACTER_N_2D_INVERTED_06_PNG",
+   "ICONS_NAVI_N_ARROW_CHARACTER_CHARACTER_N_2D_PNG"
+  ],
+  "1476": [
+   "ICONS_NAVI_N_ARROW_CHARACTER_CHARACTER_LT_3D_C_06_PNGG",
+   "ICONS_NAVI_N_ARROW_CHARACTER_CHARACTER_LT_3D_INVERTED_06_PNG"
+  ],
+  "1477": [
+   "ICONS_NAVI_N_ARROW_CHARACTER_CHARACTER_LT_2D_C_06_PNGF",
+   "ICONS_NAVI_N_ARROW_CHARACTER_CHARACTER_LT_2D_INVERTED_06_PNG",
+   "ICONS_NAVI_N_ARROW_CHARACTER_CHARACTER_LT_2D_PNG"
+  ],
+  "1478": [
+   "ICONS_NAVI_N_ARROW_CHARACTER_CHARACTER_K_3D_C_06_PNG",
+   "ICONS_NAVI_N_ARROW_CHARACTER_CHARACTER_K_3D_INVERTED_06_PNG"
+  ],
+  "1479": [
+   "ICONS_NAVI_N_ARROW_CHARACTER_CHARACTER_K_2D_C_06_PNG",
+   "ICONS_NAVI_N_ARROW_CHARACTER_CHARACTER_K_2D_INVERTED_06_PNG",
+   "ICONS_NAVI_N_ARROW_CHARACTER_CHARACTER_K_2D_PNG"
+  ],
+  "1480": [
+   "ICONS_NAVI_N_ARROW_CHARACTER_CHARACTER_KOR_3D_C_06_PNG",
+   "ICONS_NAVI_N_ARROW_CHARACTER_CHARACTER_KOR_3D_INVERTED_06_PNGA"
+  ],
+  "1481": [
+   "ICONS_NAVI_N_ARROW_CHARACTER_CHARACTER_KOR_2D_C_06_PNG",
+   "ICONS_NAVI_N_ARROW_CHARACTER_CHARACTER_KOR_2D_INVERTED_06_PNG",
+   "ICONS_NAVI_N_ARROW_CHARACTER_CHARACTER_KOR_2D_PNGA"
+  ],
+  "1482": [
+   "ICONS_NAVI_N_ARROW_CHARACTER_CHARACTER_E_3D_C_06_PNG",
+   "ICONS_NAVI_N_ARROW_CHARACTER_CHARACTER_E_3D_INVERTED_06_PNG"
+  ],
+  "1483": [
+   "ICONS_NAVI_N_ARROW_CHARACTER_CHARACTER_E_2D_C_06_PNG",
+   "ICONS_NAVI_N_ARROW_CHARACTER_CHARACTER_E_2D_INVERTED_06_PNG",
+   "ICONS_NAVI_N_ARROW_CHARACTER_CHARACTER_E_2D_PNG"
+  ],
+  "1484": [
+   "ICONS_NAVI_N_ARROW_CHARACTER_CHARACTER_C_3D_C_06_PNG",
+   "ICONS_NAVI_N_ARROW_CHARACTER_CHARACTER_C_3D_INVERTED_06_PNG"
+  ],
+  "1485": [
+   "ICONS_NAVI_N_ARROW_CHARACTER_CHARACTER_C_2D_C_06_PNG",
+   "ICONS_NAVI_N_ARROW_CHARACTER_CHARACTER_C_2D_INVERTED_06_PNG",
+   "ICONS_NAVI_N_ARROW_CHARACTER_CHARACTER_C_2D_PNG"
+  ],
+  "1486": [
+   "ICONS_NAVI_N_ARROW_CHARACTER_CHARACTER_CHN_3D_C_06_PNG",
+   "ICONS_NAVI_N_ARROW_CHARACTER_CHARACTER_CHN_3D_INVERTED_06_PNGA"
+  ],
+  "1487": [
+   "ICONS_NAVI_N_ARROW_CHARACTER_CHARACTER_CHN_2D_C_06_PNG",
+   "ICONS_NAVI_N_ARROW_CHARACTER_CHARACTER_CHN_2D_INVERTED_06_PNG",
+   "ICONS_NAVI_N_ARROW_CHARACTER_CHARACTER_CHN_2D_PNGA"
+  ],
+  "1488": [
+   "ICONS_NAVI_N_ARROW_CHARACTER_CHARACTER_B_3D_C_06_PNG",
+   "ICONS_NAVI_N_ARROW_CHARACTER_CHARACTER_B_3D_INVERTED_06_PNG"
+  ],
+  "1489": [
+   "ICONS_NAVI_N_ARROW_CHARACTER_CHARACTER_B_2D_C_06_PNG",
+   "ICONS_NAVI_N_ARROW_CHARACTER_CHARACTER_B_2D_INVERTED_06_PNG",
+   "ICONS_NAVI_N_ARROW_CHARACTER_CHARACTER_B_2D_PNG"
+  ],
+  "1513": [
+   "ICONS_AUDIO_TONE_SETUP_DOLBY_PRO_LOGIC_DOLBY_PRO_LOGIC_06_PNG3"
+  ],
+  "1514": [
+   "BACKGROUNDS_ZERO_EMISSION_ZERO_EMISSION_BAR_GLOW_PNG"
+  ],
+  "1522": [
+   "BACKGROUNDS_SPELLER_SELECTED_C_PNG"
+  ],
+  "1524": [
+   "BACKGROUNDS_SKODA_SPECIFIC_THINK_BLUE_GREENLINE_BARGRAPH_AVERAGELINE_PNG"
+  ],
+  "1525": [
+   "BUTTONS_TYPE461_TYPE461_PNG"
+  ],
+  "1526": [
+   "BACKGROUNDS_POP_UP_TOP_PNG"
+  ],
+  "1527": [
+   "ICONS_CAR_AMBIENT_COLOR_AMBIENTLIGHT_COLOR_B_06_PNG1"
+  ],
+  "1528": [
+   "ICONS_CAR_AMBIENT_COLOR_AMBIENTLIGHT_COLOR_B_06_PNG1"
+  ],
+  "1529": [
+   "ICONS_NAVI_ONLINE_SERVICES_GOOGLE_LOGO_POWERED_BY_GOOGLE_LOGO_POWERED_BY_PNG"
+  ],
+  "1530": [
+   "ICONS_NAVI_ONLINE_SERVICES_DEFAULT_LOGO_POWERED_BY_DEFAULT_LOGO_POWERED_BY_PNG"
+  ],
+  "1531": [
+   "ICONS_CAR_THINK_BLUE_NC_THINK_BLUE_06_PNG4"
+  ],
+  "1532": [
+   "BACKGROUNDS_PREMIUM_AUDIO_TUNER_TUNER_LOGO_BACKGROUND_PNGA"
+  ],
+  "1533": [
+   "ICONS_GENERAL_IMAGE_ERROR_LARGE_SETUP_IMAGE_ERROR_LARGE_SETUP_06_PNG"
+  ],
+  "1534": [
+   "ICONS_GENERAL_IMAGE_ERROR_LARGE_IMAGE_ERROR_LARGE_06_PNG"
+  ],
+  "1536": [
+   "ICONS_CAR_THINK_BLUE_GEAR_RECOMMENDATION_GEAR_RECOMMENDATION_C_06_PNG"
+  ],
+  "1537": [
+   "ICONS_CAR_THINK_BLUE_FREEWHEEL_FREEWHEEL_C_06_PNG"
+  ],
+  "1539": [
+   "BACKGROUNDS_THINK_BLUE_ECO_SEGMENT_GLOW_PNG7"
+  ],
+  "1541": [
+   "BUTTONS_TYPE140_TYPE140_06_DISABLED_PNG"
+  ],
+  "1542": [
+   "BUTTONS_TYPE140_TYPE140_06_PNG"
+  ],
+  "1543": [
+   "BACKGROUNDS_SPLITSCREEN_SPLITSCREEN_DIVIDE_C_PNG"
+  ],
+  "1544": [
+   "BUTTONS_TYPE460_TYPE460_B_06_PNG"
+  ],
+  "1545": [
+   "BUTTONS_TYPE460_TYPE460_B_06_PNG"
+  ],
+  "1546": [
+   "BACKGROUNDS_SCROLLBAR_BANK_SCROLLBAR_BANK_BG_06_PNG6"
+  ],
+  "1568": [
+   "BACKGROUNDS_EXPANDED_LIST_ITEM_PNG"
+  ],
+  "1570": [
+   "BACKGROUNDS_LIST_DIVIDE_HORIZONTAL_SECTION_PNG"
+  ],
+  "1571": [
+   "BUTTONS_TYPE310_TYPE310_06_PNG"
+  ],
+  "1572": [
+   "ICONS_CAR_HYBRID_MODE_E_MODE_OFF_E_MODE_OFF_06_PNG"
+  ],
+  "1573": [
+   "ICONS_CAR_HYBRID_MODE_E_MODE_E_MODE_10_PNG"
+  ],
+  "1574": [
+   "ICONS_CAR_HYBRID_MODE_E_MODE_E_MODE_06_PNG"
+  ],
+  "1575": [
+   "ICONS_CAR_HYBRID_MODE_BATTERY_USE_BATTERY_USE_10_PNG"
+  ],
+  "1576": [
+   "ICONS_CAR_HYBRID_MODE_BATTERY_USE_BATTERY_USE_06_PNG"
+  ],
+  "1577": [
+   "ICONS_CAR_HYBRID_MODE_BATTERY_KEEP_BATTERY_KEEP_10_PNG"
+  ],
+  "1578": [
+   "ICONS_CAR_HYBRID_MODE_BATTERY_KEEP_BATTERY_KEEP_06_PNG"
+  ],
+  "1579": [
+   "ICONS_CAR_HYBRID_MODE_BATTERY_CHARGE_BATTERY_CHARGE_10_PNG"
+  ],
+  "1580": [
+   "ICONS_CAR_HYBRID_MODE_BATTERY_CHARGE_BATTERY_CHARGE_06_PNG"
+  ],
+  "1581": [
+   "BUTTONS_TYPE450_TYPE450_B_06_PNG"
+  ],
+  "1582": [
+   "BUTTONS_TYPE450_TYPE450_B_06_PNG"
+  ],
+  "1583": [
+   "BACKGROUNDS_PROGRESSBAR_ECO_PROGRESSBAR_ECO_BG_06_PNG"
+  ],
+  "1584": [
+   "BACKGROUNDS_PROGRESSBAR_ECO_PROGRESSBAR_ECO_BG_04_PNGF"
+  ],
+  "1625": [
+   "BACKGROUNDS_DTV_BAR_DTV_BAR_PNG"
+  ],
+  "1626": [
+   "ICONS_PREMIUM_CAR_THINK_BLUE_THINK_BLUE_06_PNG"
+  ],
+  "1627": [
+   "ICONS_PREMIUM_CAR_THINK_BLUE_THINK_BLUE_04_PNG"
+  ],
+  "1670": [
+   "ICONS_MIRROR_LINK_APP_CONNECT_OVERLAY_MIRROR_LINK_MIRROR_LINK_C_06_PNG"
+  ],
+  "1671": [
+   "ICONS_MIRROR_LINK_APP_CONNECT_OVERLAY_CAR_PLAY_CAR_PLAY_C_06_PNG"
+  ],
+  "1672": [
+   "ICONS_MIRROR_LINK_APP_CONNECT_OVERLAY_ANDROID_AUTO_ANDROID_AUTO_C_06_PNG"
+  ],
+  "1673": [
+   "BACKGROUNDS_ZERO_EMISSION_CURRENT_EMISSION_BAR_GRADIENT_RECUPERATION_PNG"
+  ],
+  "1674": [
+   "BACKGROUNDS_ZERO_EMISSION_CURRENT_EMISSION_BAR_GRADIENT_PNGB"
+  ],
+  "1675": [
+   "BACKGROUNDS_SPLITSCREEN_MAP_IN_MAP_SPLITSCREEN_MAP_IN_MAP_INTERACTIVEMODE_PNGT"
+  ],
+  "1676": [
+   "BACKGROUNDS_SPLITSCREEN_KDK_SPLITSCREEN_KDK_INTERACTIVEMODE_PNGF"
+  ],
+  "1677": [
+   "BACKGROUNDS_SPLITSCREEN_KDK_SPLITSCREEN_KDK_DISPLAYMODE_PNGT"
+  ],
+  "1678": [
+   "BACKGROUNDS_SPLITSCREEN_EXITVIEW_SPLITSCREEN_EXITVIEW_INTERACTIVEMODE_PNGP"
+  ],
+  "1679": [
+   "BACKGROUNDS_SPLITSCREEN_EXITVIEW_SPLITSCREEN_EXITVIEW_DISPLAYMODE_PNGB"
+  ],
+  "1680": [
+   "BACKGROUNDS_SPLITSCREEN_SPLITSCREEN_INTERACTIVEMODE_PNG"
+  ],
+  "1708": [
+   "BUTTONS_SKODA_SPECIFIC_TVTUNER_DTV_FOOTER_LEFT_SEPARATOR_PNG"
+  ],
+  "1710": [
+   "BUTTONS_SKODA_SPECIFIC_TVTUNER_DTV_BAR_NORMAL_RIGHT_SEPARATOR_PNGK"
+  ],
+  "1711": [
+   "BUTTONS_SKODA_SPECIFIC_TVTUNER_DTV_BAR_NORMAL_LEFT_SEPARATOR_PNG"
+  ],
+  "1724": [
+   "BACKGROUNDS_SPORT_MASK_INSTRUMENT_SCROLLING_PNG5"
+  ],
+  "1725": [
+   "BACKGROUNDS_SPELLER_LANGUAGE_PNG"
+  ],
+  "1728": [
+   "BACKGROUNDS_ZERO_EMISSION_CURRENT_EMISSION_BG_PNG"
+  ],
+  "1729": [
+   "BACKGROUNDS_AMBIENTLIGHT_SLIDER_AMBIENTLIGHT_SLIDER_BACKGROUND_PNG"
+  ],
+  "1737": [
+   "SPECIAL_NO_SCALE_GRACENOTE_GRACENOTE_PNG"
+  ],
+  "1739": [
+   "ICONS_AUDIO_LOGO_GRACENOTE_LOGO_GRACENOTE_PNGM"
+  ],
+  "1740": [
+   "ICONS_PREMIUM_AUDIO_SOURCE_PLATES_SMALL_SOURCE_MIRROR_LINK_SOURCE_MIRROR_LINK_06_PNG"
+  ],
+  "1741": [
+   "ICONS_PREMIUM_AUDIO_SOURCE_PLATES_SMALL_SOURCE_CAR_PLAY_SOURCE_CAR_PLAY_06_PNG"
+  ],
+  "1742": [
+   "ICONS_PREMIUM_AUDIO_SOURCE_PLATES_SMALL_SOURCE_ANDROID_AUTO_SOURCE_ANDROID_AUTO_06_PNG"
+  ],
+  "1744": [
+   "BACKGROUNDS_PREMIUM_BUTTON_FOREGROUNDS_TYPE6072_TYPE6072_FG_06_PNG"
+  ],
+  "1745": [
+   "BACKGROUNDS_EXPANDED_LIST_ITEM_SLIDER_PNG"
+  ],
+  "1746": [
+   "SPECIAL_NO_SCALE_CLOCK_OFF_SPORT_CLOCK_OFF_HAND_MINUTE_PNG"
+  ],
+  "1747": [
+   "SPECIAL_NO_SCALE_CLOCK_OFF_SPORT_CLOCK_OFF_HAND_HOUR_PNG"
+  ],
+  "1748": [
+   "SPECIAL_NO_SCALE_CLOCK_OFF_DIGITAL_CLOCK_OFF_HAND_SECOND_F_C_PNG",
+   "SPECIAL_NO_SCALE_CLOCK_OFF_OFFROAD_CLOCK_OFF_HAND_SECOND_PNG"
+  ],
+  "1749": [
+   "SPECIAL_NO_SCALE_CLOCK_OFF_OFFROAD_CLOCK_OFF_HAND_MINUTE_PNG"
+  ],
+  "1750": [
+   "SPECIAL_NO_SCALE_CLOCK_OFF_OFFROAD_CLOCK_OFF_HAND_HOUR_PNG"
+  ],
+  "1751": [
+   "SPECIAL_NO_SCALE_CLOCK_OFF_CLOCK_OFF_HAND_SECOND_PNG"
+  ],
+  "1752": [
+   "SPECIAL_NO_SCALE_CLOCK_OFF_CLOCK_OFF_HAND_MINUTE_PNG"
+  ],
+  "1753": [
+   "SPECIAL_NO_SCALE_CLOCK_OFF_CLOCK_OFF_HAND_HOUR_PNG"
+  ],
+  "1755": [
+   "ICONS_PREMIUM_PHONE_PRESET_OCU_SOS_PNG"
+  ],
+  "1756": [
+   "BACKGROUNDS_TUNER_PRESET_STATION_DUMMY_ACTIVE_PNG"
+  ],
+  "1787": [
+   "BACKGROUNDS_DROP_DOWN_SETUP_DROP_DOWN_SETUP_ALPHA_PNG"
+  ],
+  "1790": [
+   "BACKGROUNDS_HANDWRITING_AREA_PNG"
+  ],
+  "1791": [
+   "BACKGROUNDS_TUNER_SPOT_PNG"
+  ],
+  "1842": [
+   "ICONS_PHONE_PRESET_OCU_SOS_C_06_PNG"
+  ],
+  "1884": [
+   "ICONS_AUDIO_LOGO_PHONOSTAR_LOGO_PHONOSTAR_PNG2"
+  ],
+  "1885": [
+   "ICONS_AUDIO_LOGO_PARROT_LOGO_PARROT_PNG8"
+  ],
+  "1886": [
+   "BACKGROUNDS_BLACKSCREEN_OPS_PNG"
+  ],
+  "1887": [
+   "BACKGROUNDS_SUBSPELLER_SETUP_SUBSPELLER_SETUP_WINDOW_NORMAL_MASK_PNG"
+  ],
+  "1888": [
+   "BACKGROUNDS_SUBSPELLER_SETUP_SUBSPELLER_SETUP_WINDOW_NORMAL_PNGS"
+  ],
+  "1889": [
+   "BACKGROUNDS_MEDIA_SPOT_PNG"
+  ],
+  "1906": [
+   "ICONS_CAR_FPK_FPK_TUBE_INFOPROFIL_CLASSIC_CLASSIC_C_06_PNG",
+   "ICONS_CAR_FPK_FPK_TUBE_INFOPROFIL_DEFAULT_DEFAULT_C_06_PNG"
+  ],
+  "1911": [
+   "ICONS_PHONE_CALL_HANDLING_SERVICE_CALL_CHN_PNG",
+   "ICONS_PHONE_CALL_HANDLING_SERVICE_CALL_NAR_PNG"
+  ],
+  "1913": [
+   "ICONS_PHONE_CALL_HANDLING_SOS_CHN_PNG",
+   "ICONS_PHONE_CALL_HANDLING_SOS_NAR_PNG0"
+  ],
+  "1914": [
+   "ICONS_PHONE_CALL_HANDLING_SOS_PNGB"
+  ],
+  "1915": [
+   "ICONS_PHONE_CALL_HANDLING_INFO_CALL_DEFAULT_CHN_PNG",
+   "ICONS_PHONE_CALL_HANDLING_INFO_CALL_DEFAULT_NAR_PNG"
+  ],
+  "1917": [
+   "BACKGROUNDS_TUNER_PRESET_OVERLAY_PNG"
+  ],
+  "1918": [
+   "BACKGROUNDS_TUNER_PRESET_LINE_STORE_PNG"
+  ],
+  "1920": [
+   "BUTTONS_TYPE281_TYPE281_06_PNG"
+  ],
+  "1921": [
+   "BACKGROUNDS_THINK_BLUE_ECO_SPOT_PNG"
+  ],
+  "1922": [
+   "BACKGROUNDS_CONGESTION_SCALE_PNG"
+  ],
+  "1923": [
+   "ICONS_MIRROR_LINK_QR_CODE_QR_CODE_PNG"
+  ],
+  "1924": [
+   "BACKGROUNDS_ZERO_EMISSION_CURRENT_EMISSION_SPOT_PNGS"
+  ],
+  "1925": [
+   "ICONS_NAVI_RANGE_WARNING_HOME_RANGE_WARNING_HOME_PNG"
+  ],
+  "1926": [
+   "ICONS_NAVI_RANGE_WARNING_DEST_RANGE_WARNING_DEST_PNG"
+  ],
+  "1941": [
+   "BUTTONS_TYPE800_TYPE800_B_10_PNG"
+  ],
+  "1942": [
+   "BUTTONS_TYPE800_TYPE800_B_10_PNG"
+  ],
+  "1943": [
+   "BUTTONS_TYPE800_TYPE800_06_PNG"
+  ],
+  "1944": [
+   "SPECIAL_NO_SCALE_OFFROAD_ARROWS_DESTINATION_TEXTURE_PNG7"
+  ],
+  "1945": [
+   "BACKGROUNDS_THINK_BLUE_ECO_IRIS_CENTER_BLUE_PNG9"
+  ],
+  "1946": [
+   "BACKGROUNDS_THINK_BLUE_ECO_IRIS_AVERAGE_RING_10_PNG"
+  ],
+  "1947": [
+   "BACKGROUNDS_THINK_BLUE_ECO_IRIS_AVERAGE_RING_09_PNG"
+  ],
+  "1948": [
+   "BACKGROUNDS_THINK_BLUE_ECO_IRIS_AVERAGE_RING_08_PNG"
+  ],
+  "1949": [
+   "BACKGROUNDS_THINK_BLUE_ECO_IRIS_AVERAGE_RING_07_PNG"
+  ],
+  "1950": [
+   "BACKGROUNDS_THINK_BLUE_ECO_IRIS_AVERAGE_RING_06_PNG"
+  ],
+  "1951": [
+   "BACKGROUNDS_THINK_BLUE_ECO_IRIS_AVERAGE_RING_05_PNG"
+  ],
+  "1952": [
+   "BACKGROUNDS_THINK_BLUE_ECO_IRIS_AVERAGE_RING_04_PNG"
+  ],
+  "1953": [
+   "BACKGROUNDS_THINK_BLUE_ECO_IRIS_AVERAGE_RING_03_PNG"
+  ],
+  "1954": [
+   "BACKGROUNDS_THINK_BLUE_ECO_IRIS_AVERAGE_RING_02_PNG"
+  ],
+  "1955": [
+   "BACKGROUNDS_THINK_BLUE_ECO_IRIS_AVERAGE_RING_01_PNG"
+  ],
+  "1956": [
+   "BUTTONS_TYPE070_TYPE070_B_05_PNG",
+   "BUTTONS_TYPE070_TYPE070_B_06_PNG",
+   "BUTTONS_TYPE070_TYPE070_B_10_PNG"
+  ],
+  "1957": [
+   "BACKGROUNDS_PROGRESSBAR_CLIMATE_PROGRESSBAR_CLIMATE_BG_06_PNG"
+  ],
+  "1958": [
+   "BACKGROUNDS_LIST_HEADLINE_BACKGROUND_PNG",
+   "BACKGROUNDS_SDS_HEADLINE_PNG"
+  ],
+  "1959": [
+   "BUTTONS_TYPE004_TYPE004_B_06_PNG"
+  ],
+  "1989": [
+   "ICONS_MIRROR_LINK_APP_CONNECT_MIRROR_LINK_MIRROR_LINK_06_PNG"
+  ],
+  "1990": [
+   "ICONS_MIRROR_LINK_APP_CONNECT_CAR_PLAY_CAR_PLAY_06_PNG"
+  ],
+  "1991": [
+   "ICONS_MIRROR_LINK_APP_CONNECT_ANDROID_AUTO_ANDROID_AUTO_06_PNG"
+  ],
+  "1995": [
+   "BACKGROUNDS_SPEED_DIAL_SPOT_PNG4"
+  ],
+  "2002": [
+   "BACKGROUNDS_DCC_SLIDER_PNG"
+  ],
+  "2003": [
+   "SPECIAL_NO_SCALE_CAR_ETRAK_BATTERY_BATTERY_9_PNG"
+  ],
+  "2004": [
+   "SPECIAL_NO_SCALE_CAR_ETRAK_BATTERY_BATTERY_8_PNG"
+  ],
+  "2005": [
+   "SPECIAL_NO_SCALE_CAR_ETRAK_BATTERY_BATTERY_7_PNG"
+  ],
+  "2006": [
+   "SPECIAL_NO_SCALE_CAR_ETRAK_BATTERY_BATTERY_6_PNG"
+  ],
+  "2007": [
+   "SPECIAL_NO_SCALE_CAR_ETRAK_BATTERY_BATTERY_5_PNG"
+  ],
+  "2008": [
+   "SPECIAL_NO_SCALE_CAR_ETRAK_BATTERY_BATTERY_4_PNG"
+  ],
+  "2009": [
+   "SPECIAL_NO_SCALE_CAR_ETRAK_BATTERY_BATTERY_3_PNG"
+  ],
+  "2010": [
+   "SPECIAL_NO_SCALE_CAR_ETRAK_BATTERY_BATTERY_2_PNG"
+  ],
+  "2011": [
+   "SPECIAL_NO_SCALE_CAR_ETRAK_BATTERY_BATTERY_10_PNG"
+  ],
+  "2012": [
+   "SPECIAL_NO_SCALE_CAR_ETRAK_BATTERY_BATTERY_1_PNG"
+  ],
+  "2013": [
+   "SPECIAL_NO_SCALE_CAR_ETRAK_BATTERY_BATTERY_0_PNG"
+  ],
+  "2014": [
+   "BACKGROUNDS_PREMIUM_HOMESCREEN_LIST_MASK_HOMESCREEN_ALPHA_PNGB"
+  ],
+  "2016": [
+   "BACKGROUNDS_SPORT_INSTRUMENT_UNIVERSAL_PNG"
+  ],
+  "2017": [
+   "BACKGROUNDS_SPORT_INSTRUMENT_STOPWATCH_PNG"
+  ],
+  "2031": [
+   "BACKGROUNDS_OFFROAD_INSTRUMENT_STEER_ANGLE_BG_PNG3"
+  ],
+  "2035": [
+   "BACKGROUNDS_OFFROAD_INSTRUMENT_COMPASS_BG_B_PNGF"
+  ],
+  "2048": [
+   "BACKGROUNDS_OFFROAD_INDICATOR_ALTITUDE_ALPHA_PNG"
+  ],
+  "2049": [
+   "BACKGROUNDS_OFFROAD_INDICATOR_ALTITUDE_PNG"
+  ],
+  "2050": [
+   "BACKGROUNDS_SPORT_STOPWATCH_SUB_BOARD_FG_PNG"
+  ],
+  "2051": [
+   "BACKGROUNDS_SPORT_STOPWATCH_BOARD_FG_PNG"
+  ],
+  "2052": [
+   "SPECIAL_NO_SCALE_CAR_ETRAK_BATTERY_POPUP_BATTERY_9_PNG"
+  ],
+  "2053": [
+   "SPECIAL_NO_SCALE_CAR_ETRAK_BATTERY_POPUP_BATTERY_8_PNG"
+  ],
+  "2054": [
+   "SPECIAL_NO_SCALE_CAR_ETRAK_BATTERY_POPUP_BATTERY_7_PNG"
+  ],
+  "2055": [
+   "SPECIAL_NO_SCALE_CAR_ETRAK_BATTERY_POPUP_BATTERY_6_PNG"
+  ],
+  "2056": [
+   "SPECIAL_NO_SCALE_CAR_ETRAK_BATTERY_POPUP_BATTERY_5_PNG"
+  ],
+  "2057": [
+   "SPECIAL_NO_SCALE_CAR_ETRAK_BATTERY_POPUP_BATTERY_4_PNG"
+  ],
+  "2058": [
+   "SPECIAL_NO_SCALE_CAR_ETRAK_BATTERY_POPUP_BATTERY_3_PNG"
+  ],
+  "2059": [
+   "SPECIAL_NO_SCALE_CAR_ETRAK_BATTERY_POPUP_BATTERY_2_PNG"
+  ],
+  "2060": [
+   "SPECIAL_NO_SCALE_CAR_ETRAK_BATTERY_POPUP_BATTERY_10_PNGA"
+  ],
+  "2061": [
+   "SPECIAL_NO_SCALE_CAR_ETRAK_BATTERY_POPUP_BATTERY_1_PNG"
+  ],
+  "2062": [
+   "SPECIAL_NO_SCALE_CAR_ETRAK_BATTERY_POPUP_BATTERY_0_PNG"
+  ],
+  "2063": [
+   "SPECIAL_NO_SCALE_TUNER_FREQUENCY_BANDS_BAND_ROK_BAND_III_BAND_ROK_BAND_III_06_PNGJ"
+  ],
+  "2064": [
+   "SPECIAL_NO_SCALE_TUNER_FREQUENCY_BANDS_BAND_NZL_BAND_NZL_06_PNGP"
+  ],
+  "2065": [
+   "SPECIAL_NO_SCALE_TUNER_FREQUENCY_BANDS_BAND_L_BAND_BAND_L_BAND_06_PNGN"
+  ],
+  "2066": [
+   "SPECIAL_NO_SCALE_TUNER_FREQUENCY_BANDS_BAND_FM_EU_BAND_FM_EU_06_PNG"
+  ],
+  "2067": [
+   "SPECIAL_NO_SCALE_TUNER_FREQUENCY_BANDS_BAND_EU_BAND_III_N_L_BAND_BAND_EU_BAND_III_N_L_BAND_06_PNG"
+  ],
+  "2068": [
+   "SPECIAL_NO_SCALE_TUNER_FREQUENCY_BANDS_BAND_EU_BAND_III_N_BAND_EU_BAND_III_N_06_PNG"
+  ],
+  "2069": [
+   "SPECIAL_NO_SCALE_TUNER_FREQUENCY_BANDS_BAND_EU_BAND_III_L_BAND_BAND_EU_BAND_III_L_BAND_06_PNGZ"
+  ],
+  "2070": [
+   "SPECIAL_NO_SCALE_TUNER_FREQUENCY_BANDS_BAND_EU_BAND_III_BAND_EU_BAND_III_06_PNG"
+  ],
+  "2071": [
+   "SPECIAL_NO_SCALE_TUNER_FREQUENCY_BANDS_BAND_DAB_UNIVERSAL_BAND_DAB_UNIVERSAL_06_PNG"
+  ],
+  "2072": [
+   "SPECIAL_NO_SCALE_TUNER_FREQUENCY_BANDS_BAND_CHN_BAND_III_L_BAND_BAND_CHN_BAND_III_L_BAND_06_PNG"
+  ],
+  "2073": [
+   "SPECIAL_NO_SCALE_TUNER_FREQUENCY_BANDS_BAND_CHN_BAND_III_BAND_CHN_BAND_III_06_PNG"
+  ],
+  "2074": [
+   "SPECIAL_NO_SCALE_TUNER_FREQUENCY_BANDS_BAND_CANADA_L_BAND_BAND_CANADA_L_BAND_06_PNGN"
+  ],
+  "2075": [
+   "SPECIAL_NO_SCALE_TUNER_FREQUENCY_BANDS_BAND_AM_EU_BAND_AM_EU_06_PNG"
+  ],
+  "2085": [
+   "BACKGROUNDS_OFFROAD_INSTRUMENT_ALTITUDE_5_ROLLERS_ALPHA_PNGF"
+  ],
+  "2086": [
+   "BACKGROUNDS_OFFROAD_INSTRUMENT_ALTITUDE_4_ROLLERS_ALPHA_PNG8"
+  ],
+  "2089": [
+   "BACKGROUNDS_SKODA_SPECIFIC_THINK_BLUE_GREENLINE_BARGRAPH_BG_PNGW"
+  ],
+  "2090": [
+   "BACKGROUNDS_SPORT_STOPWATCH_BOARD_BG_B_PNG"
+  ],
+  "2091": [
+   "BACKGROUNDS_SPORT_STOPWATCH_BOARD_BG_B_PNG"
+  ],
+  "2106": [
+   "BACKGROUNDS_SKODA_SPECIFIC_THINK_BLUE_GREENLINE_DRIVING_BG_PNG"
+  ],
+  "2107": [
+   "BACKGROUNDS_SKODA_SPECIFIC_THINK_BLUE_GREENLINE_ICON_SPEEDING_PNGR"
+  ],
+  "2108": [
+   "BACKGROUNDS_SKODA_SPECIFIC_THINK_BLUE_GREENLINE_ICON_SMOOTH_DRIVING_PNGO"
+  ],
+  "2109": [
+   "BACKGROUNDS_SKODA_SPECIFIC_THINK_BLUE_GREENLINE_ICON_SHIFTING_UP_PNG"
+  ],
+  "2110": [
+   "BACKGROUNDS_SKODA_SPECIFIC_THINK_BLUE_GREENLINE_ICON_SHIFTING7SMALL_PNGR"
+  ],
+  "2111": [
+   "BACKGROUNDS_SKODA_SPECIFIC_THINK_BLUE_GREENLINE_ICON_SHIFTING7LARGE_PNGR"
+  ],
+  "2112": [
+   "BACKGROUNDS_SKODA_SPECIFIC_THINK_BLUE_GREENLINE_ICON_SHIFTING6SMALL_PNGR"
+  ],
+  "2113": [
+   "BACKGROUNDS_SKODA_SPECIFIC_THINK_BLUE_GREENLINE_ICON_SHIFTING6LARGE_PNGR"
+  ],
+  "2114": [
+   "BACKGROUNDS_SKODA_SPECIFIC_THINK_BLUE_GREENLINE_ICON_SHIFTING5SMALL_PNGR"
+  ],
+  "2115": [
+   "BACKGROUNDS_SKODA_SPECIFIC_THINK_BLUE_GREENLINE_ICON_SHIFTING5LARGE_PNGR"
+  ],
+  "2116": [
+   "BACKGROUNDS_SKODA_SPECIFIC_THINK_BLUE_GREENLINE_ICON_SHIFTING4SMALL_PNGR"
+  ],
+  "2117": [
+   "BACKGROUNDS_SKODA_SPECIFIC_THINK_BLUE_GREENLINE_ICON_SHIFTING4LARGE_PNGR"
+  ],
+  "2118": [
+   "BACKGROUNDS_SKODA_SPECIFIC_THINK_BLUE_GREENLINE_ICON_SHIFTING3SMALL_PNGR"
+  ],
+  "2119": [
+   "BACKGROUNDS_SKODA_SPECIFIC_THINK_BLUE_GREENLINE_ICON_SHIFTING3LARGE_PNGR"
+  ],
+  "2120": [
+   "BACKGROUNDS_SKODA_SPECIFIC_THINK_BLUE_GREENLINE_ICON_SHIFTING2SMALL_PNGR"
+  ],
+  "2121": [
+   "BACKGROUNDS_SKODA_SPECIFIC_THINK_BLUE_GREENLINE_ICON_SHIFTING2LARGE_PNGR"
+  ],
+  "2122": [
+   "BACKGROUNDS_SKODA_SPECIFIC_THINK_BLUE_GREENLINE_ICON_SHIFTING1SMALL_PNGR"
+  ],
+  "2123": [
+   "BACKGROUNDS_SKODA_SPECIFIC_THINK_BLUE_GREENLINE_ICON_SHIFTING1LARGE_PNGO"
+  ],
+  "2124": [
+   "BACKGROUNDS_SKODA_SPECIFIC_THINK_BLUE_GREENLINE_ICON_ECO_DRIVING_PNG"
+  ],
+  "2125": [
+   "BACKGROUNDS_PREMIUM_PICTURE_VIEWER_DEFAULT_PNG"
+  ],
+  "2128": [
+   "BACKGROUNDS_FRAME_MAP_PNG"
+  ],
+  "2129": [
+   "BACKGROUNDS_ZERO_EMISSION_ZERO_EMISSION_DIAGRAM_PNGG"
+  ],
+  "2130": [
+   "BACKGROUNDS_SOUND_SLIDER_BACKGROUND_B_PNGE"
+  ],
+  "2131": [
+   "BACKGROUNDS_SOUND_SLIDER_BACKGROUND_B_PNGE"
+  ],
+  "2151": [
+   "BACKGROUNDS_THINK_BLUE_ECO_SEGMENT_GLOW_ALPHA_PNG6"
+  ],
+  "2152": [
+   "BACKGROUNDS_THINK_BLUE_ECO_IRIS_SEGMENTS_PNG"
+  ],
+  "2153": [
+   "BACKGROUNDS_THINK_BLUE_ECO_IRIS_SEGMENT_FOREGROUND_PNG"
+  ],
+  "2154": [
+   "BACKGROUNDS_THINK_BLUE_ECO_IRIS_SEGMENT_BACKGROUND_PNG"
+  ],
+  "2155": [
+   "BACKGROUNDS_THINK_BLUE_ECO_IRIS_FOREGROUND_PNG"
+  ],
+  "2156": [
+   "BACKGROUNDS_THINK_BLUE_ECO_IRIS_BACKGROUND_PNG"
+  ],
+  "2157": [
+   "BACKGROUNDS_THINK_BLUE_ECO_IRIS_ACCELERATOR_RIGHT_PNG"
+  ],
+  "2158": [
+   "BACKGROUNDS_THINK_BLUE_ECO_IRIS_ACCELERATOR_LEFT_PNG"
+  ],
+  "2159": [
+   "BACKGROUNDS_FPA_POPUP_OVERLAY_PNG1"
+  ],
+  "2160": [
+   "BACKGROUNDS_SMI_PLATE_BACKGROUND_PNG"
+  ],
+  "2183": [
+   "BACKGROUNDS_RANGE_MONITOR_BACKGROUND_RANGE_FADING_PNG9"
+  ],
+  "2184": [
+   "BACKGROUNDS_APPCONNECT_OVERLAY_B_PNG"
+  ],
+  "2185": [
+   "BACKGROUNDS_RANGE_MONITOR_SLIDER_RANGE_NORMAL_PNG"
+  ],
+  "2186": [
+   "BACKGROUNDS_RANGE_MONITOR_SLIDER_POTENTIAL_NORMAL_PNG"
+  ],
+  "2187": [
+   "BACKGROUNDS_RANGE_MONITOR_SLIDER_POTENTIAL_NORM_PNG"
+  ],
+  "2220": [
+   "BACKGROUNDS_WLAN_BACKGROUND_PNG"
+  ],
+  "2222": [
+   "SPECIAL_NO_SCALE_SLDE_HELP_CS_CZ_B_PNG",
+   "SPECIAL_NO_SCALE_SLDE_HELP_ES_MX_B_PNG",
+   "SPECIAL_NO_SCALE_SLDE_HELP_FR_CA_B_PNG",
+   "SPECIAL_NO_SCALE_SLDE_HELP_JA_JP_B_PNG"
+  ],
+  "2223": [
+   "SPECIAL_NO_SCALE_SLDE_HELP_CS_CZ_B_PNG",
+   "SPECIAL_NO_SCALE_SLDE_HELP_ES_MX_B_PNG",
+   "SPECIAL_NO_SCALE_SLDE_HELP_FR_CA_B_PNG",
+   "SPECIAL_NO_SCALE_SLDE_HELP_JA_JP_B_PNG"
+  ],
+  "2224": [
+   "SPECIAL_NO_SCALE_SLDE_HELP_ZH_CN_B_PNG"
+  ],
+  "2225": [
+   "SPECIAL_NO_SCALE_SLDE_HELP_ZH_CN_B_PNG"
+  ],
+  "2226": [
+   "SPECIAL_NO_SCALE_SLDE_HELP_UK_UA_B_PNG"
+  ],
+  "2227": [
+   "SPECIAL_NO_SCALE_SLDE_HELP_UK_UA_B_PNG"
+  ],
+  "2228": [
+   "SPECIAL_NO_SCALE_SLDE_HELP_TR_TR_B_PNG"
+  ],
+  "2229": [
+   "SPECIAL_NO_SCALE_SLDE_HELP_TR_TR_B_PNG"
+  ],
+  "2230": [
+   "SPECIAL_NO_SCALE_SLDE_HELP_SV_SE_B_PNG"
+  ],
+  "2231": [
+   "SPECIAL_NO_SCALE_SLDE_HELP_SV_SE_B_PNG"
+  ],
+  "2232": [
+   "SPECIAL_NO_SCALE_SLDE_HELP_SK_SK_B_PNG"
+  ],
+  "2233": [
+   "SPECIAL_NO_SCALE_SLDE_HELP_SK_SK_B_PNG"
+  ],
+  "2234": [
+   "SPECIAL_NO_SCALE_SLDE_HELP_RU_RU_B_PNG"
+  ],
+  "2235": [
+   "SPECIAL_NO_SCALE_SLDE_HELP_RU_RU_B_PNG"
+  ],
+  "2236": [
+   "SPECIAL_NO_SCALE_SLDE_HELP_RO_RO_B_PNG"
+  ],
+  "2237": [
+   "SPECIAL_NO_SCALE_SLDE_HELP_RO_RO_B_PNG"
+  ],
+  "2238": [
+   "SPECIAL_NO_SCALE_SLDE_HELP_PT_PT_B_PNG"
+  ],
+  "2239": [
+   "SPECIAL_NO_SCALE_SLDE_HELP_PT_PT_B_PNG"
+  ],
+  "2240": [
+   "SPECIAL_NO_SCALE_SLDE_HELP_PL_PL_B_PNG"
+  ],
+  "2241": [
+   "SPECIAL_NO_SCALE_SLDE_HELP_PL_PL_B_PNG"
+  ],
+  "2242": [
+   "SPECIAL_NO_SCALE_SLDE_HELP_NL_NL_B_PNG"
+  ],
+  "2243": [
+   "SPECIAL_NO_SCALE_SLDE_HELP_NL_NL_B_PNG"
+  ],
+  "2244": [
+   "SPECIAL_NO_SCALE_SLDE_HELP_NB_NO_B_PNG"
+  ],
+  "2245": [
+   "SPECIAL_NO_SCALE_SLDE_HELP_NB_NO_B_PNG"
+  ],
+  "2246": [
+   "SPECIAL_NO_SCALE_SLDE_HELP_LV_LV_B_PNG"
+  ],
+  "2247": [
+   "SPECIAL_NO_SCALE_SLDE_HELP_LV_LV_B_PNG"
+  ],
+  "2248": [
+   "SPECIAL_NO_SCALE_SLDE_HELP_LT_LT_B_PNG"
+  ],
+  "2249": [
+   "SPECIAL_NO_SCALE_SLDE_HELP_LT_LT_B_PNG"
+  ],
+  "2250": [
+   "SPECIAL_NO_SCALE_SLDE_HELP_IT_IT_B_PNG"
+  ],
+  "2251": [
+   "SPECIAL_NO_SCALE_SLDE_HELP_IT_IT_B_PNG"
+  ],
+  "2252": [
+   "SPECIAL_NO_SCALE_SLDE_HELP_HU_HU_B_PNG"
+  ],
+  "2253": [
+   "SPECIAL_NO_SCALE_SLDE_HELP_HU_HU_B_PNG"
+  ],
+  "2254": [
+   "SPECIAL_NO_SCALE_SLDE_HELP_HR_HR_B_PNG"
+  ],
+  "2255": [
+   "SPECIAL_NO_SCALE_SLDE_HELP_HR_HR_B_PNG"
+  ],
+  "2256": [
+   "SPECIAL_NO_SCALE_SLDE_HELP_FR_FR_B_PNG"
+  ],
+  "2257": [
+   "SPECIAL_NO_SCALE_SLDE_HELP_FR_FR_B_PNG"
+  ],
+  "2258": [
+   "SPECIAL_NO_SCALE_SLDE_HELP_FI_FI_B_PNG"
+  ],
+  "2259": [
+   "SPECIAL_NO_SCALE_SLDE_HELP_FI_FI_B_PNG"
+  ],
+  "2260": [
+   "SPECIAL_NO_SCALE_SLDE_HELP_ET_EE_B_PNG"
+  ],
+  "2261": [
+   "SPECIAL_NO_SCALE_SLDE_HELP_ET_EE_B_PNG"
+  ],
+  "2262": [
+   "SPECIAL_NO_SCALE_SLDE_HELP_ES_ES_B_PNG"
+  ],
+  "2263": [
+   "SPECIAL_NO_SCALE_SLDE_HELP_ES_ES_B_PNG"
+  ],
+  "2264": [
+   "SPECIAL_NO_SCALE_SLDE_HELP_EN_US_ROW_B_PNG"
+  ],
+  "2265": [
+   "SPECIAL_NO_SCALE_SLDE_HELP_EN_US_ROW_B_PNG"
+  ],
+  "2266": [
+   "SPECIAL_NO_SCALE_SLDE_HELP_EN_GB_B_PNG"
+  ],
+  "2267": [
+   "SPECIAL_NO_SCALE_SLDE_HELP_EN_GB_B_PNG"
+  ],
+  "2268": [
+   "SPECIAL_NO_SCALE_SLDE_HELP_EL_GR_B_PNG"
+  ],
+  "2269": [
+   "SPECIAL_NO_SCALE_SLDE_HELP_EL_GR_B_PNG"
+  ],
+  "2270": [
+   "SPECIAL_NO_SCALE_SLDE_HELP_DE_DE_B_PNG"
+  ],
+  "2271": [
+   "SPECIAL_NO_SCALE_SLDE_HELP_DE_DE_B_PNG"
+  ],
+  "2272": [
+   "SPECIAL_NO_SCALE_SLDE_HELP_DA_DK_B_PNG"
+  ],
+  "2273": [
+   "SPECIAL_NO_SCALE_SLDE_HELP_DA_DK_B_PNG"
+  ],
+  "2274": [
+   "SPECIAL_NO_SCALE_SLDE_HELP_BS_BA_B_PNG"
+  ],
+  "2275": [
+   "SPECIAL_NO_SCALE_SLDE_HELP_BS_BA_B_PNG"
+  ],
+  "2276": [
+   "SPECIAL_NO_SCALE_SLDE_HELP_BG_BG_B_PNG"
+  ],
+  "2277": [
+   "SPECIAL_NO_SCALE_SLDE_HELP_BG_BG_B_PNG"
+  ],
+  "2278": [
+   "SPECIAL_NO_SCALE_SLDE_HELP_AR_SA_B_PNG"
+  ],
+  "2279": [
+   "SPECIAL_NO_SCALE_SLDE_HELP_AR_SA_B_PNG"
+  ],
+  "2284": [
+   "BACKGROUNDS_DYNAUDIO_FRAME_PNG"
+  ],
+  "2285": [
+   "BACKGROUNDS_THINK_BLUE_THINK_BLUE_DIAGRAM_PNG"
+  ],
+  "2286": [
+   "BACKGROUNDS_CALL_OVERLAY_FG_PNGF"
+  ],
+  "2287": [
+   "SPECIAL_NO_SCALE_CLOCK_OFF_CLOCK_OFF_ANIMATION_REFLECTION_PNGJ",
+   "SPECIAL_NO_SCALE_CLOCK_OFF_DIGITAL_CLOCK_OFF_ANIMATION_REFLECTION_C_PNG",
+   "SPECIAL_NO_SCALE_CLOCK_OFF_OFFROAD_CLOCK_OFF_ANIMATION_REFLECTION_PNGK",
+   "SPECIAL_NO_SCALE_CLOCK_OFF_SPORT_CLOCK_OFF_ANIMATION_REFLECTION_PNGC"
+  ],
+  "2288": [
+   "BACKGROUNDS_RKA_INFORMATION_B_PNG"
+  ],
+  "2290": [
+   "SPECIAL_NO_SCALE_SOUND_INTERIOR_ALPHA_PNG1"
+  ],
+  "2291": [
+   "SPECIAL_NO_SCALE_TEST_WHITE_PNG"
+  ],
+  "2292": [
+   "SPECIAL_NO_SCALE_TEST_STANDARD_PNG"
+  ],
+  "2293": [
+   "SPECIAL_NO_SCALE_TEST_RED_PNG"
+  ],
+  "2294": [
+   "SPECIAL_NO_SCALE_TEST_GREEN_PNG1"
+  ],
+  "2295": [
+   "SPECIAL_NO_SCALE_TEST_CHESSBOARD_INVERTED_PNG"
+  ],
+  "2296": [
+   "SPECIAL_NO_SCALE_TEST_CHESSBOARD_PNG"
+  ],
+  "2297": [
+   "SPECIAL_NO_SCALE_TEST_BLUE_PNG"
+  ],
+  "2298": [
+   "BACKGROUNDS_FLYING_WINDOW_FLYING_WINDOW_GRADIENT_PNG",
+   "BACKGROUNDS_PUSH_UP_WINDOWS_PUSH_UP_GRADIENT_PNG",
+   "BACKGROUNDS_ROUTE_BUTTONCONTAINER_ROUTE_BUTTONCONTAINER_GRADIENT_PNG",
+   "BACKGROUNDS_SUBSPELLER_SUBSPELLER_GRADIENT_PNG"
+  ],
+  "2299": [
+   "BACKGROUNDS_BACKGROUND_TESTMODE_PROXIMITY_TEST_MISSING_PNG"
+  ],
+  "2300": [
+   "SPECIAL_NO_SCALE_TEST_GRAYSCALES64_PNG"
+  ],
+  "2301": [
+   "BACKGROUNDS_RANGE_MONITOR_BACKGROUND_RANGE_PNG"
+  ],
+  "2302": [
+   "BACKGROUNDS_SPORT_HATCH_LOWER_PNGX",
+   "BACKGROUNDS_SPORT_HATCH_UPPER_PNG"
+  ],
+  "2303": [
+   "SPECIAL_NO_SCALE_CLOCK_OFF_CLOCK_OFF_BACKGROUND_SPOT_04_PNG6",
+   "SPECIAL_NO_SCALE_CLOCK_OFF_CLOCK_OFF_BACKGROUND_SPOT_06_PNGF",
+   "SPECIAL_NO_SCALE_CLOCK_OFF_DIGITAL_CLOCK_OFF_BACKGROUND_SPOT_04_PNG",
+   "SPECIAL_NO_SCALE_CLOCK_OFF_DIGITAL_CLOCK_OFF_BACKGROUND_SPOT_06_PNGN"
+  ],
+  "2304": [
+   "BACKGROUNDS_DYNAUDIO_CUSTOM_IMAGES_DYNAUDIO_CUSTOM_SPEECH_PNGF",
+   "BACKGROUNDS_DYNAUDIO_IMAGES_DYNAUDIO_SPEECH_PNG8"
+  ],
+  "2305": [
+   "BACKGROUNDS_DYNAUDIO_CUSTOM_IMAGES_DYNAUDIO_CUSTOM_SOFT_PNGI",
+   "BACKGROUNDS_DYNAUDIO_IMAGES_DYNAUDIO_SOFT_PNG"
+  ],
+  "2306": [
+   "BACKGROUNDS_DYNAUDIO_CUSTOM_IMAGES_DYNAUDIO_CUSTOM_DYNAMIC_PNG",
+   "BACKGROUNDS_DYNAUDIO_IMAGES_DYNAUDIO_DYNAMIC_PNG"
+  ],
+  "2307": [
+   "BACKGROUNDS_DYNAUDIO_CUSTOM_IMAGES_DYNAUDIO_CUSTOM_AUTHENTIC_PNG",
+   "BACKGROUNDS_DYNAUDIO_IMAGES_DYNAUDIO_AUTHENTIC_PNG"
+  ],
+  "2308": [
+   "BACKGROUNDS_VW_LOGO_BACKGROUND_PNG"
+  ],
+  "2310": [
+   "SPECIAL_NO_SCALE_PROFILE_IMAGE_PROFILE_IMAGE_ECO_PLUS_PNG"
+  ],
+  "2311": [
+   "SPECIAL_NO_SCALE_PROFILE_IMAGE_PROFILE_IMAGE_CLUBSPORT_PNG"
+  ],
+  "2319": [
+   "SPECIAL_NO_SCALE_CLOCK_OFF_CLOCK_OFF_ANIMATION_SPOT_04_PNG",
+   "SPECIAL_NO_SCALE_CLOCK_OFF_CLOCK_OFF_ANIMATION_SPOT_06_PNG",
+   "SPECIAL_NO_SCALE_CLOCK_OFF_DIGITAL_CLOCK_OFF_ANIMATION_SPOT_04_PNG",
+   "SPECIAL_NO_SCALE_CLOCK_OFF_DIGITAL_CLOCK_OFF_ANIMATION_SPOT_06_PNG"
+  ],
+  "2322": [
+   "ICONS_NAVI_CROSSHAIR_CROSSHAIR_DAY_F_C_PNG",
+   "ICONS_NAVI_CROSSHAIR_CROSSHAIR_NIGHT_F_C_PNG"
+  ],
+  "2323": [
+   "BUTTONS_SKODA_SPECIFIC_MAIN_MENU_MAIN_MENU_SELECTED_PNGA"
+  ],
+  "2324": [
+   "BUTTONS_SKODA_SPECIFIC_MAIN_MENU_MAIN_MENU_PRESSED_PNG"
+  ],
+  "2325": [
+   "BUTTONS_SKODA_SPECIFIC_MAIN_MENU_MAIN_MENU_NORMAL_PNGS"
+  ],
+  "2326": [
+   "BACKGROUNDS_MAP_STARTUP_MAP_STARTUP_JPN_PNGN"
+  ],
+  "2327": [
+   "BACKGROUNDS_LOADING_NAVI_92_PNG"
+  ],
+  "2334": [
+   "BACKGROUNDS_BACKGROUND_OPS_PNG"
+  ],
+  "2339": [
+   "BACKGROUNDS_BACKGROUND_ENERGYFLOW_PNGA"
+  ],
+  "2342": [
+   "BACKGROUNDS_BACKGROUND_AIR_CARE_PNG3"
+  ],
+  "2343": [
+   "SPECIAL_NO_SCALE_SOUND_SOUND_CROSSHAIR_B_PNG"
+  ],
+  "2344": [
+   "SPECIAL_NO_SCALE_SOUND_SOUND_CROSSHAIR_B_PNG"
+  ],
+  "2345": [
+   "BACKGROUNDS_PREMIUM_MAIN_MENU_BACKGROUNDS_MAIN_MENU_PNG",
+   "BACKGROUNDS_PREMIUM_MAIN_MENU_BACKGROUNDS_MAIN_MENU_PNGB"
+  ]
+ }
+}

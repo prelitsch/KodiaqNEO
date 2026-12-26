@@ -1,7 +1,7 @@
 #!/bin/sh
 # POSIX/QNX install engine. Paths and release constants come only from run.sh.
 # This file defines functions; sourcing it performs no filesystem operation.
-emit() { echo "NeoUI_v4: $*"; }
+emit() { echo "NeoUI_v5: $*"; }
 checkpoint() { emit "$*" && sync; }
 bad() { emit "FAILED=$*"; return 1; }
 regular() { [ -f "$1" ] && [ ! -L "$1" ]; }
@@ -73,8 +73,8 @@ precheck() {
     [ -x "$SHA" ] || { bad 'SHA1 utility missing'; return 1; }
     firmware || return 1
     verify "$PAYLOAD" "$NEW_SHA" "$NEW_BYTES" || return 1
-    verify "$REF_V3" "$OLD_SHA" "$OLD_BYTES" || return 1
-    verify "$REF_V2" "$V2_SHA" "$V2_BYTES" || return 1
+    verify "$REF_V4" "$OLD_SHA" "$OLD_BYTES" || return 1
+    verify "$REF_V3" "$V3_SHA" "$V3_BYTES" || return 1
     verify "$REF_MIB" "$MIB_SHA" "$MIB_BYTES" || return 1
     regular "$IMG" || { bad 'target missing/linked'; return 1; }
     CURRENT_SHA=$(file_sha1 "$IMG") || { bad 'current target hash unavailable'; return 1; }
@@ -83,18 +83,18 @@ precheck() {
     CURRENT_ATTR=$(attrs "$IMG") || { bad 'unrecognized numeric owner/mode; reject special permission bits'; return 1; }
     emit "TARGET=$IMG SHA1=$CURRENT_SHA BYTES=$CURRENT_BYTES ATTR=$CURRENT_ATTR"
     case "$ACTION" in
-        INSTALL) [ "$CURRENT_SHA" = "$OLD_SHA" ] && [ "$CURRENT_BYTES" = "$OLD_BYTES" ] || { bad 'INSTALL requires exact v3 predecessor'; return 1; } ;;
-        RESTORE) [ "$CURRENT_SHA" = "$NEW_SHA" ] && [ "$CURRENT_BYTES" = "$NEW_BYTES" ] || { bad 'RESTORE requires exact current v4 payload'; return 1; } ;;
+        INSTALL) [ "$CURRENT_SHA" = "$OLD_SHA" ] && [ "$CURRENT_BYTES" = "$OLD_BYTES" ] || { bad 'INSTALL requires exact v4 predecessor'; return 1; } ;;
+        RESTORE) [ "$CURRENT_SHA" = "$NEW_SHA" ] && [ "$CURRENT_BYTES" = "$NEW_BYTES" ] || { bad 'RESTORE requires exact current v5 payload'; return 1; } ;;
         PRECHECK) if [ "$CURRENT_SHA" = "$OLD_SHA" ] && [ "$CURRENT_BYTES" = "$OLD_BYTES" ]; then :
                   elif [ "$CURRENT_SHA" = "$NEW_SHA" ] && [ "$CURRENT_BYTES" = "$NEW_BYTES" ]; then :
                   else bad 'unknown installed state'; return 1; fi ;;
     esac
-    for STALE in "$STAGE" "$RESTORE_STAGE" "$SD_BACKUP.partial" "$SD_V4_BACKUP.partial"; do
+    for STALE in "$STAGE" "$RESTORE_STAGE" "$SD_BACKUP.partial" "$SD_V5_BACKUP.partial"; do
         [ ! -e "$STALE" ] && [ ! -L "$STALE" ] || { bad "interrupted/unknown staging file exists; preserve and review: $STALE"; return 1; }
     done
     if [ -e "$DEV_BACKUP" ] || [ -L "$DEV_BACKUP" ]; then verify "$DEV_BACKUP" "$OLD_SHA" "$OLD_BYTES" || return 1; fi
     if [ -e "$SD_BACKUP" ] || [ -L "$SD_BACKUP" ]; then verify "$SD_BACKUP" "$OLD_SHA" "$OLD_BYTES" || return 1; fi
-    if [ -e "$SD_V4_BACKUP" ] || [ -L "$SD_V4_BACKUP" ]; then verify "$SD_V4_BACKUP" "$NEW_SHA" "$NEW_BYTES" || return 1; fi
+    if [ -e "$SD_V5_BACKUP" ] || [ -L "$SD_V5_BACKUP" ]; then verify "$SD_V5_BACKUP" "$NEW_SHA" "$NEW_BYTES" || return 1; fi
     for SPEC in "images.res:$IMAGES_RES_SHA" "viewhandler.zip:$VIEW_SHA" "ambienceColorMap.res:$AMBIENCE_SHA" "info.txt:$INFO_SHA"; do
         NAME=${SPEC%%:*}; EXPECTED=${SPEC#*:}; F="$SKIN/$NAME"
         regular "$F" || { bad "metadata absent/linked: $NAME"; return 1; }
@@ -127,11 +127,11 @@ precheck() {
     checkpoint 'PRECHECK_OK APPLICATION_WRITES=0' || return 1
 }
 save_sd_backup() {
-    mkdir -p "$V4/backups" || return 1
+    mkdir -p "$V5/backups" || return 1
     if [ -e "$SD_BACKUP" ] || [ -L "$SD_BACKUP" ]; then
         verify "$SD_BACKUP" "$OLD_SHA" "$OLD_BYTES" || return 1
     else
-        checkpoint 'SD_LIVE_V3_BACKUP_BEGIN' || return 1
+        checkpoint 'SD_LIVE_V4_BACKUP_BEGIN' || return 1
         cp "$IMG" "$SD_BACKUP.partial" && verify "$SD_BACKUP.partial" "$OLD_SHA" "$OLD_BYTES" || { discard "$SD_BACKUP.partial"; bad 'SD backup copy failed'; return 1; }
         mv "$SD_BACKUP.partial" "$SD_BACKUP" && sync || return 1
         verify "$SD_BACKUP" "$OLD_SHA" "$OLD_BYTES" || return 1
@@ -145,10 +145,10 @@ save_sd_backup() {
         sync || return 1
         [ "$(cat "$SD_ATTR")" = "$CURRENT_ATTR" ] || return 1
     fi
-    checkpoint 'SD_LIVE_V3_BACKUP_VERIFIED' || return 1
+    checkpoint 'SD_LIVE_V4_BACKUP_VERIFIED' || return 1
 }
 load_saved_attrs() {
-    regular "$SD_ATTR" || { bad 'live v3 attribute backup missing'; return 1; }
+    regular "$SD_ATTR" || { bad 'live v4 attribute backup missing'; return 1; }
     SAVED_ATTR=$(cat "$SD_ATTR") || return 1
     echo "$SAVED_ATTR" | awk 'NF==3 && $1~/^[0-7][0-7][0-7]$/ && $2~/^[0-9]+$/ && $3~/^[0-9]+$/ {ok=1} END{if(NR!=1||!ok)exit 1}' || return 1
     set -- $SAVED_ATTR; SAVED_MODE=$1; SAVED_UID=$2; SAVED_GID=$3
@@ -161,7 +161,7 @@ finish_ro() {
 }
 rollback() {
     RB_SOURCE=$DEV_BACKUP; RB_SHA=$OLD_SHA; RB_BYTES=$OLD_BYTES
-    [ "$ACTION" = RESTORE ] && { RB_SOURCE=$SD_V4_BACKUP; RB_SHA=$NEW_SHA; RB_BYTES=$NEW_BYTES; }
+    [ "$ACTION" = RESTORE ] && { RB_SOURCE=$SD_V5_BACKUP; RB_SHA=$NEW_SHA; RB_BYTES=$NEW_BYTES; }
     emit "ROLLBACK_BEGIN=exact_predecessor_SHA1_$RB_SHA"
     verify "$RB_SOURCE" "$RB_SHA" "$RB_BYTES" || { emit 'CRITICAL=ROLLBACK_BACKUP_INVALID'; return 1; }
     [ ! -e "$RESTORE_STAGE" ] && [ ! -L "$RESTORE_STAGE" ] || { emit 'CRITICAL=ROLLBACK_STAGE_ALREADY_EXISTS'; return 1; }
@@ -211,12 +211,12 @@ perform_write() {
         save_sd_backup || { bad 'SD backup/attribute inventory failed; application untouched'; return 1; }
     else
         verify "$SD_BACKUP" "$OLD_SHA" "$OLD_BYTES" || return 1
-        if [ -e "$SD_V4_BACKUP" ]; then verify "$SD_V4_BACKUP" "$NEW_SHA" "$NEW_BYTES" || return 1
+        if [ -e "$SD_V5_BACKUP" ]; then verify "$SD_V5_BACKUP" "$NEW_SHA" "$NEW_BYTES" || return 1
         else
-            cp "$IMG" "$SD_V4_BACKUP.partial" && verify "$SD_V4_BACKUP.partial" "$NEW_SHA" "$NEW_BYTES" && mv "$SD_V4_BACKUP.partial" "$SD_V4_BACKUP" && sync || { discard "$SD_V4_BACKUP.partial"; bad 'live v4 SD backup before restore failed'; return 1; }
+            cp "$IMG" "$SD_V5_BACKUP.partial" && verify "$SD_V5_BACKUP.partial" "$NEW_SHA" "$NEW_BYTES" && mv "$SD_V5_BACKUP.partial" "$SD_V5_BACKUP" && sync || { discard "$SD_V5_BACKUP.partial"; bad 'live v5 SD backup before restore failed'; return 1; }
         fi
     fi
-    load_saved_attrs || { bad 'invalid saved v3 attributes'; return 1; }
+    load_saved_attrs || { bad 'invalid saved v4 attributes'; return 1; }
     [ "$SAVED_ATTR" = "$CURRENT_ATTR" ] || { bad 'current owner/mode differs from saved predecessor'; return 1; }
     verify "$IMG" "$BEFORE_SHA" "$BEFORE_BYTES" || return 1
     checkpoint "WRITE_BEGIN ACTION=$ACTION" || return 1
@@ -250,10 +250,10 @@ perform_write() {
 neoui_main() {
     PHASE=PRECHECK; RW_ATTEMPTED=0; REPLACE_ATTEMPTED=0; REPLACED=0; RENAMED=0; ACTION=PRECHECK
     trap interrupted 1 2 15
-    if [ -e "$V4/DIAGNOSTIC_ONLY" ]; then bad 'leftover DIAGNOSTIC_ONLY marker'; return 1; fi
-    if [ -e "$V4/INSTALL_V4_NOW" ] && [ -e "$V4/RESTORE_V3" ]; then bad 'conflicting INSTALL_V4_NOW/RESTORE_V3 markers'; return 1; fi
-    [ -e "$V4/INSTALL_V4_NOW" ] && ACTION=INSTALL
-    [ -e "$V4/RESTORE_V3" ] && ACTION=RESTORE
+    if [ -e "$V5/DIAGNOSTIC_ONLY" ]; then bad 'leftover DIAGNOSTIC_ONLY marker'; return 1; fi
+    if [ -e "$V5/INSTALL_V5_NOW" ] && [ -e "$V5/RESTORE_V4" ]; then bad 'conflicting INSTALL_V5_NOW/RESTORE_V4 markers'; return 1; fi
+    [ -e "$V5/INSTALL_V5_NOW" ] && ACTION=INSTALL
+    [ -e "$V5/RESTORE_V4" ] && ACTION=RESTORE
     emit "MODE=$ACTION RELEASE_APPROVED=$RELEASE_APPROVED"
     precheck || { emit 'END=FAILED_PRECHECK APPLICATION_WRITES=0'; return 1; }
     if [ "$ACTION" = PRECHECK ]; then emit 'END=PRECHECK_COMPLETE_NOT_INSTALL_AUTHORIZATION'; return 0; fi
