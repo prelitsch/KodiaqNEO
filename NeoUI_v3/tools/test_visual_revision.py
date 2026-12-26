@@ -106,8 +106,26 @@ class VisualRevisionTests(unittest.TestCase):
         self.assertEqual(b.identity(restored), first['candidate'])
         self.assertEqual(self.run_build([second_name], prior)['candidate'], second['candidate'])
 
-    def test_invalid_alpha_aborts_without_publishing(self):
+    def test_listed_icon_may_change_shape_and_restores_exactly(self):
         name='nav.action.new_destination.c06'; item=self.ctx['catalog'][name]; path=self.master(name)
+        self.assertIn(name, self.ctx['reshape'])
+        raw=bytearray(read_png(path,*item['dimensions'])); raw[3]^=255
+        write_png(path,*item['dimensions'],bytes(raw),'RGBA')
+        result=self.run_build([name]); folder=Path(result['build_directory'])
+        self.assertEqual(result['validation']['reshaped_ids'], [item['mcf_id']])
+        self.assertEqual(b.identity(b.restore_from_bundle(folder)), result['previous'])
+
+    def test_safety_of_reshape_list(self):
+        read=b.read_json
+        def modified(path):
+            obj=read(path)
+            return dict(obj, names=['lists.divider']) if path.name=='reshape-allowed.json' else obj
+        with patch.object(b,'read_json',side_effect=modified):
+            with self.assertRaisesRegex(ValueError, 'may not be reshaped'):
+                b.load_context(include_icons=False)
+
+    def test_invalid_alpha_aborts_without_publishing(self):
+        name='lists.divider'; item=self.ctx['catalog'][name]; path=self.master(name)
         raw=bytearray(read_png(path,*item['dimensions'])); raw[3]^=1
         write_png(path,*item['dimensions'],bytes(raw),'RGBA')
         with self.assertRaisesRegex(ValueError, 'alpha mask'):
@@ -115,7 +133,7 @@ class VisualRevisionTests(unittest.TestCase):
         self.assertFalse(self.outputs.exists())
 
     def test_transparent_rgb_change_rejected(self):
-        name='nav.action.new_destination.c06'; item=self.ctx['catalog'][name]; path=self.master(name)
+        name='lists.divider'; item=self.ctx['catalog'][name]; path=self.master(name)
         raw=bytearray(read_png(path,*item['dimensions']))
         k=next(k for k in range(0,len(raw),4) if not raw[k+3]); raw[k]^=1
         write_png(path,*item['dimensions'],bytes(raw),'RGBA')

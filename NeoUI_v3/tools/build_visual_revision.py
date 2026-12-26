@@ -124,6 +124,14 @@ def load_context(project=PROJECT, include_icons=True):
             raise ValueError('master outside resources/masters: '+name)
     ctx = dict(project=project, inputs=inputs, catalog=catalog, targets=targets.copy(),
                base_targets=targets, v2_delta=v2_delta, protected=protected, expansion={})
+    # Explicit, reviewed exceptions to the alpha outline guard. Only original design records may appear.
+    reshape_file = project/'changesets/reshape-allowed.json'
+    reshape_names = read_json(reshape_file)['names'] if reshape_file.exists() else []
+    for name in reshape_names:
+        if name not in catalog or name.startswith(('lists.', 'home.', 'vehicle.trip.', 'shared.action.tile.', 'shared.page.')):
+            raise ValueError('resource may not be reshaped: '+name)
+    ctx['reshape'] = set(reshape_names)
+    ctx['reshape_ids'] = {catalog[name]['mcf_id'] for name in reshape_names}
     added_catalog = project/'resources/masters/skin3-icons/catalog.json'
     if include_icons and added_catalog.parent.exists():
         expansion, _ = expanded_entries(ctx)
@@ -146,7 +154,7 @@ def validate_container(ctx, path):
             raise ValueError('unmapped/v2 MENU record changed: '+str(row['id']))
         if (row['width'], row['height'], row['mode']) != (old['width'], old['height'], old['mode']):
             raise ValueError('geometry/format changed: '+str(row['id']))
-        if row['id'] in ctx['targets'] and row['raw'] != old['raw']:
+        if row['id'] in ctx['targets'] and row['id'] not in ctx['reshape_ids'] and row['raw'] != old['raw']:
             validate_alpha(old['raw'], row['raw'], str(row['id']))
     if rebuild(data, rows, {}) != data:
         raise ValueError('candidate container alignment/no-op round trip')
@@ -206,7 +214,8 @@ def prepare(ctx, master_root, declared, previous_data, previous_rows):
         path = inside(master_root, relative)
         blob = path.read_bytes()
         raw = read_png_bytes(blob, *item['dimensions'])
-        validate_alpha(v2[i]['raw'], raw, name)
+        if name not in ctx['reshape']:
+            validate_alpha(v2[i]['raw'], raw, name)
         # Preserve exact encoded records for unchanged pixels (including PNG metadata-only edits).
         original = design[i] if i in ctx['base_targets'] else v2[i]
         record = next((r['record'] for r in (prior[i], original, v2[i]) if r['raw'] == raw), None)
@@ -218,7 +227,7 @@ def prepare(ctx, master_root, declared, previous_data, previous_rows):
         replacements[i] = record
         snapshots[relative] = blob
         entries.append(dict(name=name, mcf_id=i, dimensions=item['dimensions'], master=item['master'],
-                            master_sha256=sha(blob), alpha_sha256=sha(raw[3::4]), alpha_preserved=True,
+                            master_sha256=sha(blob), alpha_sha256=sha(raw[3::4]), alpha_preserved=raw[3::4] == v2[i]['raw'][3::4],
                             source_record_sha256=sha(v2[i]['record']), previous_record_sha256=sha(prior[i]['record']),
                             new_record_sha256=sha(record), edited_from_previous=edited,
                             pixel_sha256=sha(raw), aliases=item['logical_aliases'],
@@ -283,7 +292,7 @@ def build(ctx, declared=(), previous_build=None, audit=False, master_root=None, 
     if ctx['expansion']:
         for name in ('skin3_icon_masters.py', 'images_res.py', 'viewhandler_image_refs.py'):
             tool_hashes[name] = sha((project/'tools'/name).read_bytes())
-    inputs = dict(v2=V2, previous=sha(parent_data), masters={k: sha(v) for k,v in sorted(snapshots.items())},
+    inputs = dict(v2=V2, previous=sha(parent_data), reshape=sorted(ctx['reshape']), masters={k: sha(v) for k,v in sorted(snapshots.items())},
                   tools=tool_hashes, python=sys.version, zlib=zlib.ZLIB_VERSION, declared=sorted(set(declared)))
     if ctx['expansion']:
         inputs['icon_catalog_sha256'] = sha((project/'resources/masters/skin3-icons/catalog.json').read_bytes())
@@ -336,7 +345,9 @@ def build(ctx, declared=(), previous_build=None, audit=False, master_root=None, 
                         changed_ids_against_v2=[r['id'] for r in rows if r['id'] in changed_v2],
                         expanded_icon_edits_against_v2=expanded_changes,
                         validation=dict(record_count=len(rows), all_records_decoded=True, all_crcs_verified=True,
-                                        geometry_alpha_preserved=True, exact_record_whitelist=True,
+                                        geometry_alpha_preserved=all(e['alpha_preserved'] for e in entries),
+                                        reshaped_ids=sorted(e['mcf_id'] for e in entries if not e['alpha_preserved']),
+                                        exact_record_whitelist=True,
                                         v2_changes_preserved=preserved_v2, v2_menu_foundation_changes_preserved=preserved_menu,
                                         protected_menu_foundation_records=len(ctx['protected'] - changed_v2),
                                         deterministic=True, independent_restore_byte_identical=True),

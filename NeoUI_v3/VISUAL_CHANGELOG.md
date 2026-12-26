@@ -13,3 +13,7 @@ Updated the baseline/release model to reflect v2 console-reported installation a
 Added semantic catalog, local-only editable masters, explicit54-resource design changeset, immutable deterministic off-car rehearsals and one-command validation. A separate demonstration modifies only non-safety icon988 in memory, preserving all actual masters and candidates; its exact one-record diff and independent restoration pass. It is not proposed install artwork.
 
 Prepared read-only stdout baseline collection and PC receipt review. No selected-skin query or QNX SHA256 utility is assumed. Unknown evidence blocks release; simulation cannot activate a live baseline. Offline syntax/mock/PNG/graphics checks are distinct from on-car verification. No SD/vehicle/network writes, no commits.
+
+## Fine line nav and media icons (2026-12-26)
+
+Redrew 35 records in the fine line style: navigation bar actions, media transport states, playlist and the Bluetooth/generic media cards. Sizes, record format and state roles are unchanged; alpha outlines differ. Gold and green accents became monochrome ice; cyan focus, dim disabled and the red mute slash remain. PC build `v3-43a9c69829e765d9a249`, candidate SHA-1 `98e856d0193cc31985d10eee8f5c619a177607f0`. Not packaged for the car and not tested on it.

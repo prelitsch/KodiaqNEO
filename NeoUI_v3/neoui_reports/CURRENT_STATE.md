@@ -25,3 +25,7 @@ The existing `v3-9d7b6601a7d1-56e90de25aa3.zip` is the locked SD precheck packag
 `-Mode Test` passed all 10 tests and the normal build passed. `-Mode CarTest` initially failed because Windows selected its WSL Bash alias without an installed distribution. It passed all 17 tests and 52 simulated engine runs when retried with Git for Windows Bash first on PATH. See `HANDOFF.md` for both results and the local logs.
 
 Historical `DesignRehearsal` and `IconRehearsal` modes remain explicit v1 design demonstrations. They are not the normal PNG-edit build path. Independent extra selectable skin support remains UNKNOWN; current candidate is a skin3 fallback, not a new slot. No SD or vehicle operations are performed by the visual revision pipeline.
+
+## Fine line icons, 2026-12-26
+
+The latest visual build now contains 35 redrawn nav and media records (see `VISUAL_CHANGELOG.md`). The car review package `v3-9d7b6601a7d1-ed28674487ba` predates them and still carries the previous candidate.
