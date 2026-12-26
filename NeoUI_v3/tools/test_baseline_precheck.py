@@ -14,10 +14,11 @@ def main():
  text=script.read_text();tokens=re.findall(r'(?m)^\s*(?:if\s+!?\s*)?([a-z][a-z0-9_-]*)\b',text)
  forbidden={'cp','mv','rm','mkdir','touch','chmod','chown','sync','eval','exec','tee','dd','printf','reboot'}
  assert not forbidden&set(tokens)
- lexer=shlex.shlex(text,posix=True,punctuation_chars='<>');lexer.whitespace_split=True;lex=list(lexer)
+ lexer=shlex.shlex(text,posix=True,punctuation_chars='<>;()');lexer.whitespace_split=True;lex=list(lexer)
  for i,t in enumerate(lex):
   if t in ['>','>>','>|','<>']:assert i+1<len(lex) and (lex[i+1]=='/dev/null' or (lex[i+1]=='&1' and i>0 and lex[i-1]=='2')),'unexpected output-file redirection'
- root=Path(tempfile.mkdtemp(prefix='baseline_precheck_tests_',dir=OUT/'neoui_workspace/refs'));assert root.resolve().is_relative_to(OUT.resolve())
+ scratch=tempfile.TemporaryDirectory(prefix='baseline_precheck_tests_',dir=OUT/'neoui_workspace/refs')
+ root=Path(scratch.name);assert root.resolve().is_relative_to(OUT.resolve())
  policy=json.loads((OUT/'release-policy.json').read_text());v2=policy['known_reference_states']['neoui_v2_pilot'];meta=OUT.parent/'app50_extract/lba0/eso/hmi/lsd/Resources/skin1'
  envbase=dict(os.environ,MOCK_SHA1=v2['sha1'],MOCK_SHA256=v2['sha256'],MOCK_BYTES=str(v2['bytes']),MOCK_TRAIN=policy['firmware'],MOCK_MU='1440',MOCK_DF='/dev/hd0t177 1404880 1015019 389861 73% /mnt/app/')
  hashes={n:hashlib.sha1((meta/n).read_bytes()).hexdigest() for n in ['images.res','viewhandler.zip','info.txt','ambienceColorMap.res']}
@@ -30,13 +31,13 @@ def main():
   put(hashpath,'#!/bin/sh\n[ "${MOCK_HASH_FAIL:-0}" = 0 ] || exit 1\ncase "$1" in\n'+''.join('*/'+n+') echo "'+h+'  $1" ;;\n' for n,h in hashes.items())+'*) echo "$MOCK_SHA1  $1" ;;\nesac\n')
   put(binpath/'on','#!/bin/sh\n[ "${MOCK_ON_FAIL:-0}" = 0 ] || exit 1\ncase "$4" in s:30:1966084) echo "$MOCK_TRAIN" ;; s:30:1966083) echo "$MOCK_MU" ;; *) exit 1 ;; esac\n')
   put(binpath/'df','#!/bin/sh\necho "$MOCK_DF"\nexit "${MOCK_DF_FAIL:-0}"\n');put(binpath/'mount','#!/bin/sh\necho "/dev/hd0t177 on /mnt/app type qnx6 (ro)"\nexit "${MOCK_MOUNT_FAIL:-0}"\n');put(binpath/'wc','#!/bin/sh\necho "$MOCK_BYTES"\n')
-  for n in ['awk','date','ls']:put(binpath/n,'#!/bin/sh\nexec /usr/bin/'+n+' "$@"\n')
+  for n in ['awk','cat','date','ls']:put(binpath/n,'#!/bin/sh\nexec /usr/bin/'+n+' "$@"\n')
   if sha256:put(binpath/'sha256sum','#!/bin/sh\n[ "${MOCK_SHA256_FAIL:-0}" = 0 ] || exit 1\necho "$MOCK_SHA256  $1"\n')
   for n in markers:p=base/'net/mmx/fs/sda0/mod/neoui/v3'/n;p.parent.mkdir(parents=True,exist_ok=True);p.write_text('mock marker')
   if missing:(reader if missing=='reader' else res/missing).unlink()
   snapshot=lambda:{str(p.relative_to(base)):hashlib.sha256(p.read_bytes()).hexdigest() for p in base.rglob('*') if p.is_file()}
   before=snapshot();env=dict(envbase,**(overrides or {}))
-  # Isolated PATH: all device commands mocked; awk/date/ls explicitly use Git tools.
+  # Isolated PATH: all device commands mocked; awk/date/ls explicitly use Git tools (cat is needed for info.txt).
   cmd=[str(shell),'-c','PATH="$1"; export PATH; shift; exec /bin/sh "$@"','offline-test',posix(binpath),posix(script),'--offline-fixture',posix(base)]
   proc=subprocess.run(cmd,env=env,capture_output=True,text=True,timeout=20);assert snapshot()==before,'collector changed fixture files'
   return proc

@@ -88,6 +88,8 @@ done
 INFO="$APP/eso/hmi/lsd/Resources/skin3/info.txt"
 echo 'SKIN_INFO_RAW_BEGIN'
 cat "$INFO" || fail 'skin info read failed: info.txt'
+# info.txt may lack a final newline; keep the end marker on its own line.
+echo
 echo 'SKIN_INFO_RAW_END'
 DF_TEXT=$(df -k "$APP") || fail 'df command failed'
 echo 'DF_RAW_BEGIN'

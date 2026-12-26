@@ -60,7 +60,7 @@ firmware() {
 }
 precheck() {
     checkpoint "PRECHECK_BEGIN MODE=$ACTION" || return 1
-    for C in on awk wc ls df mount cp mv chmod chown sync cat mkdir; do
+    for C in on awk wc ls df mount cp mv rm chmod chown sync cat mkdir; do
         command -v "$C" >/dev/null 2>&1 || { bad "missing dependency: $C"; return 1; }
     done
     [ -x "$SHA" ] || { bad 'SHA1 utility missing'; return 1; }
@@ -94,7 +94,7 @@ precheck() {
         emit "METADATA_$NAME=$MH"
         [ "$MH" = "$EXPECTED" ] || { bad "metadata hash mismatch: $NAME"; return 1; }
     done
-    echo 'SKIN_INFO_RAW_BEGIN'; cat "$SKIN/info.txt" || return 1; echo 'SKIN_INFO_RAW_END'
+    echo 'SKIN_INFO_RAW_BEGIN'; cat "$SKIN/info.txt" || return 1; echo; echo 'SKIN_INFO_RAW_END'
     emit "SELECTED_SKIN=UNKNOWN RELEASE_SKIN3_OBSERVATION_CONFIRMED=$SKIN3_CONFIRMED"
     emit 'UTC=UNKNOWN_IF_NO_DATE; freshness is enforced by this same-invocation precheck'
     emit 'DEVICE_HASH_GATE=SHA1_PLUS_EXACT_SIZE; PC package uses SHA1 and SHA256'
@@ -124,8 +124,7 @@ save_sd_backup() {
         verify "$SD_BACKUP" "$OLD_SHA" "$OLD_BYTES" || return 1
     else
         checkpoint 'SD_LIVE_V2_BACKUP_BEGIN' || return 1
-        cp "$IMG" "$SD_BACKUP.partial" || { bad 'SD backup copy failed'; return 1; }
-        verify "$SD_BACKUP.partial" "$OLD_SHA" "$OLD_BYTES" || return 1
+        cp "$IMG" "$SD_BACKUP.partial" && verify "$SD_BACKUP.partial" "$OLD_SHA" "$OLD_BYTES" || { discard "$SD_BACKUP.partial"; bad 'SD backup copy failed'; return 1; }
         mv "$SD_BACKUP.partial" "$SD_BACKUP" && sync || return 1
         verify "$SD_BACKUP" "$OLD_SHA" "$OLD_BYTES" || return 1
     fi
@@ -159,20 +158,36 @@ rollback() {
     verify "$RB_SOURCE" "$RB_SHA" "$RB_BYTES" || { emit 'CRITICAL=ROLLBACK_BACKUP_INVALID'; return 1; }
     [ ! -e "$RESTORE_STAGE" ] && [ ! -L "$RESTORE_STAGE" ] || { emit 'CRITICAL=ROLLBACK_STAGE_ALREADY_EXISTS'; return 1; }
     cp "$RB_SOURCE" "$RESTORE_STAGE" && set_attrs "$RESTORE_STAGE" && verify "$RESTORE_STAGE" "$RB_SHA" "$RB_BYTES" || { emit 'CRITICAL=ROLLBACK_STAGE_FAILED'; return 1; }
-    sync && mv "$RESTORE_STAGE" "$IMG" && sync || { emit 'CRITICAL=ROLLBACK_RENAME_OR_SYNC_FAILED'; return 1; }
+    sync && mv "$RESTORE_STAGE" "$IMG" || { emit 'CRITICAL=ROLLBACK_RENAME_OR_SYNC_FAILED'; return 1; }
+    # The predecessor is in place; a failed sync is reported but does not undo that.
+    sync || emit 'WARNING=sync failed after rollback rename; durability unconfirmed, do not reboot yet'
     verify "$IMG" "$RB_SHA" "$RB_BYTES" || { emit 'CRITICAL=ROLLBACK_FINAL_HASH_FAILED'; return 1; }
     RA=$(attrs "$IMG") || return 1
     [ "$RA" = "$SAVED_ATTR" ] || { emit 'CRITICAL=ROLLBACK_ATTRIBUTES_FAILED'; return 1; }
     REPLACE_ATTEMPTED=0
-    checkpoint "ROLLBACK_VERIFIED=$RB_SHA; application changed and was restored; inspect before reboot"
+    checkpoint "ROLLBACK_VERIFIED=$RB_SHA; application changed and was restored; inspect before reboot" || emit 'LOG_WARNING=sync failed after verified rollback'
+    return 0
+}
+# Removes only a temporary file that this run itself created; precheck refused any pre-existing one.
+discard() {
+    [ ! -e "$1" ] && [ ! -L "$1" ] && return 0
+    if rm "$1"; then emit "DISCARDED_INCOMPLETE=$1"; else emit "WARNING=cannot remove $1; later runs will stop until reviewed"; fi
 }
 write_failed() {
+    # A second signal must not interrupt the rollback.
+    trap '' 1 2 15
     emit "FAILED=$* PHASE=$PHASE"
     if [ "$REPLACE_ATTEMPTED" = 1 ]; then
         # A failed mv can still have changed the target; inspect rather than assume.
-        if [ "$RENAMED" = 0 ] && verify "$IMG" "$BEFORE_SHA" "$BEFORE_BYTES"; then emit 'REPLACEMENT_RESULT=predecessor_bytes_still_present'
+        if [ "$RENAMED" = 0 ] && verify "$IMG" "$BEFORE_SHA" "$BEFORE_BYTES"; then emit 'REPLACEMENT_RESULT=predecessor_bytes_still_present'; discard "$STAGE"
         else rollback || emit 'CRITICAL=ROLLBACK_FAILED; do not reboot'; fi
-    else emit 'REPLACEMENT_RESULT=target_not_replaced; stage/backup files may exist'; fi
+    elif [ "$REPLACED" = 1 ]; then emit 'REPLACEMENT_RESULT=new_bytes_verified_in_place'
+    else
+        emit 'REPLACEMENT_RESULT=target_not_replaced'
+        # Keep the log truthful and let the next run start: drop this run's partial files
+        # only while the target is proven to still be the predecessor.
+        if verify "$IMG" "$BEFORE_SHA" "$BEFORE_BYTES"; then discard "$STAGE"; discard "$DEV_BACKUP.partial"; fi
+    fi
     finish_ro || return 1
     return 1
 }
@@ -190,7 +205,7 @@ perform_write() {
         verify "$SD_BACKUP" "$OLD_SHA" "$OLD_BYTES" || return 1
         if [ -e "$SD_V3_BACKUP" ]; then verify "$SD_V3_BACKUP" "$NEW_SHA" "$NEW_BYTES" || return 1
         else
-            cp "$IMG" "$SD_V3_BACKUP.partial" && verify "$SD_V3_BACKUP.partial" "$NEW_SHA" "$NEW_BYTES" && mv "$SD_V3_BACKUP.partial" "$SD_V3_BACKUP" && sync || { bad 'live v3 SD backup before restore failed'; return 1; }
+            cp "$IMG" "$SD_V3_BACKUP.partial" && verify "$SD_V3_BACKUP.partial" "$NEW_SHA" "$NEW_BYTES" && mv "$SD_V3_BACKUP.partial" "$SD_V3_BACKUP" && sync || { discard "$SD_V3_BACKUP.partial"; bad 'live v3 SD backup before restore failed'; return 1; }
         fi
     fi
     load_saved_attrs || { bad 'invalid saved v2 attributes'; return 1; }
@@ -201,7 +216,7 @@ perform_write() {
     mount -uw "$APP" || { write_failed 'cannot remount application writable'; return 1; }
     if [ "$ACTION" = INSTALL ] && [ ! -e "$DEV_BACKUP" ]; then
         PHASE=DEVICE_BACKUP
-        cp "$IMG" "$DEV_BACKUP" && set_attrs "$DEV_BACKUP" && verify "$DEV_BACKUP" "$OLD_SHA" "$OLD_BYTES" && sync || { write_failed 'device backup failed'; return 1; }
+        cp "$IMG" "$DEV_BACKUP.partial" && set_attrs "$DEV_BACKUP.partial" && verify "$DEV_BACKUP.partial" "$OLD_SHA" "$OLD_BYTES" && sync && mv "$DEV_BACKUP.partial" "$DEV_BACKUP" && sync || { write_failed 'device backup failed'; return 1; }
     fi
     SOURCE=$PAYLOAD; EXPECT_SHA=$NEW_SHA; EXPECT_BYTES=$NEW_BYTES
     [ "$ACTION" = RESTORE ] && { SOURCE=$SD_BACKUP; EXPECT_SHA=$OLD_SHA; EXPECT_BYTES=$OLD_BYTES; }
@@ -219,12 +234,13 @@ perform_write() {
     verify "$IMG" "$EXPECT_SHA" "$EXPECT_BYTES" || { write_failed 'post-replacement identity mismatch'; return 1; }
     FINAL_ATTR=$(attrs "$IMG") || { write_failed 'post-replacement attributes unreadable'; return 1; }
     [ "$FINAL_ATTR" = "$SAVED_ATTR" ] || { write_failed 'post-replacement attributes mismatch'; return 1; }
-    REPLACE_ATTEMPTED=0
+    REPLACED=1; REPLACE_ATTEMPTED=0
     if ! finish_ro; then emit "RESULT=${ACTION}_BYTES_VERIFIED_BUT_REMOUNT_FAILED"; return 1; fi
-    checkpoint "RESULT=${ACTION}_VERIFIED; remove marker on PC; post-reboot visual/function checks still required"
+    checkpoint "RESULT=${ACTION}_VERIFIED; remove marker on PC; post-reboot visual/function checks still required" || emit 'LOG_WARNING=sync failed after verified write'
+    return 0
 }
 neoui_main() {
-    PHASE=PRECHECK; RW_ATTEMPTED=0; REPLACE_ATTEMPTED=0; RENAMED=0; ACTION=PRECHECK
+    PHASE=PRECHECK; RW_ATTEMPTED=0; REPLACE_ATTEMPTED=0; REPLACED=0; RENAMED=0; ACTION=PRECHECK
     trap interrupted 1 2 15
     if [ -e "$V3/DIAGNOSTIC_ONLY" ]; then bad 'leftover DIAGNOSTIC_ONLY marker'; return 1; fi
     if [ -e "$V3/INSTALL_V3_NOW" ] && [ -e "$V3/RESTORE_V2" ]; then bad 'conflicting INSTALL_V3_NOW/RESTORE_V2 markers'; return 1; fi

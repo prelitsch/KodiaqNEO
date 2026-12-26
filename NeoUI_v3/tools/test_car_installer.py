@@ -14,7 +14,9 @@ import unittest
 
 PROJECT = Path(__file__).resolve().parents[1]
 SOURCE = PROJECT/'tools/car_run'
-SHELL = shutil.which('bash') or r'C:\Program Files\Git\bin\bash.exe'
+# On Windows the first bash on PATH is usually the WSL alias, which fails without a distribution.
+GIT_BASH = Path(r'C:\Program Files\Git\bin\bash.exe')
+SHELL = str(GIT_BASH) if os.name == 'nt' and GIT_BASH.is_file() else shutil.which('bash')
 REPORT = PROJECT/'neoui_build/car_run_test_report.json'
 
 
@@ -79,7 +81,7 @@ chown)
     BASE=${2##*/}; echo "$1" | /usr/bin/tr ':' ' ' > "$FIX/meta/$BASE.owner" ;;
 cp)
     [ "$2" = "$SD_BACKUP.partial" ] && flag sd_copy_fail && exit 1
-    [ "$2" = "$DEV_BACKUP" ] && flag device_backup_fail && exit 1
+    [ "$2" = "$DEV_BACKUP.partial" ] && flag device_backup_fail && exit 1
     [ "$2" = "$STAGE" ] && flag stage_copy_fail && exit 1
     [ "$2" = "$RESTORE_STAGE" ] && flag rollback_copy_fail && exit 1
     /usr/bin/cp "$@" || exit 1
@@ -102,11 +104,13 @@ mv)
         echo yes > "$FIX/rollback_done"
         BASE=${1##*/}; for SUFFIX in mode owner; do [ ! -f "$FIX/meta/$BASE.$SUFFIX" ] || /usr/bin/cp "$FIX/meta/$BASE.$SUFFIX" "$FIX/meta/images.mcf.$SUFFIX"; done
         flag rollback_corrupt && echo CORRUPT >> "$IMG"
+        flag signal_during_rollback && kill -TERM "$PPID"
         exit 0
     fi
     exec /usr/bin/mv "$@" ;;
 sync)
     if flag sync_before_rename_fail && [ -f "$STAGE" ] && [ ! -f "$FIX/renamed" ]; then exit 1; fi
+    if flag sync_after_rollback_fail && [ -f "$FIX/rollback_done" ]; then exit 1; fi
     exit 0 ;;
 mkdir)
     case "$*" in *sessions*) flag sessions_fail && exit 1 ;; esac
@@ -254,6 +258,47 @@ class CarInstallerTests(unittest.TestCase):
                 self.assertNotEqual(r.returncode,0,r.stdout);self.assertEqual(self.img.read_bytes(),self.old,r.stdout)
                 self.assertIn('ROLLBACK_VERIFIED=',r.stdout)
                 self.assertEqual(self.paths['DEV_BACKUP'].read_bytes(),self.old)
+
+    def test_signal_or_sync_failure_does_not_break_rollback(self):
+        for failure in ['signal_during_rollback','sync_after_rollback_fail']:
+            with self.subTest(failure=failure):
+                self.reset();self.marker();self.flag('rename_corrupt',failure);r=self.run_engine()
+                self.assertEqual(self.img.read_bytes(),self.old,r.stdout)
+                self.assertNotIn('CRITICAL=ROLLBACK_FAILED',r.stdout)
+
+    def test_failed_write_leaves_no_partial_file_and_next_run_succeeds(self):
+        for failure in ['sd_copy_fail','device_backup_fail','stage_copy_fail','stage_corrupt','rename_fail']:
+            with self.subTest(failure=failure):
+                self.reset();self.marker();self.flag(failure);self.assertNotEqual(self.run_engine().returncode,0)
+                self.assertFalse(list(self.app.rglob('*.partial'))+list(self.sd.rglob('*.partial')))
+                self.assertFalse(self.paths['STAGE'].exists())
+                (self.root/'flags'/failure).unlink()
+                r=self.run_engine();self.assertEqual(r.returncode,0,r.stdout);self.assertEqual(self.img.read_bytes(),self.new)
+
+    def test_real_run_template_stays_locked(self):
+        values={k:posix(v) for k,v in self.paths.items()}
+        text=(SOURCE/'run.sh.in').read_text(encoding='utf-8')
+        core=self.v3/'installer_core.sh';core.write_bytes((SOURCE/'installer_core.sh').read_bytes())
+        for prefix,data in [('OLD',self.old),('NEW',self.new),('V1',self.v1),('MIB',self.mib)]:
+            for suffix,value in [('SHA',hashlib.sha1(data).hexdigest()),('BYTES',str(len(data))),('SHA256',hashlib.sha256(data).hexdigest())]:
+                text=text.replace(f'@{prefix}_{suffix}@',value)
+        for token,name in [('IMAGES_RES_SHA','images.res'),('VIEW_SHA','viewhandler.zip'),('AMBIENCE_SHA','ambienceColorMap.res'),('INFO_SHA','info.txt')]:
+            text=text.replace(f'@{token}@',self.meta[name])
+        text=text.replace('@CORE_SHA@',hashlib.sha1(core.read_bytes()).hexdigest()).replace('@RELEASE_ID@','fixture')
+        self.assertNotRegex(text,r'@[A-Z0-9_]+@')
+        for name,source in [('payloads/NeoUI_v3_skin3.mcf','PAYLOAD'),('references/skin3_v2_payload_reference.mcf','REF_V2'),
+                            ('references/skin3_v1_backup_before_v2.mcf','REF_V1'),('references/skin3_MIB_pre_NeoUI_backup.mcf','REF_MIB')]:
+            target=self.v3/name;target.write_bytes(self.paths[source].read_bytes())
+        # Only device locations are redirected; every relative path comes from the template.
+        for line,value in [('SD=/net/mmx/fs/sda0','SD='+shlex.quote(values['SD'])),('APP=/net/mmx/mnt/app','APP='+shlex.quote(values['APP'])),
+                           ('SHA=/net/rcc/usr/bin/sha1sum','SHA='+shlex.quote(values['SHA']))]:
+            self.assertIn(line+'\n',text);text=text.replace(line+'\n',value+'\n')
+        text=text.replace('export PATH\n','PATH='+shlex.quote(posix(self.bin)+':/usr/bin:/bin')+'\nexport PATH\n')
+        run=self.v3/'run.sh';put(run,text)
+        self.env.update({k:values[k] for k in ['SD','APP','IMG','PAYLOAD','STAGE','RESTORE_STAGE','DEV_BACKUP','SD_BACKUP']})
+        call=lambda:subprocess.run([SHELL,posix(run)],env=self.env,text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=45)
+        r=call();self.assertEqual(r.returncode,0,r.stdout);self.assertIn('PRECHECK_COMPLETE_NOT_INSTALL_AUTHORIZATION',r.stdout)
+        self.marker();r=call();self.assert_untouched(r);self.assertIn('RELEASE_LOCKED',r.stdout)
 
     def test_failed_rollback_is_reported_critical(self):
         for failure in ['rollback_copy_fail','rollback_rename_fail','rollback_corrupt']:

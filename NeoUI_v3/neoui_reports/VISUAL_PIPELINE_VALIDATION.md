@@ -4,7 +4,7 @@ Validated offline on 2026-11-12. No production PNG master, firmware input, histo
 
 Normal entry point: `build.ps1` (default `Build`) -> `tools/build_visual_revision.py`. Historical v1 rehearsal and report-reconciliation writers are excluded from this path. Python's standard library is sufficient; this workspace's interpreter is configured in ignored `neoui_workspace/python-path.txt`.
 
-The published unchanged build is `neoui_build/visual_builds/v3-d75db3c48548e5189b8d/`. Its candidate is 32,797,052 bytes, SHA-1 `2787801d63ae74483b3d005a673a10e1c723e5b1`, SHA-256 `9d7b6601a7d1614b453a4b8428efeeff2daef9684471ff33f54fecb56d1cee09`, identical to the preserved v2-based candidate. `latest.json` is an offline convenience pointer, not an installed-baseline decision.
+The unchanged build published at that date (see `latest.json` for the current one) was `neoui_build/visual_builds/v3-d75db3c48548e5189b8d/`. Its candidate is 32,797,052 bytes, SHA-1 `2787801d63ae74483b3d005a673a10e1c723e5b1`, SHA-256 `9d7b6601a7d1614b453a4b8428efeeff2daef9684471ff33f54fecb56d1cee09`, identical to the preserved v2-based candidate. `latest.json` is an offline convenience pointer, not an installed-baseline decision.
 
 Validation covers:
 

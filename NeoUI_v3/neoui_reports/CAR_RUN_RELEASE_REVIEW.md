@@ -1,4 +1,4 @@
-# NeoUI v3 car-run review package v3-9d7b6601a7d1-56e90de25aa3
+# NeoUI v3 car-run review package v3-9d7b6601a7d1-ed28674487ba
 
 STATUS: PC-VALIDATED REVIEW PACKAGE. Installation is compiled locked (`RELEASE_APPROVED=0`, `SKIN3_CONFIRMED=0`). Default run is PRECHECK with SD logging. A marker alone cannot enable a write. No install/restore marker is supplied. Review this report and resolve the selected-skin observation before a separately authorized release is generated. Do not edit gate constants or hashes to bypass the lock.
 
@@ -15,13 +15,13 @@ Space guard: 198613 KiB app free required (v2 copy + payload staging + rollback 
 
 SD log setup performs write/readback and sync, with the previously observed SD-only remount if read-only. It aborts before application access on log initialization failure. Every child stdout/stderr line is saved in mod/neoui/v3/sessions/session_N.log; completed sessions are appended to mod/neoui/v3/NeoUI_v3_result.txt. Read the numbered session first after interruption; aggregate append may not yet have happened. If the SD is full/removed or power fails, logging cannot be guaranteed.
 
-Writable path: independently verified live v2 SD backup + saved attributes; app RW remount; verified on-device v2 backup; adjacent verified staging; final predecessor recheck; same-filesystem rename; sync/final hash+attributes; RO remount. Failures are distinguished as pre-write abort, staged-but-not-replaced, verified new bytes with RO failure, rollback verified, or critical rollback failure. Stage files and backups are preserved for diagnosis. Default precheck never remounts/writes the application. Stale stages, conflicting markers, unknown hashes or failed dependencies stop the run. A per-package SD lock prevents overlapping runs and blocks after an interrupted lock.
+Writable path: independently verified live v2 SD backup + saved attributes; app RW remount; verified on-device v2 backup; adjacent verified staging; final predecessor recheck; same-filesystem rename; sync/final hash+attributes; RO remount. Failures are distinguished as pre-write abort, staged-but-not-replaced, verified new bytes with RO failure, rollback verified, or critical rollback failure. Backups are always preserved. A temporary file left by a failed step is removed only while the target is verified unchanged; otherwise it is preserved for diagnosis. Default precheck never remounts/writes the application. Stale stages, conflicting markers, unknown hashes or failed dependencies stop the run. A per-package SD lock prevents overlapping runs and blocks after an interrupted lock.
 
-Simulation: 17 test methods, 52 engine invocations using synthetic files and mocked QNX utilities. Successful install/restore, strict no-app-write precheck, missing dependencies/payload, wrong firmware/MU/hash/metadata, capacity, stale files/markers/backups, copy/staging/attributes/rename/hash/sync/remount failures, rollback failures and signal interruption are covered. Shell syntax is checked with Git for Windows Bash. These are PC tests, not QNX hardware tests; command status, ownership and mount behavior are modeled. The new package is not vehicle-tested.
+Simulation: 20 test methods, 64 engine invocations using synthetic files and mocked QNX utilities. Successful install/restore, strict no-app-write precheck, missing dependencies/payload, wrong firmware/MU/hash/metadata, capacity, stale files/markers/backups, copy/staging/attributes/rename/hash/sync/remount failures, rollback failures and signal interruption are covered. Shell syntax is checked with Git for Windows Bash. These are PC tests, not QNX hardware tests; command status, ownership and mount behavior are modeled. The new package is not vehicle-tested.
 
 Remaining approval gates: selected skin3 has not been observed; user must inspect this release report and explicitly authorize installation. QNX atomic rename, remount behavior and power-loss durability are not guaranteed by simulation. A corrupted MCF or interrupted filesystem write may prevent GUI/GEM loading, making script rollback unavailable. This package cannot honestly be described as absolutely fail-safe.
 
 
-Archive: `neoui_build\car_packages\v3-9d7b6601a7d1-56e90de25aa3.zip`
+Archive: `neoui_build\car_packages\v3-9d7b6601a7d1-ed28674487ba.zip`
 
-ZIP SHA256: `fa1b9848087a8867d5b9a0db5a259423dabf9534d747b51a974d02e55fb53d00`
+ZIP SHA256: `56d91c3f7e3609e147e7df6960663afcfcb1c68726515869821bc2c20b0fdae7`

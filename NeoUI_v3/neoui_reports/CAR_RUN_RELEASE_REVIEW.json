@@ -1,5 +1,5 @@
 {
-  "release": "v3-9d7b6601a7d1-56e90de25aa3",
+  "release": "v3-9d7b6601a7d1-ed28674487ba",
   "firmware": "MHI2_ER_SKG13_P4526",
   "mu": "1440",
   "target": "/net/mmx/mnt/app/eso/hmi/lsd/Resources/skin3/images.mcf",
@@ -35,26 +35,27 @@
   },
   "simulation": {
     "status": "PASS",
-    "test_methods": 17,
-    "engine_invocations": 52,
+    "test_methods": 20,
+    "engine_invocations": 64,
     "failures": 0,
     "errors": 0,
     "context": "Git for Windows POSIX shell; synthetic files; mocked QNX firmware/mount/df/ownership/faults; not QNX hardware validation",
-    "core_sha256": "63c5aee0649a5dde7d877c0f6982eccae43d62a426c61ac825798cd6df2d53fb",
-    "launcher_sha256": "728eb6d55f479772cbb41e86db9a9547de885ad2b2e7d92d9d65f7768a7da2d8",
+    "core_sha256": "2ecc09d5e7ba2ef8b0a79ccf854c5acd96d0112781648ec54a242ca5468ee19e",
+    "launcher_sha256": "d7db7fc5cf6889dd23cc765b0e1b0348c47717cc42a812e80158c2b037e83162",
     "runner_template_sha256": "8f6e477cffd7263b33beeabcb96afe1e48e4ece22dbafdd74804f3ed60e3da71",
-    "test_source_sha256": "ed96a5bad84d4903ee34b86044142a59297cb7a55351f8bc226cca9164083838",
+    "test_source_sha256": "93e7eff45bc80e36bc80a8acac796a12786a1042138cb5a7e0e4501d6325493f",
     "source_files_stable_during_suite": true,
     "release_approved": false,
     "vehicle_writes_performed": false
   },
   "source_digests": {
-    "core": "63c5aee0649a5dde7d877c0f6982eccae43d62a426c61ac825798cd6df2d53fb",
-    "launcher": "728eb6d55f479772cbb41e86db9a9547de885ad2b2e7d92d9d65f7768a7da2d8",
+    "core": "2ecc09d5e7ba2ef8b0a79ccf854c5acd96d0112781648ec54a242ca5468ee19e",
+    "launcher": "d7db7fc5cf6889dd23cc765b0e1b0348c47717cc42a812e80158c2b037e83162",
     "entry_template": "8f6e477cffd7263b33beeabcb96afe1e48e4ece22dbafdd74804f3ed60e3da71",
-    "packager": "a6689d6aa68b61ca64532d2ad8dbd396760b4d1e582449075beca6c66b12a9d1",
-    "tests": "ed96a5bad84d4903ee34b86044142a59297cb7a55351f8bc226cca9164083838",
-    "test_report": "3195111b37a9cb7a629138d2cccdf5d36e0e9bf3fb329fb23fee2d7e38f2faea"
+    "packager": "74d66fc2cb3c9bc54a105fe63b92c695db27c4a2e57b0928fd2078b705059fb9",
+    "tests": "93e7eff45bc80e36bc80a8acac796a12786a1042138cb5a7e0e4501d6325493f",
+    "test_report": "9b6aee585b34518731d835be3be768e5ed905302487270a8abdd137ca8f2e437",
+    "visual_build_manifest": "49b4a6ba9b455c5691a0eeedffa7632ddb987db15c9e57a46daec799802b4e55"
   },
   "app_required_kib": 198613,
   "screenshot_app_free_kib": 326097,
@@ -64,8 +65,8 @@
     "user must review this release report before explicit installation approval",
     "new QNX writer/logging/remount/error paths are PC-simulated, not vehicle-tested"
   ],
-  "package_directory": "neoui_build\\car_packages\\v3-9d7b6601a7d1-56e90de25aa3",
-  "archive": "neoui_build\\car_packages\\v3-9d7b6601a7d1-56e90de25aa3.zip",
-  "archive_sha256": "fa1b9848087a8867d5b9a0db5a259423dabf9534d747b51a974d02e55fb53d00",
-  "archive_bytes": 126840801
+  "package_directory": "neoui_build\\car_packages\\v3-9d7b6601a7d1-ed28674487ba",
+  "archive": "neoui_build\\car_packages\\v3-9d7b6601a7d1-ed28674487ba.zip",
+  "archive_sha256": "56d91c3f7e3609e147e7df6960663afcfcb1c68726515869821bc2c20b0fdae7",
+  "archive_bytes": 127252520
 }

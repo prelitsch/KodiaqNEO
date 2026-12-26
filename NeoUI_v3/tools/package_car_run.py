@@ -73,7 +73,9 @@ def package():
             or test_report['runner_template_sha256']!=digest(SOURCE/'run.sh.in')
             or test_report['test_source_sha256']!=digest(PROJECT/'tools/test_car_installer.py')):
         raise ValueError('installer simulation report is missing, failing or stale')
-    shell=shutil.which('bash') or r'C:\Program Files\Git\bin\bash.exe'
+    # On Windows the first bash on PATH is usually the WSL alias, which fails without a distribution.
+    git_bash=Path(r'C:\Program Files\Git\bin\bash.exe')
+    shell=str(git_bash) if git_bash.is_file() else shutil.which('bash')
     inputs={'core':digest(SOURCE/'installer_core.sh'),'launcher':digest(SOURCE/'command.sh'),
             'entry_template':digest(SOURCE/'run.sh.in'),'packager':digest(Path(__file__)),
             'tests':digest(PROJECT/'tools/test_car_installer.py'),'test_report':digest(PROJECT/'neoui_build/car_run_test_report.json'),
@@ -189,7 +191,7 @@ Space guard: {r['app_required_kib']} KiB app free required (v2 copy + payload st
 
 SD log setup performs write/readback and sync, with the previously observed SD-only remount if read-only. It aborts before application access on log initialization failure. Every child stdout/stderr line is saved in mod/neoui/v3/sessions/session_N.log; completed sessions are appended to mod/neoui/v3/NeoUI_v3_result.txt. Read the numbered session first after interruption; aggregate append may not yet have happened. If the SD is full/removed or power fails, logging cannot be guaranteed.
 
-Writable path: independently verified live v2 SD backup + saved attributes; app RW remount; verified on-device v2 backup; adjacent verified staging; final predecessor recheck; same-filesystem rename; sync/final hash+attributes; RO remount. Failures are distinguished as pre-write abort, staged-but-not-replaced, verified new bytes with RO failure, rollback verified, or critical rollback failure. Stage files and backups are preserved for diagnosis. Default precheck never remounts/writes the application. Stale stages, conflicting markers, unknown hashes or failed dependencies stop the run. A per-package SD lock prevents overlapping runs and blocks after an interrupted lock.
+Writable path: independently verified live v2 SD backup + saved attributes; app RW remount; verified on-device v2 backup; adjacent verified staging; final predecessor recheck; same-filesystem rename; sync/final hash+attributes; RO remount. Failures are distinguished as pre-write abort, staged-but-not-replaced, verified new bytes with RO failure, rollback verified, or critical rollback failure. Backups are always preserved. A temporary file left by a failed step is removed only while the target is verified unchanged; otherwise it is preserved for diagnosis. Default precheck never remounts/writes the application. Stale stages, conflicting markers, unknown hashes or failed dependencies stop the run. A per-package SD lock prevents overlapping runs and blocks after an interrupted lock.
 
 Simulation: {r['simulation']['test_methods']} test methods, {r['simulation']['engine_invocations']} engine invocations using synthetic files and mocked QNX utilities. Successful install/restore, strict no-app-write precheck, missing dependencies/payload, wrong firmware/MU/hash/metadata, capacity, stale files/markers/backups, copy/staging/attributes/rename/hash/sync/remount failures, rollback failures and signal interruption are covered. Shell syntax is checked with Git for Windows Bash. These are PC tests, not QNX hardware tests; command status, ownership and mount behavior are modeled. The new package is not vehicle-tested.
 

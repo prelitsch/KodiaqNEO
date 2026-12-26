@@ -2,10 +2,10 @@
 """Capture bounded runtime evidence without executing firmware classes."""
 from pathlib import Path
 import zipfile,json,hashlib
-from j9_inspect import Rom
+from j9_inspect import Rom,firmware_runtime
 ROOT=Path(__file__).resolve().parents[2];OUT=Path(__file__).resolve().parents[1]
 def main():
- p=next((ROOT/'Kodiaq Backup').rglob('*lsd.jxe'))
+ p=firmware_runtime(ROOT)
  if hashlib.sha256(p.read_bytes()).hexdigest()!='a55d9cfb69c5756f8202b7f7aa4079d4d5b637ae4c2fd0fe723f1d6816cbeea8':raise ValueError('runtime backup hash changed')
  wanted={'de/vw/mib/configuration/internal/SkinInformationServiceImpl':['readAmbienceColorMap','getMappedColor','setIntLightAmbientLightColor','getAmbientColor'], 'de/vw/mib/view/internal/ViewCompositorImpl$SkinInformationHandler':['receiveCurrentSkinMode','updateGlobalDynamicColor','receiveAmbientColor'], 'de/vw/mib/skin/internal/SkinImagePoolImpl':['createImage','createScaleImage','supportsSecondScaleImageBitmap'], 'de/vw/mib/graphics/image/Image':['<init>','getCurrentImage'],'de/vw/mib/graphics/image/ScaleImage':['<init>','getImageId','getImageId2'], 'de/vw/mib/graphics/Color':['getCurrentColor','mix'], 'de/vw/mib/widgets/ui/AbstractWidgetUI':['updateScaleImageDrawable'],'de/vw/mib/widgets/ui/AbstractImageUI':['paint'],'de/vw/mib/widgets/Scrollbar':['updateScrollbarImage'],'de/vw/mib/graphics/internal/drawable/renderer/image/ImageDrawableRenderer$SharedImageDrawable':['<init>']}
  evidence=[];shader=[]

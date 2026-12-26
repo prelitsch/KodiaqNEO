@@ -4,7 +4,7 @@ The working set for the next car visit is the current **locked precheck** packag
 
 | Role | Files to keep | Why |
 |---|---|---|
-| Next car visit | `NeoUI_v3/neoui_build/car_packages/v3-9d7b6601a7d1-56e90de25aa3.zip` and its extracted folder | ZIP matched the release report SHA-256. The folder contains the run instructions, package files and preview gallery. |
+| Next car visit | `NeoUI_v3/neoui_build/car_packages/v3-9d7b6601a7d1-ed28674487ba.zip` and its extracted folder | ZIP matched the release report SHA-256. The folder contains the run instructions, package files and preview gallery. |
 | Edit and build | `NeoUI_v3/build.ps1`, `tools/`, `resources/masters/`, `resource-map.json`, `changesets/` and `release-policy.json` | Source, editable graphics, mapped resource IDs and build/release rules. The master PNGs are local inputs and are excluded from Git. |
 | Required build references | `NeoUI_v3/neoui_workspace/asset_dump/`, `NeoUI_v3/neoui_build/NeoUI_v3_MEDIA_BT_skin3.mcf`, and `NeoUI_v3/neoui_build/NeoUI_v3_v2_based_candidate.mcf` | The current visual builder verifies these exact inputs. The two named MCFs look like generic outputs but are also used as references. |
 | Current build and package | `NeoUI_v3/neoui_build/visual_builds/latest.json`, the build folder named in that pointer, `car_packages/latest_review.json`, and `car_run_test_report.json` under the build directory | Current build bytes, previews, recovery data, package pointer and simulation evidence. |

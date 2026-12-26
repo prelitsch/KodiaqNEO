@@ -26,6 +26,9 @@ if (-not $PythonPath) { throw 'Python 3.10+ is required. Set NEOUI_PYTHON or pas
 & $PythonPath -c 'import sys; assert sys.version_info >= (3,10), "Python 3.10+ required"'
 if ($LASTEXITCODE -ne 0) { throw 'Python 3.10+ interpreter check failed.' }
 function Invoke-NeoTool([string]$Name,[string[]]$ToolArgs=@()) {
+    # Python writes progress to stderr; with 'Stop', redirected output would abort the tool mid-run.
+    # The exit code below is the only failure signal.
+    $ErrorActionPreference='Continue'
     & $PythonPath (Join-Path $PSScriptRoot "tools/$Name") @ToolArgs
     if ($LASTEXITCODE -ne 0) { throw "NeoUI tool failed: $Name ($LASTEXITCODE)" }
 }

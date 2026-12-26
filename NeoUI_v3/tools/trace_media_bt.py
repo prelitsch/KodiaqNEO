@@ -3,7 +3,7 @@
 from pathlib import Path
 import csv,hashlib,io,json,zipfile
 from images_res import arrays,resolve
-from j9_inspect import Rom
+from j9_inspect import Rom,firmware_runtime
 from trace_vehicle_nav import literal,RES,VIEWS
 OUT=Path(__file__).resolve().parents[1];ROOT=OUT.parent
 VIEW_HASH='6f7cad69cdc7077c4aefc747931124e9acdbfb8e3f22295d28ec9304b8452256'
@@ -51,7 +51,7 @@ def trace():
      index=int.from_bytes(code[p+1:p+3],'little');values.append(f'{r.u32(c+112+(index-1)*8):08X}')
    fields=sorted({s['target'] for s in cl['candidate_cp_sites'] if start<=s['pc']<put['pc'] and s['opcode']=='0xb2'})
    colors.append(dict(array=n,initializer_pc=[start,put['pc']],initializer_sha256=sha(code[start:put['pc']+3]),literal_argb=sorted(set(values)),shared_color_fields=fields,decision='retain exact masks, colors and runtime selection; do not force a baked cyan into this path'))
- runtime=next((ROOT/'Kodiaq Backup').rglob('*lsd.jxe'))
+ runtime=firmware_runtime(ROOT)
  if sha(runtime.read_bytes())!=RUNTIME_HASH:raise ValueError('runtime changed')
  with zipfile.ZipFile(runtime) as z:r=Rom(z.read('rom.classes'))
  c=r.find('generated/de/vw/mib/global/view/internal/script/CommonScript');ms=r.methods(c);common=[]

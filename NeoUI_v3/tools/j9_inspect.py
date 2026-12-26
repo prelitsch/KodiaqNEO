@@ -3,6 +3,12 @@
 import struct,zipfile,hashlib,json,argparse
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2];OUT=Path(__file__).resolve().parents[1]
+def firmware_runtime(root):
+ # The car backup was saved under either folder name; callers verify the file hash.
+ for folder in ['Kodiaq Backup','Complete initial SD Card Data']:
+  found=sorted((root/folder).rglob('*lsd.jxe'))
+  if found:return found[0]
+ raise FileNotFoundError('lsd.jxe not found under Kodiaq Backup or Complete initial SD Card Data')
 class Rom:
  def __init__(self,data):
   if len(data)<112 or data[:4]!=b'J99J':raise ValueError('unsupported ROM header')
@@ -55,7 +61,7 @@ class Rom:
   return out
 
 def main():
- ap=argparse.ArgumentParser();ap.add_argument('classes',nargs='+');a=ap.parse_args();p=next((ROOT/'Kodiaq Backup').rglob('*lsd.jxe'))
+ ap=argparse.ArgumentParser();ap.add_argument('classes',nargs='+');a=ap.parse_args();p=firmware_runtime(ROOT)
  with zipfile.ZipFile(p) as z:rom=Rom(z.read('rom.classes'))
  out={}
  for n in a.classes:

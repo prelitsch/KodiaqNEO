@@ -32,6 +32,8 @@ if ! (echo '--- SESSION BEGIN ---' >> "$LOG"); then rmdir "$LOCK"; echo 'LOG_SET
 sync || { rmdir "$LOCK"; echo 'LOG_SETUP_FAILED=initial sync; application untouched'; exit 1; }
 echo "Running NeoUI diagnostics; output is being saved to $SESSION"
 echo 'Wait for RUN_EXIT and the exact result. Do not interrupt or reboot during a write.'
+# Stays 1 if the session redirect itself fails.
+RESULT=1
 {
     echo "SESSION=$N SD_REMOUNT_RW=$REMOUNT"
     if [ -f "$RUN" ] && [ ! -L "$RUN" ]; then

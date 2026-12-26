@@ -1,5 +1,7 @@
 # NeoUI v3 handoff
 
+Historical record of the Codex handoff. See `CURRENT_STATE.md` for the later stabilization pass and the current package.
+
 The workspace has 1,555 local PNG masters. This round added 1,501 masters from existing art, including all 70 v2 MENU icon records and the other 24 records changed by v2. The original 54 PNG paths and build keys still work. The firmware table resolves all 2,345 `skin3` records, including 1,518 with icon symbols. The offline builder supports named edits, before/after previews and exact predecessor restoration. Car packaging requires separate runtime and shared-use review for edits outside the original 54-record set. No SD or vehicle access was performed. The installer and release gates remain locked.
 
 The source mapping is reproducible with `build.ps1 -Mode IconMasters`. `neoui_workspace/skin3_catalog/records.csv` lists every MCF ID, build key, symbol and layer. `neoui_previews/SKIN3_ICON_MASTERS.html` links each master to its editable PNG. Both outputs are local and ignored. Examples from the new catalog:
