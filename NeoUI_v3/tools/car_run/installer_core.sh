@@ -1,12 +1,10 @@
 #!/bin/sh
-# POSIX/QNX install engine for the v6 skin and the navigation image file.
-# Paths and release constants come only from run.sh.
+# POSIX/QNX install engine. Paths and release constants come only from run.sh.
 # This file defines functions; sourcing it performs no filesystem operation.
-emit() { echo "NeoUI_v6: $*"; }
+emit() { echo "NeoUI_v7: $*"; }
 checkpoint() { emit "$*" && sync; }
 bad() { emit "FAILED=$*"; return 1; }
 regular() { [ -f "$1" ] && [ ! -L "$1" ]; }
-present() { [ -e "$1" ] || [ -L "$1" ]; }
 file_sha1() {
     HASH_LINE=$("$SHA" "$1") || return 1
     echo "$HASH_LINE" | awk 'NR==1 && length($1)==40 && $1 !~ /[^0-9a-f]/ {v=$1;ok=1} END {if(NR!=1||!ok) exit 1; print v}'
@@ -21,8 +19,6 @@ verify() {
     VB=$(size "$1") || { bad "size failed: $1"; return 1; }
     [ "$VH" = "$2" ] && [ "$VB" = "$3" ] || { bad "identity mismatch: $1 SHA1=$VH BYTES=$VB"; return 1; }
 }
-# Same test without output, for checks whose caller reports the reason.
-matches() { verify "$1" "$2" "$3" >/dev/null 2>&1; }
 attrs() {
     AT=$(ls -ldn "$1") || return 1
     echo "$AT" | awk '
@@ -43,6 +39,7 @@ set_attrs_as() {
     SA=$(attrs "$SA_FILE") || return 1
     [ "$SA" = "$SA_WANT" ]
 }
+set_attrs() { set_attrs_as "$1" "$SAVED_ATTR"; }
 space() {
     SPACE_RAW=$(df -k "$1") || { bad "df failed: $1"; return 1; }
     emit "DF_PATH=$1"
@@ -69,97 +66,151 @@ firmware() {
     emit "FIRMWARE=$TRAIN MU=$MU_VALUE"
     [ "$TRAIN" = MHI2_ER_SKG13_P4526 ] && [ "$MU_VALUE" = 1440 ] || { bad 'unsupported firmware/MU'; return 1; }
 }
-# ---- the two targets: S = skin3 images.mcf, N = navigation images.cff ----
-# Loads the constants and the run state of one target into T_* variables.
-use_target() {
-    P=$1
-    case "$P" in
-    S) LABEL=SKIN; T_IMG=$IMG; T_OLD_NAME=v5; T_NEW_NAME=v6
-       T_OLD_SHA=$OLD_SHA; T_OLD_SHA256=$OLD_SHA256; T_OLD_BYTES=$OLD_BYTES
-       T_NEW_SHA=$NEW_SHA; T_NEW_SHA256=$NEW_SHA256; T_NEW_BYTES=$NEW_BYTES
-       T_PAYLOAD=$PAYLOAD; T_SD_BACKUP=$SD_BACKUP; T_SD_ATTR=$SD_ATTR; T_SD_NEW=$SD_NEW_BACKUP
-       T_DEV=$DEV_BACKUP; T_STAGE=$STAGE; T_RSTAGE=$RESTORE_STAGE ;;
-    N) LABEL=NAV; T_IMG=$NAV; T_OLD_NAME=original; T_NEW_NAME=neoui
-       T_OLD_SHA=$NAV_OLD_SHA; T_OLD_SHA256=$NAV_OLD_SHA256; T_OLD_BYTES=$NAV_OLD_BYTES
-       T_NEW_SHA=$NAV_NEW_SHA; T_NEW_SHA256=$NAV_NEW_SHA256; T_NEW_BYTES=$NAV_NEW_BYTES
-       T_PAYLOAD=$NAV_PAYLOAD; T_SD_BACKUP=$NAV_SD_BACKUP; T_SD_ATTR=$NAV_SD_ATTR; T_SD_NEW=$NAV_SD_NEW_BACKUP
-       T_DEV=$NAV_DEV_BACKUP; T_STAGE=$NAV_STAGE; T_RSTAGE=$NAV_RESTORE_STAGE ;;
-    esac
-    for V in STATE ATTR PROBLEM LEFTOVERS CHANGE ATTEMPTED RENAMED DONE; do eval "T_$V=\$${P}_$V"; done
-    if [ "$ACTION" = RESTORE ]; then
-        T_SOURCE=$T_SD_BACKUP; T_SHA=$T_OLD_SHA; T_BYTES=$T_OLD_BYTES
-        T_UNDO=$T_SD_NEW; T_BEFORE_SHA=$T_NEW_SHA; T_BEFORE_BYTES=$T_NEW_BYTES
+# ---- start animation (persist filesystem) ----
+# Reads only. Sets SPLASH_STATE to b2 or v7; anything else fails closed.
+splash_precheck() {
+    verify "$SPLASH_PAYLOAD" "$SPLASH_NEW_SHA" "$SPLASH_NEW_BYTES" || return 1
+    verify "$REF_SPLASH" "$SPLASH_OLD_SHA" "$SPLASH_OLD_BYTES" || return 1
+    for STALE in "$SPLASH_STAGE" "$SPLASH_RESTORE_STAGE" "$SD_SPLASH_BACKUP.partial"; do
+        [ ! -e "$STALE" ] && [ ! -L "$STALE" ] || { bad "interrupted/unknown staging file exists; preserve and review: $STALE"; return 1; }
+    done
+    regular "$SPLASH" || { bad 'splash target missing/linked'; return 1; }
+    echo 'SPLASH_LS_RAW:'; ls -ldn "$PERSIST"; ls -ldn "$PERSIST/var"; ls -ldn "$SPLASH"
+    SPLASH_SHA=$(file_sha1 "$SPLASH") || { bad 'splash hash unavailable'; return 1; }
+    SPLASH_BYTES=$(size "$SPLASH") || return 1
+    SPLASH_ATTR=$(attrs "$SPLASH") || { bad 'unrecognized splash owner/mode'; return 1; }
+    if [ "$SPLASH_SHA" = "$SPLASH_OLD_SHA" ] && [ "$SPLASH_BYTES" = "$SPLASH_OLD_BYTES" ]; then SPLASH_STATE=b2
+    elif [ "$SPLASH_SHA" = "$SPLASH_NEW_SHA" ] && [ "$SPLASH_BYTES" = "$SPLASH_NEW_BYTES" ]; then SPLASH_STATE=v7
+    else bad "unknown splash state: SHA1=$SPLASH_SHA BYTES=$SPLASH_BYTES"; return 1; fi
+    emit "SPLASH_TARGET=$SPLASH STATE=$SPLASH_STATE SHA1=$SPLASH_SHA BYTES=$SPLASH_BYTES ATTR=$SPLASH_ATTR"
+    if [ -e "$SD_SPLASH_BACKUP" ] || [ -L "$SD_SPLASH_BACKUP" ]; then verify "$SD_SPLASH_BACKUP" "$SPLASH_OLD_SHA" "$SPLASH_OLD_BYTES" || return 1; fi
+}
+# Free space and mount facts. Writability is not tested here: that would be a write.
+splash_facts() {
+    read_space "$PERSIST" /mnt/persist /net/mmx/mnt/persist || { bad 'ambiguous persist df'; return 1; }; PERSIST_FREE=$SPACE_FREE
+    REQUIRED_PERSIST=$(( (SPLASH_OLD_BYTES+1023)/1024 + (SPLASH_NEW_BYTES+1023)/1024 + 512 ))
+    emit "PERSIST_FREE_KIB=$PERSIST_FREE PERSIST_REQUIRED_KIB=$REQUIRED_PERSIST"
+    [ "$PERSIST_FREE" -ge "$REQUIRED_PERSIST" ] || { bad 'insufficient persist capacity'; return 1; }
+    MOUNT_TEXT=$(mount) || return 1
+    PERSIST_LINE=$(echo "$MOUNT_TEXT" | awk '$2=="on" && ($3=="/mnt/persist" || $3=="/net/mmx/mnt/persist") {n++;v=$0} END {if(n!=1)exit 1;print v}') || { bad 'persist mount entry missing or ambiguous'; return 1; }
+    emit "PERSIST_MOUNT=$PERSIST_LINE"
+    emit 'PERSIST_WRITABILITY=not_tested; precheck writes nothing on the unit'
+}
+save_splash_backup() {
+    mkdir -p "$V7/backups" || return 1
+    if [ -e "$SD_SPLASH_BACKUP" ]; then
+        verify "$SD_SPLASH_BACKUP" "$SPLASH_OLD_SHA" "$SPLASH_OLD_BYTES" || return 1
     else
-        T_SOURCE=$T_PAYLOAD; T_SHA=$T_NEW_SHA; T_BYTES=$T_NEW_BYTES
-        T_UNDO=$T_DEV; T_BEFORE_SHA=$T_OLD_SHA; T_BEFORE_BYTES=$T_OLD_BYTES
+        cp "$SPLASH" "$SD_SPLASH_BACKUP.partial" && verify "$SD_SPLASH_BACKUP.partial" "$SPLASH_OLD_SHA" "$SPLASH_OLD_BYTES" || { discard "$SD_SPLASH_BACKUP.partial"; bad 'SD splash backup copy failed'; return 1; }
+        mv "$SD_SPLASH_BACKUP.partial" "$SD_SPLASH_BACKUP" && sync || return 1
+        verify "$SD_SPLASH_BACKUP" "$SPLASH_OLD_SHA" "$SPLASH_OLD_BYTES" || return 1
+    fi
+    if [ -e "$SD_SPLASH_ATTR" ] || [ -L "$SD_SPLASH_ATTR" ]; then
+        regular "$SD_SPLASH_ATTR" || return 1
+        SAVED=$(cat "$SD_SPLASH_ATTR") || return 1
+        [ "$SAVED" = "$SPLASH_ATTR" ] || { bad 'existing SD splash attribute backup differs'; return 1; }
+    else
+        echo "$SPLASH_ATTR" > "$SD_SPLASH_ATTR" || return 1
+        sync || return 1
+        [ "$(cat "$SD_SPLASH_ATTR")" = "$SPLASH_ATTR" ] || return 1
+    fi
+    checkpoint "SPLASH_SD_BACKUP_VERIFIED=$SD_SPLASH_BACKUP SHA1=$SPLASH_OLD_SHA" || return 1
+}
+# Chooses what gets written and what a rollback would put back.
+splash_prepare() {
+    verify "$SD_SPLASH_BACKUP" "$SPLASH_OLD_SHA" "$SPLASH_OLD_BYTES" || { bad 'B2 splash SD backup missing/invalid'; return 1; }
+    regular "$SD_SPLASH_ATTR" || { bad 'splash attribute backup missing'; return 1; }
+    SAVED=$(cat "$SD_SPLASH_ATTR") || return 1
+    [ "$SAVED" = "$SPLASH_ATTR" ] || { bad 'current splash owner/mode differs from saved predecessor'; return 1; }
+    SP_BEFORE_SHA=$SPLASH_SHA; SP_BEFORE_BYTES=$SPLASH_BYTES
+    if [ "$ACTION" = INSTALL ]; then
+        SP_SOURCE=$SPLASH_PAYLOAD; SP_EXPECT_SHA=$SPLASH_NEW_SHA; SP_EXPECT_BYTES=$SPLASH_NEW_BYTES
+        SP_UNDO=$SD_SPLASH_BACKUP
+    else
+        SP_SOURCE=$SD_SPLASH_BACKUP; SP_EXPECT_SHA=$SPLASH_OLD_SHA; SP_EXPECT_BYTES=$SPLASH_OLD_BYTES
+        SP_UNDO=$SPLASH_PAYLOAD
+    fi
+    verify "$SPLASH" "$SP_BEFORE_SHA" "$SP_BEFORE_BYTES"
+}
+# Stages next to the target. persist is remounted only if the copy reports a read-only filesystem.
+splash_stage() {
+    PHASE=SPLASH_STAGING
+    checkpoint 'SPLASH_STAGING_BEGIN' || return 1
+    SP_ERROR_FILE="$V7/backups/persist_stage_error.txt"
+    SP_STAGE_OWNED=1
+    if cp "$SP_SOURCE" "$SPLASH_STAGE" 2>"$SP_ERROR_FILE"; then
+        emit 'PERSIST_STATE=writable_without_remount'
+    else
+        SP_ERROR=$(cat "$SP_ERROR_FILE")
+        emit "PERSIST_WRITE_ERROR=$SP_ERROR"
+        case "$SP_ERROR" in *'Read-only file system'*) ;; *) return 1 ;; esac
+        emit 'PERSIST_STATE=read_only; remounting persist writable until the end of this run'
+        PERSIST_RW=1
+        mount -uw "$PERSIST" || return 1
+        cp "$SP_SOURCE" "$SPLASH_STAGE" || return 1
+    fi
+    set_attrs_as "$SPLASH_STAGE" "$SPLASH_ATTR" && verify "$SPLASH_STAGE" "$SP_EXPECT_SHA" "$SP_EXPECT_BYTES" && sync
+}
+splash_commit() {
+    PHASE=SPLASH_VERIFY
+    verify "$SPLASH" "$SP_BEFORE_SHA" "$SP_BEFORE_BYTES" || { write_failed 'splash target changed before rename'; return 1; }
+    NOW_ATTR=$(attrs "$SPLASH") || { write_failed 'cannot inspect splash attributes'; return 1; }
+    [ "$NOW_ATTR" = "$SPLASH_ATTR" ] || { write_failed 'splash attributes changed'; return 1; }
+    checkpoint 'SPLASH_RENAME_BEGIN' || { write_failed 'log/sync failed before splash rename'; return 1; }
+    PHASE=SPLASH_REPLACING; SP_REPLACE_ATTEMPTED=1
+    if mv "$SPLASH_STAGE" "$SPLASH"; then SP_RENAMED=1; else write_failed 'splash rename failed'; return 1; fi
+    sync || { write_failed 'splash sync failed'; return 1; }
+    PHASE=SPLASH_FINAL_VERIFY
+    verify "$SPLASH" "$SP_EXPECT_SHA" "$SP_EXPECT_BYTES" || { write_failed 'splash identity mismatch after replacement'; return 1; }
+    FINAL_ATTR=$(attrs "$SPLASH") || { write_failed 'splash attributes unreadable after replacement'; return 1; }
+    [ "$FINAL_ATTR" = "$SPLASH_ATTR" ] || { write_failed 'splash attributes mismatch after replacement'; return 1; }
+    SP_REPLACED=1; SP_REPLACE_ATTEMPTED=0
+    emit "SPLASH_REPLACED_VERIFIED=$SP_EXPECT_SHA"
+}
+splash_rollback() {
+    emit "SPLASH_ROLLBACK_BEGIN=exact_predecessor_SHA1_$SP_BEFORE_SHA"
+    verify "$SP_UNDO" "$SP_BEFORE_SHA" "$SP_BEFORE_BYTES" || { emit 'CRITICAL=SPLASH_ROLLBACK_SOURCE_INVALID'; return 1; }
+    [ ! -e "$SPLASH_RESTORE_STAGE" ] && [ ! -L "$SPLASH_RESTORE_STAGE" ] || { emit 'CRITICAL=SPLASH_ROLLBACK_STAGE_ALREADY_EXISTS'; return 1; }
+    cp "$SP_UNDO" "$SPLASH_RESTORE_STAGE" && set_attrs_as "$SPLASH_RESTORE_STAGE" "$SPLASH_ATTR" && verify "$SPLASH_RESTORE_STAGE" "$SP_BEFORE_SHA" "$SP_BEFORE_BYTES" || { emit 'CRITICAL=SPLASH_ROLLBACK_STAGE_FAILED'; return 1; }
+    sync && mv "$SPLASH_RESTORE_STAGE" "$SPLASH" || { emit 'CRITICAL=SPLASH_ROLLBACK_RENAME_OR_SYNC_FAILED'; return 1; }
+    sync || emit 'WARNING=sync failed after splash rollback rename; durability unconfirmed, do not reboot yet'
+    verify "$SPLASH" "$SP_BEFORE_SHA" "$SP_BEFORE_BYTES" || { emit 'CRITICAL=SPLASH_ROLLBACK_FINAL_HASH_FAILED'; return 1; }
+    RA=$(attrs "$SPLASH") || return 1
+    [ "$RA" = "$SPLASH_ATTR" ] || { emit 'CRITICAL=SPLASH_ROLLBACK_ATTRIBUTES_FAILED'; return 1; }
+    SP_REPLACE_ATTEMPTED=0
+    checkpoint "SPLASH_ROLLBACK_VERIFIED=$SP_BEFORE_SHA" || emit 'LOG_WARNING=sync failed after verified splash rollback'
+    return 0
+}
+# After a failure: leave the splash as it was before this run, or say that it could not be.
+splash_cleanup() {
+    [ "$SPLASH_CHANGE" = 1 ] || return 0
+    if [ "$SP_REPLACE_ATTEMPTED" = 1 ]; then
+        if [ "$SP_RENAMED" = 0 ] && verify "$SPLASH" "$SP_BEFORE_SHA" "$SP_BEFORE_BYTES"; then emit 'SPLASH_RESULT=predecessor_bytes_still_present'; discard "$SPLASH_STAGE"
+        else splash_rollback || emit 'CRITICAL=SPLASH_ROLLBACK_FAILED; do not reboot or switch off; keep the SD card'; fi
+    elif [ "$SP_REPLACED" = 1 ]; then emit 'SPLASH_RESULT=new_bytes_verified_in_place'
+    else
+        emit 'SPLASH_RESULT=target_not_replaced'
+        if [ "$SP_STAGE_OWNED" = 1 ] && verify "$SPLASH" "$SP_BEFORE_SHA" "$SP_BEFORE_BYTES"; then discard "$SPLASH_STAGE"; fi
     fi
 }
-mark() { eval "${P}_$1=\$2"; eval "T_$1=\$2"; }
-# A problem with one target stops everything, except in RESTORE, where it excludes
-# only that target and is reported, so the other one can still be restored.
-problem() {
-    if [ "$ACTION" = RESTORE ]; then emit "TARGET_BLOCKED=$LABEL reason=$*"; mark PROBLEM "$*"; return 0; fi
-    bad "$LABEL: $*"
+persist_ro() {
+    [ "$PERSIST_RW" = 1 ] || return 0
+    if mount -ur "$PERSIST"; then PERSIST_RW=0; emit 'PERSIST_REMOUNT_RO_COMMAND=OK'; return 0; fi
+    emit 'CRITICAL=PERSIST_REMOUNT_RO_FAILED; do not reboot; preserve session log'
+    return 1
 }
-kib() { echo $(( ($1+1023)/1024 )); }
-inspect_target() {
-    mark STATE unreadable
-    regular "$T_IMG" || { problem 'target missing or linked'; return $?; }
-    echo "${LABEL}_LS_RAW:"; ls -ldn "$T_IMG"
-    CUR_SHA=$(file_sha1 "$T_IMG") || { problem 'current hash unavailable'; return $?; }
-    CUR_BYTES=$(size "$T_IMG") || { problem 'current size unavailable'; return $?; }
-    CUR_ATTR=$(attrs "$T_IMG") || { problem 'unrecognized numeric owner/mode'; return $?; }
-    mark ATTR "$CUR_ATTR"
-    if [ "$CUR_SHA" = "$T_OLD_SHA" ] && [ "$CUR_BYTES" = "$T_OLD_BYTES" ]; then mark STATE old; NAME=$T_OLD_NAME
-    elif [ "$CUR_SHA" = "$T_NEW_SHA" ] && [ "$CUR_BYTES" = "$T_NEW_BYTES" ]; then mark STATE new; NAME=$T_NEW_NAME
-    else mark STATE unknown; NAME=UNKNOWN; fi
-    emit "${LABEL}_TARGET=$T_IMG STATE=$NAME SHA1=$CUR_SHA BYTES=$CUR_BYTES ATTR=$CUR_ATTR"
-    [ "$T_STATE" != unknown ] || { problem "unrecognised file SHA1=$CUR_SHA BYTES=$CUR_BYTES"; return $?; }
-    for F in "$T_STAGE" "$T_RSTAGE" "$T_SD_BACKUP.partial" "$T_SD_NEW.partial"; do
-        present "$F" || continue
-        if [ "$ACTION" = RESTORE ]; then emit "LEFTOVER_FOUND=$F"; mark LEFTOVERS 1
-        else problem "leftover file of an interrupted run; preserve logs, then RESTORE_V5 clears it: $F"; return 1; fi
-    done
-    if [ "$ACTION" = RESTORE ] && present "$T_DEV.partial"; then emit "LEFTOVER_FOUND=$T_DEV.partial"; mark LEFTOVERS 1; fi
-    # A RESTORE does not read the backup on the unit, and needs the SD backups only for a changed file.
-    if present "$T_DEV" && ! matches "$T_DEV" "$T_OLD_SHA" "$T_OLD_BYTES"; then
-        if [ "$ACTION" = RESTORE ]; then emit "WARNING=backup on the unit is invalid and is not used by restore: $T_DEV"
-        else problem "existing backup on the unit is invalid: $T_DEV"; return 1; fi
+# What is on the unit now, read back after any write attempt.
+report_state() {
+    STATE_SKIN=UNKNOWN; STATE_SPLASH=UNKNOWN
+    if NOW_SHA=$(file_sha1 "$IMG"); then
+        [ "$NOW_SHA" = "$OLD_SHA" ] && STATE_SKIN=v6
+        [ "$NOW_SHA" = "$NEW_SHA" ] && STATE_SKIN=v7
     fi
-    if [ "$ACTION" != RESTORE ] || [ "$T_STATE" = new ]; then
-        if present "$T_SD_BACKUP"; then
-            matches "$T_SD_BACKUP" "$T_OLD_SHA" "$T_OLD_BYTES" || { problem "existing SD backup is invalid: $T_SD_BACKUP"; return $?; }
-        fi
-        if present "$T_SD_NEW"; then
-            matches "$T_SD_NEW" "$T_NEW_SHA" "$T_NEW_BYTES" || { problem "existing SD backup is invalid: $T_SD_NEW"; return $?; }
-        fi
+    if NOW_SHA=$(file_sha1 "$SPLASH"); then
+        [ "$NOW_SHA" = "$SPLASH_OLD_SHA" ] && STATE_SPLASH=b2
+        [ "$NOW_SHA" = "$SPLASH_NEW_SHA" ] && STATE_SPLASH=v7
     fi
-    if [ "$ACTION" = RESTORE ] && [ "$T_STATE" = new ]; then
-        matches "$T_SD_BACKUP" "$T_OLD_SHA" "$T_OLD_BYTES" || { problem "live SD backup of the original is missing or invalid: $T_SD_BACKUP"; return $?; }
-        regular "$T_SD_ATTR" && [ "$(cat "$T_SD_ATTR")" = "$T_ATTR" ] || { problem 'saved owner/mode is missing or differs from the current file'; return $?; }
-    fi
-    if command -v sha256sum >/dev/null 2>&1; then
-        CURRENT256=$(sha256sum "$T_IMG") || { problem 'optional SHA256 failed'; return $?; }
-        echo "$CURRENT256"
-        EXPECT256=$T_OLD_SHA256; [ "$T_STATE" = new ] && EXPECT256=$T_NEW_SHA256
-        GOT256=$(echo "$CURRENT256" | awk 'NR==1{v=$1}END{if(NR!=1||length(v)!=64)exit 1;print v}') || { problem 'optional SHA256 unreadable'; return $?; }
-        [ "$GOT256" = "$EXPECT256" ] || { problem 'optional SHA256 mismatch'; return $?; }
-    else emit "${LABEL}_CURRENT_SHA256=UNKNOWN"; fi
-}
-# Decides what a RESTORE can touch and says what it cannot.
-plan_restore() {
-    ANY=0; SKIPPED=
-    for P in S N; do
-        use_target "$P"
-        if [ -n "$T_PROBLEM" ]; then
-            if [ "$T_STATE" = old ]; then emit "${LABEL}_RESTORE=not_needed (already $T_OLD_NAME)"
-            else SKIPPED="$SKIPPED $LABEL"; emit "RESTORE_SKIPPED=$LABEL left untouched; $T_PROBLEM"; fi
-        elif [ "$T_STATE" = new ]; then mark CHANGE 1; ANY=1; emit "${LABEL}_RESTORE=planned"
-        else emit "${LABEL}_RESTORE=not_needed (already $T_OLD_NAME)"; fi
-        # Leftovers are cleared only beside a file that was positively identified.
-        if [ "$T_LEFTOVERS" = 1 ] && { [ "$T_STATE" = old ] || [ "$T_STATE" = new ]; }; then ANY=1; else mark LEFTOVERS 0; fi
-    done
-    [ "$ANY" = 1 ] || { bad "nothing to restore${SKIPPED:+; not restorable:$SKIPPED}"; return 1; }
+    emit "FINAL_STATE SKIN=$STATE_SKIN SPLASH=$STATE_SPLASH"
 }
 precheck() {
     checkpoint "PRECHECK_BEGIN MODE=$ACTION" || return 1
@@ -172,161 +223,94 @@ precheck() {
     [ -x "$SHA" ] || { bad 'SHA1 utility missing'; return 1; }
     firmware || return 1
     verify "$PAYLOAD" "$NEW_SHA" "$NEW_BYTES" || return 1
-    verify "$NAV_PAYLOAD" "$NAV_NEW_SHA" "$NAV_NEW_BYTES" || return 1
-    verify "$REF_V5" "$OLD_SHA" "$OLD_BYTES" || return 1
-    verify "$REF_NAV" "$NAV_OLD_SHA" "$NAV_OLD_BYTES" || return 1
+    verify "$REF_V6" "$OLD_SHA" "$OLD_BYTES" || return 1
+    verify "$REF_V5" "$V5_SHA" "$V5_BYTES" || return 1
     verify "$REF_V4" "$V4_SHA" "$V4_BYTES" || return 1
     verify "$REF_V3" "$V3_SHA" "$V3_BYTES" || return 1
     verify "$REF_MIB" "$MIB_SHA" "$MIB_BYTES" || return 1
-    emit 'PACKAGE_FILES_VERIFIED'
-    use_target S
+    regular "$IMG" || { bad 'target missing/linked'; return 1; }
+    CURRENT_SHA=$(file_sha1 "$IMG") || { bad 'current target hash unavailable'; return 1; }
+    CURRENT_BYTES=$(size "$IMG") || return 1
+    echo 'TARGET_LS_RAW:'; ls -ldn "$IMG"
+    CURRENT_ATTR=$(attrs "$IMG") || { bad 'unrecognized numeric owner/mode; reject special permission bits'; return 1; }
+    emit "TARGET=$IMG SHA1=$CURRENT_SHA BYTES=$CURRENT_BYTES ATTR=$CURRENT_ATTR"
+    if [ "$CURRENT_SHA" = "$OLD_SHA" ] && [ "$CURRENT_BYTES" = "$OLD_BYTES" ]; then SKIN_STATE=v6
+    elif [ "$CURRENT_SHA" = "$NEW_SHA" ] && [ "$CURRENT_BYTES" = "$NEW_BYTES" ]; then SKIN_STATE=v7
+    else SKIN_STATE=unknown; fi
+    if [ "$ACTION" = INSTALL ] && [ "$SKIN_STATE" != v6 ]; then bad 'INSTALL requires exact v6 predecessor'; return 1; fi
+    [ "$SKIN_STATE" != unknown ] || { bad 'unknown installed state'; return 1; }
+    splash_precheck || return 1
+    if [ "$ACTION" = INSTALL ] && [ "$SPLASH_STATE" != b2 ]; then bad 'INSTALL requires the B2 start animation'; return 1; fi
+    if [ "$ACTION" = RESTORE ] && [ "$SKIN_STATE" = v6 ] && [ "$SPLASH_STATE" = b2 ]; then
+        bad 'RESTORE requires exact current v7 payload or the v7 start animation; nothing to restore'; return 1
+    fi
+    for STALE in "$STAGE" "$RESTORE_STAGE" "$SD_BACKUP.partial" "$SD_V7_BACKUP.partial"; do
+        [ ! -e "$STALE" ] && [ ! -L "$STALE" ] || { bad "interrupted/unknown staging file exists; preserve and review: $STALE"; return 1; }
+    done
+    if [ -e "$DEV_BACKUP" ] || [ -L "$DEV_BACKUP" ]; then verify "$DEV_BACKUP" "$OLD_SHA" "$OLD_BYTES" || return 1; fi
+    if [ -e "$SD_BACKUP" ] || [ -L "$SD_BACKUP" ]; then verify "$SD_BACKUP" "$OLD_SHA" "$OLD_BYTES" || return 1; fi
+    if [ -e "$SD_V7_BACKUP" ] || [ -L "$SD_V7_BACKUP" ]; then verify "$SD_V7_BACKUP" "$NEW_SHA" "$NEW_BYTES" || return 1; fi
     for SPEC in "images.res:$IMAGES_RES_SHA" "viewhandler.zip:$VIEW_SHA" "ambienceColorMap.res:$AMBIENCE_SHA" "info.txt:$INFO_SHA"; do
         NAME=${SPEC%%:*}; EXPECTED=${SPEC#*:}; F="$SKIN/$NAME"
-        regular "$F" || { problem "metadata absent/linked: $NAME" || return 1; continue; }
-        MH=$(file_sha1 "$F") || { problem "metadata hash unavailable: $NAME" || return 1; continue; }
+        regular "$F" || { bad "metadata absent/linked: $NAME"; return 1; }
+        MH=$(file_sha1 "$F") || return 1
         emit "METADATA_$NAME=$MH"
-        [ "$MH" = "$EXPECTED" ] || { problem "metadata hash mismatch: $NAME" || return 1; }
+        [ "$MH" = "$EXPECTED" ] || { bad "metadata hash mismatch: $NAME"; return 1; }
     done
-    echo 'SKIN_INFO_RAW_BEGIN'; cat "$SKIN/info.txt"; echo; echo 'SKIN_INFO_RAW_END'
-    # Read only. The navigation file was built against exactly this configuration.
-    CONFIG_SHA=$(file_sha1 "$NAV_CONFIG") || CONFIG_SHA=UNKNOWN
-    emit "NAV_CONFIG=$NAV_CONFIG SHA1=$CONFIG_SHA"
-    if [ "$CONFIG_SHA" != "$NAV_CONFIG_SHA" ]; then
-        if [ "$ACTION" = RESTORE ]; then emit 'WARNING=navigation resourceConfig.xml differs; the original image file is still restorable'
-        else bad 'navigation resourceConfig.xml differs from the one the images were built for'; return 1; fi
-    fi
-    for P in S N; do
-        use_target "$P"
-        inspect_target || return 1
-    done
-    emit "CURRENT_STATE SKIN=$(state_of S) NAV=$(state_of N)"
-    if [ "$ACTION" = INSTALL ]; then
-        [ "$S_STATE" = old ] && [ "$N_STATE" = old ] || { bad 'INSTALL requires the exact v5 skin and the original navigation file; after a partial run use RESTORE_V5 first'; return 1; }
-        S_CHANGE=1; N_CHANGE=1
-    elif [ "$ACTION" = RESTORE ]; then plan_restore || return 1
-    fi
+    echo 'SKIN_INFO_RAW_BEGIN'; cat "$SKIN/info.txt" || return 1; echo; echo 'SKIN_INFO_RAW_END'
     emit "SELECTED_SKIN=UNKNOWN RELEASE_SKIN3_OBSERVATION_CONFIRMED=$SKIN3_CONFIRMED"
     emit 'UTC=UNKNOWN_IF_NO_DATE; freshness is enforced by this same-invocation precheck'
     emit 'DEVICE_HASH_GATE=SHA1_PLUS_EXACT_SIZE; PC package uses SHA1 and SHA256'
-    REQUIRED_APP=102400; REQUIRED_SD=8192
-    for P in S N; do
-        use_target "$P"
-        [ "$ACTION" = RESTORE ] && [ "$T_CHANGE" != 1 ] && continue
-        MAX_BYTES=$T_OLD_BYTES; [ "$T_NEW_BYTES" -gt "$MAX_BYTES" ] && MAX_BYTES=$T_NEW_BYTES
-        # Install: backup, staged copy, rollback copy. Restore: staged copy, rollback copy.
-        if [ "$ACTION" = RESTORE ]; then NEED=$(( $(kib $T_OLD_BYTES) + $(kib $MAX_BYTES) ))
-        else NEED=$(( $(kib $T_OLD_BYTES) + $(kib $T_NEW_BYTES) + $(kib $MAX_BYTES) )); fi
-        REQUIRED_APP=$(( REQUIRED_APP + NEED ))
-        REQUIRED_SD=$(( REQUIRED_SD + $(kib $MAX_BYTES) ))
-    done
+    if command -v sha256sum >/dev/null 2>&1; then
+        CURRENT256=$(sha256sum "$IMG") || return 1
+        echo "$CURRENT256"
+        EXPECT256=$OLD_SHA256; [ "$CURRENT_SHA" = "$NEW_SHA" ] && EXPECT256=$NEW_SHA256
+        GOT256=$(echo "$CURRENT256" | awk 'NR==1{v=$1}END{if(NR!=1||length(v)!=64)exit 1;print v}') || return 1
+        [ "$GOT256" = "$EXPECT256" ] || { bad 'optional SHA256 mismatch'; return 1; }
+    else emit 'CURRENT_SHA256=UNKNOWN'; fi
     read_space "$APP" /mnt/app /net/mmx/mnt/app || { bad 'ambiguous app df'; return 1; }; APP_FREE=$SPACE_FREE
     read_space "$SD" /fs/sda0 /net/mmx/fs/sda0 || { bad 'ambiguous SD df'; return 1; }; SD_FREE=$SPACE_FREE
+    MAX_BYTES=$OLD_BYTES; [ "$NEW_BYTES" -gt "$MAX_BYTES" ] && MAX_BYTES=$NEW_BYTES
+    REQUIRED_APP=$(( (OLD_BYTES+1023)/1024 + (NEW_BYTES+1023)/1024 + (MAX_BYTES+1023)/1024 + 102400 ))
+    REQUIRED_SD=$(( (MAX_BYTES+1023)/1024 + 8192 ))
     emit "APP_FREE_KIB=$APP_FREE APP_REQUIRED_KIB=$REQUIRED_APP SD_FREE_KIB=$SD_FREE SD_REQUIRED_KIB=$REQUIRED_SD"
     [ "$APP_FREE" -ge "$REQUIRED_APP" ] && [ "$SD_FREE" -ge "$REQUIRED_SD" ] || { bad 'insufficient capacity'; return 1; }
     echo 'MOUNTS_RAW_BEGIN'; mount || return 1; echo 'MOUNTS_RAW_END'
-    for P in S N; do
-        use_target "$P"
-        [ -z "$T_PROBLEM" ] || continue
-        CUR_SHA=$T_OLD_SHA; CUR_BYTES=$T_OLD_BYTES
-        [ "$T_STATE" = new ] && { CUR_SHA=$T_NEW_SHA; CUR_BYTES=$T_NEW_BYTES; }
-        verify "$T_IMG" "$CUR_SHA" "$CUR_BYTES" || return 1
-        LAST_ATTR=$(attrs "$T_IMG") || return 1
-        [ "$LAST_ATTR" = "$T_ATTR" ] || { bad "$LABEL attributes changed during precheck"; return 1; }
-    done
+    splash_facts || return 1
+    verify "$IMG" "$CURRENT_SHA" "$CURRENT_BYTES" || return 1
+    LAST_ATTR=$(attrs "$IMG") || return 1
+    [ "$LAST_ATTR" = "$CURRENT_ATTR" ] || { bad 'target attributes changed during precheck'; return 1; }
+    if [ "$SPLASH_STATE" = b2 ]; then save_splash_backup || return 1
+    else emit 'SPLASH_SD_BACKUP=not_made; the unit no longer holds the B2 file'; fi
+    verify "$SPLASH" "$SPLASH_SHA" "$SPLASH_BYTES" || return 1
     checkpoint 'PRECHECK_OK APPLICATION_WRITES=0' || return 1
 }
-# Name of the file a target held during the precheck.
-state_of() {
-    case "$1" in S) OLD_NAME=v5; NEW_NAME=v6; CODE=$S_STATE ;; N) OLD_NAME=original; NEW_NAME=neoui; CODE=$N_STATE ;; esac
-    case "$CODE" in old) echo "$OLD_NAME" ;; new) echo "$NEW_NAME" ;; *) echo UNKNOWN ;; esac
-}
-# copy_to_sd DESTINATION SHA BYTES: verified copy of the current target.
-copy_to_sd() {
-    if present "$1"; then verify "$1" "$2" "$3"; return $?; fi
-    checkpoint "${LABEL}_SD_BACKUP_BEGIN=$1" || return 1
-    cp "$T_IMG" "$1.partial" && verify "$1.partial" "$2" "$3" || { discard "$1.partial"; bad "$LABEL SD backup copy failed"; return 1; }
-    mv "$1.partial" "$1" && sync || return 1
-    verify "$1" "$2" "$3"
-}
-# Everything a target needs that is not an application write.
-prepare_target() {
-    mkdir -p "$V6/backups" || return 1
-    if [ "$ACTION" = INSTALL ]; then
-        copy_to_sd "$T_SD_BACKUP" "$T_OLD_SHA" "$T_OLD_BYTES" || return 1
-        if present "$T_SD_ATTR"; then
-            regular "$T_SD_ATTR" || return 1
-            SAVED=$(cat "$T_SD_ATTR") || return 1
-            [ "$SAVED" = "$T_ATTR" ] || { bad "$LABEL existing SD attribute backup differs"; return 1; }
-        else
-            echo "$T_ATTR" > "$T_SD_ATTR" || return 1
-            sync || return 1
-        fi
+save_sd_backup() {
+    mkdir -p "$V7/backups" || return 1
+    if [ -e "$SD_BACKUP" ] || [ -L "$SD_BACKUP" ]; then
+        verify "$SD_BACKUP" "$OLD_SHA" "$OLD_BYTES" || return 1
     else
-        verify "$T_SD_BACKUP" "$T_OLD_SHA" "$T_OLD_BYTES" || return 1
-        # A leftover partial copy would be overwritten here; it is ours and the target is verified.
-        copy_to_sd "$T_SD_NEW" "$T_NEW_SHA" "$T_NEW_BYTES" || return 1
+        checkpoint 'SD_LIVE_V6_BACKUP_BEGIN' || return 1
+        cp "$IMG" "$SD_BACKUP.partial" && verify "$SD_BACKUP.partial" "$OLD_SHA" "$OLD_BYTES" || { discard "$SD_BACKUP.partial"; bad 'SD backup copy failed'; return 1; }
+        mv "$SD_BACKUP.partial" "$SD_BACKUP" && sync || return 1
+        verify "$SD_BACKUP" "$OLD_SHA" "$OLD_BYTES" || return 1
     fi
-    regular "$T_SD_ATTR" || { bad "$LABEL attribute backup missing"; return 1; }
-    SAVED=$(cat "$T_SD_ATTR") || return 1
-    echo "$SAVED" | awk 'NF==3 && $1~/^[0-7][0-7][0-7]$/ && $2~/^[0-9]+$/ && $3~/^[0-9]+$/ {ok=1} END{if(NR!=1||!ok)exit 1}' || { bad "$LABEL saved attributes invalid"; return 1; }
-    [ "$SAVED" = "$T_ATTR" ] || { bad "$LABEL current owner/mode differs from saved predecessor"; return 1; }
-    verify "$T_IMG" "$T_BEFORE_SHA" "$T_BEFORE_BYTES" || return 1
-    checkpoint "${LABEL}_SD_BACKUP_VERIFIED=$T_SD_BACKUP SHA1=$T_OLD_SHA"
+    if [ -e "$SD_ATTR" ] || [ -L "$SD_ATTR" ]; then
+        regular "$SD_ATTR" || return 1
+        SAVED=$(cat "$SD_ATTR") || return 1
+        [ "$SAVED" = "$CURRENT_ATTR" ] || { bad 'existing SD attribute backup differs'; return 1; }
+    else
+        echo "$CURRENT_ATTR" > "$SD_ATTR" || return 1
+        sync || return 1
+        [ "$(cat "$SD_ATTR")" = "$CURRENT_ATTR" ] || return 1
+    fi
+    checkpoint 'SD_LIVE_V6_BACKUP_VERIFIED' || return 1
 }
-# Removes our own temporary files left by an interrupted run.
-clear_leftovers() {
-    for F in "$T_STAGE" "$T_RSTAGE" "$T_DEV.partial" "$T_SD_BACKUP.partial" "$T_SD_NEW.partial"; do
-        present "$F" || continue
-        LEFT_SHA=$(file_sha1 "$F") || LEFT_SHA=UNKNOWN
-        emit "LEFTOVER=$F SHA1=$LEFT_SHA"
-        rm "$F" || { bad "cannot remove leftover $F"; return 1; }
-        emit "LEFTOVER_REMOVED=$F"
-    done
-}
-device_backup() {
-    if present "$T_DEV"; then verify "$T_DEV" "$T_OLD_SHA" "$T_OLD_BYTES"; return $?; fi
-    cp "$T_IMG" "$T_DEV.partial" && set_attrs_as "$T_DEV.partial" "$T_ATTR" && verify "$T_DEV.partial" "$T_OLD_SHA" "$T_OLD_BYTES" && sync && mv "$T_DEV.partial" "$T_DEV" && sync || return 1
-    checkpoint "${LABEL}_DEVICE_BACKUP_VERIFIED=$T_DEV"
-}
-stage_target() {
-    checkpoint "${LABEL}_STAGING_BEGIN" || return 1
-    cp "$T_SOURCE" "$T_STAGE" && set_attrs_as "$T_STAGE" "$T_ATTR" && verify "$T_STAGE" "$T_SHA" "$T_BYTES" && sync
-}
-commit_target() {
-    verify "$T_IMG" "$T_BEFORE_SHA" "$T_BEFORE_BYTES" || { write_failed "$LABEL target changed before rename"; return 1; }
-    NOW_ATTR=$(attrs "$T_IMG") || { write_failed "$LABEL cannot inspect predecessor attributes"; return 1; }
-    [ "$NOW_ATTR" = "$T_ATTR" ] || { write_failed "$LABEL predecessor attributes changed"; return 1; }
-    verify "$T_STAGE" "$T_SHA" "$T_BYTES" || { write_failed "$LABEL staged file changed before rename"; return 1; }
-    checkpoint "${LABEL}_RENAME_BEGIN" || { write_failed "$LABEL log/sync failed before rename"; return 1; }
-    mark ATTEMPTED 1
-    if mv "$T_STAGE" "$T_IMG"; then mark RENAMED 1; else write_failed "$LABEL rename failed"; return 1; fi
-    sync || { write_failed "$LABEL sync failed after rename"; return 1; }
-    verify "$T_IMG" "$T_SHA" "$T_BYTES" || { write_failed "$LABEL identity mismatch after replacement"; return 1; }
-    FINAL_ATTR=$(attrs "$T_IMG") || { write_failed "$LABEL attributes unreadable after replacement"; return 1; }
-    [ "$FINAL_ATTR" = "$T_ATTR" ] || { write_failed "$LABEL attributes mismatch after replacement"; return 1; }
-    mark DONE 1; mark ATTEMPTED 0
-    checkpoint "${LABEL}_REPLACED_VERIFIED=$T_SHA" || { write_failed "$LABEL log/sync failed after replacement"; return 1; }
-}
-rollback_target() {
-    emit "${LABEL}_ROLLBACK_BEGIN=exact_predecessor_SHA1_$T_BEFORE_SHA"
-    verify "$T_UNDO" "$T_BEFORE_SHA" "$T_BEFORE_BYTES" || { emit "CRITICAL=${LABEL}_ROLLBACK_BACKUP_INVALID"; return 1; }
-    ! present "$T_RSTAGE" || { emit "CRITICAL=${LABEL}_ROLLBACK_STAGE_ALREADY_EXISTS"; return 1; }
-    cp "$T_UNDO" "$T_RSTAGE" && set_attrs_as "$T_RSTAGE" "$T_ATTR" && verify "$T_RSTAGE" "$T_BEFORE_SHA" "$T_BEFORE_BYTES" || { emit "CRITICAL=${LABEL}_ROLLBACK_STAGE_FAILED"; return 1; }
-    sync && mv "$T_RSTAGE" "$T_IMG" || { emit "CRITICAL=${LABEL}_ROLLBACK_RENAME_OR_SYNC_FAILED"; return 1; }
-    # The predecessor is in place; a failed sync is reported but does not undo that.
-    sync || emit "WARNING=sync failed after $LABEL rollback rename; durability unconfirmed, do not reboot yet"
-    verify "$T_IMG" "$T_BEFORE_SHA" "$T_BEFORE_BYTES" || { emit "CRITICAL=${LABEL}_ROLLBACK_FINAL_HASH_FAILED"; return 1; }
-    RA=$(attrs "$T_IMG") || return 1
-    [ "$RA" = "$T_ATTR" ] || { emit "CRITICAL=${LABEL}_ROLLBACK_ATTRIBUTES_FAILED"; return 1; }
-    mark ATTEMPTED 0; mark DONE 0
-    checkpoint "${LABEL}_ROLLBACK_VERIFIED=$T_BEFORE_SHA" || emit 'LOG_WARNING=sync failed after verified rollback'
-    return 0
-}
-rollback_or_report() { rollback_target || emit "CRITICAL=${LABEL}_ROLLBACK_FAILED; do not reboot or switch off; keep the SD card"; }
-# Removes only a temporary file that this run itself created; precheck refused any pre-existing one.
-discard() {
-    present "$1" || return 0
-    if rm "$1"; then emit "DISCARDED_INCOMPLETE=$1"; else emit "WARNING=cannot remove $1; later runs will stop until reviewed"; fi
+load_saved_attrs() {
+    regular "$SD_ATTR" || { bad 'live v6 attribute backup missing'; return 1; }
+    SAVED_ATTR=$(cat "$SD_ATTR") || return 1
+    echo "$SAVED_ATTR" | awk 'NF==3 && $1~/^[0-7][0-7][0-7]$/ && $2~/^[0-9]+$/ && $3~/^[0-9]+$/ {ok=1} END{if(NR!=1||!ok)exit 1}' || return 1
+    set -- $SAVED_ATTR; SAVED_MODE=$1; SAVED_UID=$2; SAVED_GID=$3
 }
 finish_ro() {
     [ "$RW_ATTEMPTED" = 1 ] || return 0
@@ -334,46 +318,46 @@ finish_ro() {
     emit 'CRITICAL=APP_REMOUNT_RO_FAILED; do not reboot; preserve session log'
     return 1
 }
-# What is on the unit now, read back after any write attempt.
-report_state() {
-    NOW_S=UNKNOWN; NOW_N=UNKNOWN
-    if NOW_SHA=$(file_sha1 "$IMG"); then
-        [ "$NOW_SHA" = "$OLD_SHA" ] && NOW_S=v5
-        [ "$NOW_SHA" = "$NEW_SHA" ] && NOW_S=v6
-    fi
-    if NOW_SHA=$(file_sha1 "$NAV"); then
-        [ "$NOW_SHA" = "$NAV_OLD_SHA" ] && NOW_N=original
-        [ "$NOW_SHA" = "$NAV_NEW_SHA" ] && NOW_N=neoui
-    fi
-    emit "FINAL_STATE SKIN=$NOW_S NAV=$NOW_N"
-    case "$NOW_S/$NOW_N" in
-        *UNKNOWN*) emit 'STATE_WARNING=a file is not recognised; read the lines above before rebooting' ;;
-        v5/neoui|v6/original) emit 'MIXED_STATE=both files are known good but only one is updated; RESTORE_V5 returns both to the starting point' ;;
-    esac
+rollback() {
+    RB_SOURCE=$DEV_BACKUP; RB_SHA=$OLD_SHA; RB_BYTES=$OLD_BYTES
+    [ "$ACTION" = RESTORE ] && { RB_SOURCE=$SD_V7_BACKUP; RB_SHA=$NEW_SHA; RB_BYTES=$NEW_BYTES; }
+    emit "ROLLBACK_BEGIN=exact_predecessor_SHA1_$RB_SHA"
+    verify "$RB_SOURCE" "$RB_SHA" "$RB_BYTES" || { emit 'CRITICAL=ROLLBACK_BACKUP_INVALID'; return 1; }
+    [ ! -e "$RESTORE_STAGE" ] && [ ! -L "$RESTORE_STAGE" ] || { emit 'CRITICAL=ROLLBACK_STAGE_ALREADY_EXISTS'; return 1; }
+    cp "$RB_SOURCE" "$RESTORE_STAGE" && set_attrs "$RESTORE_STAGE" && verify "$RESTORE_STAGE" "$RB_SHA" "$RB_BYTES" || { emit 'CRITICAL=ROLLBACK_STAGE_FAILED'; return 1; }
+    sync && mv "$RESTORE_STAGE" "$IMG" || { emit 'CRITICAL=ROLLBACK_RENAME_OR_SYNC_FAILED'; return 1; }
+    # The predecessor is in place; a failed sync is reported but does not undo that.
+    sync || emit 'WARNING=sync failed after rollback rename; durability unconfirmed, do not reboot yet'
+    verify "$IMG" "$RB_SHA" "$RB_BYTES" || { emit 'CRITICAL=ROLLBACK_FINAL_HASH_FAILED'; return 1; }
+    RA=$(attrs "$IMG") || return 1
+    [ "$RA" = "$SAVED_ATTR" ] || { emit 'CRITICAL=ROLLBACK_ATTRIBUTES_FAILED'; return 1; }
+    REPLACE_ATTEMPTED=0
+    checkpoint "ROLLBACK_VERIFIED=$RB_SHA; application changed and was restored; inspect before reboot" || emit 'LOG_WARNING=sync failed after verified rollback'
+    return 0
 }
-# Undoes what this run did to the unit. INSTALL is one transaction over both files.
-# RESTORE keeps a file that is already verified back on its original: only the failed one is undone.
+# Removes only a temporary file that this run itself created; precheck refused any pre-existing one.
+discard() {
+    [ ! -e "$1" ] && [ ! -L "$1" ] && return 0
+    if rm "$1"; then emit "DISCARDED_INCOMPLETE=$1"; else emit "WARNING=cannot remove $1; later runs will stop until reviewed"; fi
+}
 write_failed() {
     # A second signal must not interrupt the rollback.
     trap '' 1 2 15
     emit "FAILED=$* PHASE=$PHASE"
-    for P in N S; do
-        use_target "$P"
-        [ "$T_CHANGE" = 1 ] || continue
-        if [ "$T_DONE" = 1 ]; then
-            if [ "$COMMITTED" = 1 ] || [ "$ACTION" = RESTORE ]; then emit "${LABEL}_RESULT=new_bytes_verified_in_place"
-            else emit "${LABEL}_RESULT=rolling_back_because_the_other_file_failed"; rollback_or_report; fi
-        elif [ "$T_ATTEMPTED" = 1 ]; then
-            # A failed mv can still have changed the target; inspect rather than assume.
-            if [ "$T_RENAMED" = 0 ] && verify "$T_IMG" "$T_BEFORE_SHA" "$T_BEFORE_BYTES"; then emit "${LABEL}_RESULT=predecessor_bytes_still_present"; discard "$T_STAGE"
-            else rollback_or_report; fi
-        else
-            emit "${LABEL}_RESULT=target_not_replaced"
-            # Drop this run's partial files only while the target is proven to be the predecessor.
-            if verify "$T_IMG" "$T_BEFORE_SHA" "$T_BEFORE_BYTES"; then discard "$T_STAGE"; discard "$T_DEV.partial"; fi
-        fi
-    done
+    if [ "$REPLACE_ATTEMPTED" = 1 ]; then
+        # A failed mv can still have changed the target; inspect rather than assume.
+        if [ "$RENAMED" = 0 ] && verify "$IMG" "$BEFORE_SHA" "$BEFORE_BYTES"; then emit 'REPLACEMENT_RESULT=predecessor_bytes_still_present'; discard "$STAGE"
+        else rollback || emit 'CRITICAL=ROLLBACK_FAILED; do not reboot'; fi
+    elif [ "$REPLACED" = 1 ]; then emit 'REPLACEMENT_RESULT=new_bytes_verified_in_place'
+    else
+        emit 'REPLACEMENT_RESULT=target_not_replaced'
+        # Keep the log truthful and let the next run start: drop this run's partial files
+        # only while the target is proven to still be the predecessor.
+        if verify "$IMG" "$BEFORE_SHA" "$BEFORE_BYTES"; then discard "$STAGE"; discard "$DEV_BACKUP.partial"; fi
+    fi
+    splash_cleanup
     finish_ro
+    persist_ro
     report_state
     return 1
 }
@@ -382,75 +366,85 @@ interrupted() {
     write_failed 'interrupted by signal; backups/stages preserved'
     exit 1
 }
-# Order: SD backups of both, one remount, unit backups of both, both staged and verified,
-# then the two renames back to back.
-perform_write() {
-    [ "$RELEASE_APPROVED" = 1 ] && [ "$SKIN3_CONFIRMED" = 1 ] || { bad 'RELEASE_LOCKED: report approval and verified selected skin3 are missing'; return 1; }
-    [ "$NAV_APPROVED" = 1 ] || { bad 'RELEASE_LOCKED: navigation file approval is missing'; return 1; }
-    emit "PLAN SKIN_CHANGE=$S_CHANGE NAV_CHANGE=$N_CHANGE"
-    for P in S N; do
-        use_target "$P"
-        [ "$T_CHANGE" = 1 ] || continue
-        prepare_target || { bad "$LABEL SD backup/attribute step failed; application untouched"; return 1; }
-    done
-    checkpoint "WRITE_BEGIN ACTION=$ACTION" || return 1
+# Skin steps that need no application write: SD backups and saved attributes.
+skin_prepare() {
+    if [ "$ACTION" = INSTALL ]; then
+        save_sd_backup || { bad 'SD backup/attribute inventory failed; application untouched'; return 1; }
+    else
+        verify "$SD_BACKUP" "$OLD_SHA" "$OLD_BYTES" || return 1
+        if [ -e "$SD_V7_BACKUP" ]; then verify "$SD_V7_BACKUP" "$NEW_SHA" "$NEW_BYTES" || return 1
+        else
+            cp "$IMG" "$SD_V7_BACKUP.partial" && verify "$SD_V7_BACKUP.partial" "$NEW_SHA" "$NEW_BYTES" && mv "$SD_V7_BACKUP.partial" "$SD_V7_BACKUP" && sync || { discard "$SD_V7_BACKUP.partial"; bad 'live v7 SD backup before restore failed'; return 1; }
+        fi
+    fi
+    load_saved_attrs || { bad 'invalid saved v6 attributes'; return 1; }
+    [ "$SAVED_ATTR" = "$CURRENT_ATTR" ] || { bad 'current owner/mode differs from saved predecessor'; return 1; }
+    verify "$IMG" "$BEFORE_SHA" "$BEFORE_BYTES" || return 1
+}
+skin_write() {
     PHASE=REMOUNT_RW; RW_ATTEMPTED=1
     mount -uw "$APP" || { write_failed 'cannot remount application writable'; return 1; }
-    if [ "$ACTION" = RESTORE ]; then
-        PHASE=LEFTOVERS
-        for P in S N; do
-            use_target "$P"
-            [ "$T_LEFTOVERS" = 1 ] || continue
-            clear_leftovers || { write_failed 'leftover removal failed'; return 1; }
-        done
-    else
+    if [ "$ACTION" = INSTALL ] && [ ! -e "$DEV_BACKUP" ]; then
         PHASE=DEVICE_BACKUP
-        for P in S N; do
-            use_target "$P"
-            device_backup || { write_failed "$LABEL device backup failed"; return 1; }
-        done
+        cp "$IMG" "$DEV_BACKUP.partial" && set_attrs "$DEV_BACKUP.partial" && verify "$DEV_BACKUP.partial" "$OLD_SHA" "$OLD_BYTES" && sync && mv "$DEV_BACKUP.partial" "$DEV_BACKUP" && sync || { write_failed 'device backup failed'; return 1; }
     fi
+    SOURCE=$PAYLOAD; EXPECT_SHA=$NEW_SHA; EXPECT_BYTES=$NEW_BYTES
+    [ "$ACTION" = RESTORE ] && { SOURCE=$SD_BACKUP; EXPECT_SHA=$OLD_SHA; EXPECT_BYTES=$OLD_BYTES; }
     PHASE=STAGING
-    for P in S N; do
-        use_target "$P"
-        [ "$T_CHANGE" = 1 ] || continue
-        stage_target || { write_failed "$LABEL staging failed"; return 1; }
-    done
-    PHASE=REPLACING
-    for P in S N; do
-        use_target "$P"
-        [ "$T_CHANGE" = 1 ] || continue
-        commit_target || return 1
-    done
-    COMMITTED=1; PHASE=FINISH
+    checkpoint 'STAGING_BEGIN' || { write_failed 'log/sync failed before staging'; return 1; }
+    cp "$SOURCE" "$STAGE" && set_attrs "$STAGE" && verify "$STAGE" "$EXPECT_SHA" "$EXPECT_BYTES" && sync || { write_failed 'payload staging failed'; return 1; }
+    verify "$IMG" "$BEFORE_SHA" "$BEFORE_BYTES" || { write_failed 'target changed before rename'; return 1; }
+    NOW_ATTR=$(attrs "$IMG") || { write_failed 'cannot inspect final predecessor attributes'; return 1; }
+    [ "$NOW_ATTR" = "$CURRENT_ATTR" ] || { write_failed 'predecessor attributes changed'; return 1; }
+    checkpoint 'RENAME_BEGIN' || { write_failed 'log/sync failed before rename'; return 1; }
+    PHASE=REPLACING; REPLACE_ATTEMPTED=1
+    if mv "$STAGE" "$IMG"; then RENAMED=1; else write_failed 'replacement rename failed'; return 1; fi
+    sync || { write_failed 'replacement sync failed'; return 1; }
+    PHASE=FINAL_VERIFY
+    verify "$IMG" "$EXPECT_SHA" "$EXPECT_BYTES" || { write_failed 'post-replacement identity mismatch'; return 1; }
+    FINAL_ATTR=$(attrs "$IMG") || { write_failed 'post-replacement attributes unreadable'; return 1; }
+    [ "$FINAL_ATTR" = "$SAVED_ATTR" ] || { write_failed 'post-replacement attributes mismatch'; return 1; }
+    REPLACED=1; REPLACE_ATTEMPTED=0
     if ! finish_ro; then
         emit "RESULT=${ACTION}_BYTES_VERIFIED_BUT_REMOUNT_FAILED"
         write_failed 'application remount read-only failed'; return 1
     fi
-    report_state
-    if [ -n "$SKIPPED" ]; then
-        checkpoint "RESULT=RESTORE_PARTIAL; NOT restored:$SKIPPED; remove marker on PC and bring the logs back" || emit 'LOG_WARNING=sync failed after partial restore'
-        return 2
+}
+# Order: splash staged first (proves persist is writable before the skin changes),
+# then the skin, then the splash rename.
+perform_write() {
+    [ "$RELEASE_APPROVED" = 1 ] && [ "$SKIN3_CONFIRMED" = 1 ] || { bad 'RELEASE_LOCKED: report approval and verified selected skin3 are missing'; return 1; }
+    BEFORE_SHA=$CURRENT_SHA; BEFORE_BYTES=$CURRENT_BYTES
+    SKIN_CHANGE=1; SPLASH_CHANGE=1
+    if [ "$ACTION" = RESTORE ]; then
+        [ "$SKIN_STATE" = v6 ] && SKIN_CHANGE=0
+        [ "$SPLASH_STATE" = b2 ] && SPLASH_CHANGE=0
     fi
+    emit "PLAN SKIN_CHANGE=$SKIN_CHANGE SPLASH_CHANGE=$SPLASH_CHANGE"
+    if [ "$SKIN_CHANGE" = 1 ]; then skin_prepare || return 1; fi
+    if [ "$SPLASH_CHANGE" = 1 ]; then splash_prepare || return 1; fi
+    checkpoint "WRITE_BEGIN ACTION=$ACTION" || return 1
+    if [ "$SPLASH_CHANGE" = 1 ]; then splash_stage || { write_failed 'splash staging failed'; return 1; }; fi
+    if [ "$SKIN_CHANGE" = 1 ]; then skin_write || return 1; fi
+    if [ "$SPLASH_CHANGE" = 1 ]; then splash_commit || return 1; fi
+    PHASE=FINISH
+    if ! persist_ro; then emit "RESULT=${ACTION}_BYTES_VERIFIED_BUT_REMOUNT_FAILED"; report_state; return 1; fi
+    report_state
     checkpoint "RESULT=${ACTION}_VERIFIED; remove marker on PC; post-reboot visual/function checks still required" || emit 'LOG_WARNING=sync failed after verified write'
     return 0
 }
 neoui_main() {
-    PHASE=PRECHECK; RW_ATTEMPTED=0; COMMITTED=0; SKIPPED=; ACTION=PRECHECK
-    for P in S N; do for V in STATE ATTR PROBLEM; do eval "${P}_$V="; done; for V in LEFTOVERS CHANGE ATTEMPTED RENAMED DONE; do eval "${P}_$V=0"; done; done
+    PHASE=PRECHECK; RW_ATTEMPTED=0; REPLACE_ATTEMPTED=0; REPLACED=0; RENAMED=0; ACTION=PRECHECK
+    SPLASH_CHANGE=0; SP_STAGE_OWNED=0; SP_REPLACE_ATTEMPTED=0; SP_RENAMED=0; SP_REPLACED=0; PERSIST_RW=0
     trap interrupted 1 2 15
-    if [ -e "$V6/DIAGNOSTIC_ONLY" ]; then bad 'leftover DIAGNOSTIC_ONLY marker'; return 1; fi
-    if [ -e "$V6/INSTALL_V6_NOW" ] && [ -e "$V6/RESTORE_V5" ]; then bad 'conflicting INSTALL_V6_NOW/RESTORE_V5 markers'; return 1; fi
-    [ -e "$V6/INSTALL_V6_NOW" ] && ACTION=INSTALL
-    [ -e "$V6/RESTORE_V5" ] && ACTION=RESTORE
-    emit "MODE=$ACTION RELEASE_APPROVED=$RELEASE_APPROVED NAV_APPROVED=$NAV_APPROVED"
+    if [ -e "$V7/DIAGNOSTIC_ONLY" ]; then bad 'leftover DIAGNOSTIC_ONLY marker'; return 1; fi
+    if [ -e "$V7/INSTALL_V7_NOW" ] && [ -e "$V7/RESTORE_V6" ]; then bad 'conflicting INSTALL_V7_NOW/RESTORE_V6 markers'; return 1; fi
+    [ -e "$V7/INSTALL_V7_NOW" ] && ACTION=INSTALL
+    [ -e "$V7/RESTORE_V6" ] && ACTION=RESTORE
+    emit "MODE=$ACTION RELEASE_APPROVED=$RELEASE_APPROVED"
     precheck || { emit 'END=FAILED_PRECHECK APPLICATION_WRITES=0'; return 1; }
     if [ "$ACTION" = PRECHECK ]; then emit 'END=PRECHECK_COMPLETE_NOT_INSTALL_AUTHORIZATION'; return 0; fi
-    perform_write
-    case $? in
-        0) emit "END=${ACTION}_COMPLETED"; return 0 ;;
-        2) emit 'END=RESTORE_PARTIAL'; return 2 ;;
-    esac
+    if perform_write; then emit "END=${ACTION}_COMPLETED"; return 0; fi
     emit "END=FAILED ACTION=$ACTION PHASE=$PHASE; read exact outcome above; do not assume no change"
     return 1
 }

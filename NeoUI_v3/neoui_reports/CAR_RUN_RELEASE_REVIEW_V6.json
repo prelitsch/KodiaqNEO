@@ -1,5 +1,5 @@
 {
-  "release": "v6-fe277db275aa-nav-618616a1077a",
+  "release": "v6-fe277db275aa-nav-2b9dabf55c16-install",
   "firmware": "MHI2_ER_SKG13_P4526",
   "mu": "1440",
   "target": "/net/mmx/mnt/app/eso/hmi/lsd/Resources/skin3/images.mcf",
@@ -251,10 +251,10 @@
   },
   "default_mode": "PRECHECK",
   "installer_included": true,
-  "release_approved": false,
-  "selected_skin3_confirmed": false,
-  "nav_approved": false,
-  "installation_enabled": false,
+  "release_approved": true,
+  "selected_skin3_confirmed": true,
+  "nav_approved": true,
+  "installation_enabled": true,
   "vehicle_tested": false,
   "independent_v5_restore_exact": true,
   "changed_areas": {
@@ -324,22 +324,31 @@
     "nav_original": "c0cd0d5e14bd008953661a65ad3fcffa23b81350730c0f51800b5886f9882d20",
     "nav_poi": "9814ab9935438152d962cd92de3abe65131c2fe376eab0786929f224c79958fd",
     "nav_poi_round": "c01be2f01af8e992030cc4ac726c95841596444ab03c6b26fcc2da4a136515a5",
-    "cff": "e11c0e9632eaacc259b52d07badb3d2cc02ffe25a597f777a00e1263a7d33470"
+    "cff": "e11c0e9632eaacc259b52d07badb3d2cc02ffe25a597f777a00e1263a7d33470",
+    "install_approval": "dc9c97a9f87f2c58c4606d82d69fe8e81fbb04d0f40b52ea10134e46fb8b853f"
   },
   "app_required_kib": 194394,
   "app_free_kib_last_seen": 249803,
   "sd_required_kib": 38861,
   "device_hash_policy": "mandatory SHA1+exact size; optional SHA256 must match if present; PC always verifies SHA256",
   "open_gates": [
-    "the owner must approve this exact skin and, separately, this exact navigation file, after an on-car precheck",
-    "the v6 screens and the changed map badges have never been seen on the vehicle",
     "install, rollback and restore are PC-simulated only; this two-file engine has never run on the vehicle",
     "no proven recovery if the screen or navigation fails to load; restore needs the M.I.B. menu to open",
     "the changed navigation images have never run on any car, and they apply to navigation under every skin",
     "it is not known whether navigation keeps images.cff open; if so the read-only remount after the rename may fail"
   ],
-  "package_directory": "neoui_build\\car_packages\\v6-fe277db275aa-nav-618616a1077a",
-  "archive": "neoui_build\\car_packages\\v6-fe277db275aa-nav-618616a1077a.zip",
-  "archive_sha256": "a7aecf8b676dea9ab7f1c332b62148e28cfc1db19a2cba298f994eafbf980794",
-  "archive_bytes": 142583208
+  "install_approval": {
+    "candidate_sha256": "fe277db275aa14fdca3380b4136365e93dfbef7d0a7728786a7ec8dad1ed3981",
+    "nav_sha256": "07df214b109297331040acb373d9200e67e06a8e98a5b9f641fef90f5d2361aa",
+    "date": "2026-12-28",
+    "approval": "I accept the risk for v6, both the skin and the navigation file. Create an installer build now. (asked: do you approve building the v6 install package, which will replace the skin file and the navigation badge file on your car, with the stated risks: never run in a car, no proven recovery if the screen or navigation fails to load?)",
+    "nav_approval": "I accept the risk for v6, both the skin and the navigation file. (stated risks for the navigation file: changed map badges never run on any car, they apply under every skin, the read-only remount may fail if navigation keeps images.cff open)",
+    "selected_skin3_evidence": "v5 was installed into skin3 and the owner photographed the new start screen and reported success.",
+    "precheck_evidence": "mod/neoui/v6/sessions/session_1.log of release v6-fe277db275aa-nav-618616a1077a: skin STATE=v5 SHA1 2a48204e86b955e4ef3d0c6daf0b72b2c149dbb9, PACKAGE_FILES_VERIFIED, PRECHECK_OK, APPLICATION_WRITES=0, RUN_EXIT=0.",
+    "nav_precheck_evidence": "Same log: NAV_TARGET STATE=original SHA1 7ddc1c0545b4077cb904c26b57302925ea10360e BYTES=8630989 ATTR=777 0 0; NAV_CONFIG SHA1 86d6bb32c04043f96cc8d711e1b5c19b42817e32."
+  },
+  "package_directory": "neoui_build\\car_packages\\v6-fe277db275aa-nav-2b9dabf55c16-install",
+  "archive": "neoui_build\\car_packages\\v6-fe277db275aa-nav-2b9dabf55c16-install.zip",
+  "archive_sha256": "ba45aa738f5283349e60f138a23377b5a011d1e244b185ca0e4c001fa0f108b8",
+  "archive_bytes": 142583769
 }

@@ -1,6 +1,6 @@
-# NeoUI v6 + navigation images car-run review package v6-fe277db275aa-nav-618616a1077a
+# NeoUI v6 INSTALL package v6-fe277db275aa-nav-2b9dabf55c16-install
 
-STATUS: PC-VALIDATED REVIEW PACKAGE ONLY. Nothing here has been run or seen on the vehicle. Installation is locked (RELEASE_APPROVED=0, SKIN3_CONFIRMED=0, NAV_APPROVED=0): a marker alone cannot write. A run is PRECHECK only.
+STATUS: INSTALL-CAPABLE for exactly this skin and this navigation file, on the owner's recorded approvals of 2026-12-28. No marker is supplied: without INSTALL_V6_NOW a run is still PRECHECK only. PC-validated only: not yet installed or seen on the vehicle.
 
 Firmware MHI2_ER_SKG13_P4526 / MU1440 only. One run writes two files.
 
@@ -35,9 +35,10 @@ Changed skin image IDs:
 - leaf option b (11): 1555, 2096-2105
 - green score backdrop (1): 2106
 
-To install, review this package and approve this exact skin and this exact navigation file; a new package is then generated. Do not edit gate constants or hashes.
+Skin approval: "I accept the risk for v6, both the skin and the navigation file. Create an installer build now. (asked: do you approve building the v6 install package, which will replace the skin file and the navigation badge file on your car, with the stated risks: never run in a car, no proven recovery if the screen or navigation fails to load?)"
+Navigation approval: "I accept the risk for v6, both the skin and the navigation file. (stated risks for the navigation file: changed map badges never run on any car, they apply under every skin, the read-only remount may fail if navigation keeps images.cff open)"
 
 
-Archive: `neoui_build\car_packages\v6-fe277db275aa-nav-618616a1077a.zip`
+Archive: `neoui_build\car_packages\v6-fe277db275aa-nav-2b9dabf55c16-install.zip`
 
-ZIP SHA256: `a7aecf8b676dea9ab7f1c332b62148e28cfc1db19a2cba298f994eafbf980794`
+ZIP SHA256: `ba45aa738f5283349e60f138a23377b5a011d1e244b185ca0e4c001fa0f108b8`

@@ -4,15 +4,17 @@
 
 This section and the dated sections at the end supersede older statements below.
 
-**On the car:** v5 skin and the B2 start screen.
+**On the car:** v7 skin and v7 start screen (owner reports a successful install), and the v6 navigation badge file.
 
 | File | SHA-1 | Bytes |
 |---|---|---|
-| `skin3/images.mcf` (v5) | `2a48204e86b955e4ef3d0c6daf0b72b2c149dbb9` | 22,763,224 |
-| `/mnt/persist/var/splash.canim` (B2) | `9d28bba1067dc0728c46186c76d68cf2bc7b8bae` | 64,013 |
-| navigation `images.cff` (factory) | `7ddc1c0545b4077cb904c26b57302925ea10360e` | 8,630,989 |
+| `skin3/images.mcf` (v7) | `b2ce9a695ebed7e7c1fa8578a73dfdc525f6d57f` | 22,100,940 |
+| `/mnt/persist/var/splash.canim` (v7) | `e57bc0cf47449f66220c68945ad76148454d4548` | 145,804 |
+| navigation `images.cff` (v6, style A) | `aa4a8c6e0fdaad82d43e3d1baa65ddaebfa9a5c3` | 8,627,522 |
 
-**Next:** run the v6 precheck in the car. The package is on the SD card (verified by checksum) and has not run yet. Result log: `mod/neoui/v6/NeoUI_v6_result.txt`.
+**Next:** confirm the v7 screens after a reboot. Then find out where navigation really gets its badges (see "Open: navigation badges").
+
+**Open: navigation badges.** The v6 file was written and verified, but after a full reboot both the map and the Sonderziele list still show the old blue badges. Unconfirmed causes: another source (navdb `navigation_styles_SK_EU.iso`, a second copy) or a navigation cache. Agreed plan: a read-only script that finds every copy or source on the unit, only after v7 is confirmed.
 
 ## Stabilization pass, 2026-12-26
 
@@ -88,3 +90,19 @@ The installer now replaces two files: skin and navigation images. It no longer h
 Not established: the two-file engine and the new badges have never run on the car, it is unknown whether navigation keeps `images.cff` open, and there is no tested recovery if the screen or navigation fails to load. Installing needs explicit approval covering both files.
 
 Car files, the start screen artwork builds (`neoui_build/splash/`) and `neoui_workspace/` stay local and out of Git.
+
+## v6 on the car, 2026-12-28
+
+Precheck passed, the owner accepted the risk for both files, and `v6-fe277db275aa-nav-2b9dabf55c16-install` ran: `FINAL_STATE SKIN=v6 NAV=neoui`, `END=INSTALL_COMPLETED`, `RUN_EXIT=0` (console photo). The new skin showed after reboot (leaf icon). The map badges did not change.
+
+## v7 on the car, 2026-12-28
+
+**Look chosen by the owner:** Classic CarPlay style, softer horizon glow background that still follows the ambient colour, muted icons, switches, neutral graphite selection with lighter pressed and selected states, a dog photo on the start screen and on five no-picture images (1723, 1754, 1758, 1919, 2134).
+
+**Build:** `tools/build_v7.py`, `V7_BUILD.json`. 428 of 2345 records differ from v6, with geometry unchanged and a byte-exact restore to v6. No safety or status symbol changed. The start screen keeps B2's program and image sizes. The dog photo is a local file (`NeoUI_v3/neoui_workspace/dog_source.png`), not in Git; the build needs it.
+
+**Installer:** the v7 engine is the v5 engine (skin and start screen) with new names, hashes, markers and predecessors plus two more reference checks. It does not read or write the navigation file. PC tests: 38 tests, 227 engine runs, all passing.
+
+**Install:** the owner waived a separate precheck visit and approved the build; `v7-07ad7718ea25-splash-7084448f7b79-install` ran and the owner reports success. No console photo or log was reviewed.
+
+**Not established:** the v7 screens after reboot, RESTORE_V6 on the car, and recovery if the unit fails to start. No list selection highlight or settings card was made (no mapped bitmap), and navigation guidance arrows are still cyan. RESTORE_V6 returns the v6 skin and the B2 start screen.

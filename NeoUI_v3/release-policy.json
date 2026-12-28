@@ -6,11 +6,11 @@
   "installed_baseline": null,
   "selected_skin": null,
   "release_ready": false,
-  "current_artifact_role": "v6 skin and navigation image file in one run; car package is precheck-only until the owner approves these exact candidates",
+  "current_artifact_role": "v7 skin and start animation in one run; car package is precheck-only until the owner approves these exact candidates",
   "v2_device_evidence": "User M.I.B. screenshots confirm current skin3 SHA1 and size match v2; user confirms normal startup and MENU after reboot; selected skin index remains unconfirmed",
   "future_markers": [
-    "INSTALL_V6_NOW",
-    "RESTORE_V5"
+    "INSTALL_V7_NOW",
+    "RESTORE_V6"
   ],
   "future_install_contract": "explicit review/authorization, mutually exclusive markers, identical mandatory precheck called by install in same invocation; no automatic arming",
   "current_authorization": "offline car-package preparation and user-run precheck with SD logging; installation requires subsequent release report review and explicit authorization",
@@ -32,8 +32,8 @@
       "sha256": "b479e688db39466d97319175130ab287fbeaf878f3f444c2d4b8fc82b66fc7ce",
       "bytes": 64013
     },
-    "status": "factory file read from the car; changed animation never run on any car; playing program not identified; no tested recovery",
-    "v6": "not written and not read by the v6 release"
+    "status": "factory file read from the car; B2 installed by the v5 release and seen playing on the car; restore never run on the car; playing program not identified; no tested recovery from a unit that does not boot",
+    "v7": "expected predecessor is neoui_b2; the v7 animation has never run on any car"
   },
   "known_reference_states": {
     "mib_pre_neoui": {
@@ -91,12 +91,13 @@
       "sha256": "d2bcf27a2b769f7a004a5836ab99225e796e5d826729bdca85cdfe9d8c10bbac",
       "bytes": 678555
     },
+    "v7": "not written and not read by the v7 release; the unit holds the v6 file",
     "install_gate": "NAV_APPROVED",
     "approval_fields": [
       "nav_sha256",
       "nav_approval",
       "nav_precheck_evidence"
     ],
-    "status": "original copied from the car; changed images never run on any car; affects navigation under every skin"
+    "status": "original copied from the car; style A installed by the v6 release; affects navigation under every skin"
   }
 }

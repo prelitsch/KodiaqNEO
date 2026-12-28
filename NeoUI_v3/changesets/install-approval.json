@@ -1,8 +1,8 @@
 {
-  "candidate_sha256": "a1b69290aa37c44ceeb7b0dcc078dd3f3871acfb4d27863e69cee75f29b23688",
-  "splash_sha256": "b479e688db39466d97319175130ab287fbeaf878f3f444c2d4b8fc82b66fc7ce",
-  "date": "2026-12-27",
-  "approval": "I accept the risk (answer to: do you accept that the screen may not boot after install, with no recovery by these scripts? The skin and the start animation are installed together and the changed animation has never run on any car.)",
-  "selected_skin3_evidence": "v4 was installed into skin3 and the owner reported that all new designs appear and work on the unit.",
-  "precheck_evidence": "NeoUI_v5_result.txt session 1 of release v5-a1b69290aa37-splash-d35ad7841502: target is exact v4, splash target is factory, SD splash backup verified, PRECHECK_OK, APPLICATION_WRITES=0, RUN_EXIT=0."
+  "candidate_sha256": "07ad7718ea25289daf1e80d32e54501bde193451fac3e648a90d75a399d3c199",
+  "splash_sha256": "feff6046c06034d35ae66b111be9e3d1131c76c65c390cf10bdaf550e3e3d535",
+  "date": "2026-12-28",
+  "approval": "Create v7 images and make an installer build, without precheck. We already know everyhing worked last time. If you change only images and all scripts were ok, I approve the install build!",
+  "selected_skin3_evidence": "v6 was installed into skin3 (END=INSTALL_COMPLETED) and the owner saw the changed leaf icon after a full reboot.",
+  "precheck_evidence": "No v7 precheck run in the car; the owner waived the separate run. The install run performs its own full precheck. Condition checked on the PC: installer_core.sh, run.sh and command.sh differ from the v5 scripts that installed skin and start animation on the car only in names, versions, hashes, marker names, predecessor states and two added reference checks."
 }

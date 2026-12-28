@@ -49,7 +49,7 @@ flag() { [ -f "$FIX/flags/$1" ]; }
 meta_move() {
     for SUFFIX in mode owner; do [ ! -f "$FIX/meta/${1##*/}.$SUFFIX" ] || /usr/bin/cp "$FIX/meta/${1##*/}.$SUFFIX" "$FIX/meta/${2##*/}.$SUFFIX"; done
 }
-# K = S (skin) or N (navigation); loads that target's paths.
+# K = S (skin) or P (start animation); loads that target's paths.
 paths() {
     eval "K_IMG=\$$1_IMG K_PAYLOAD=\$$1_PAYLOAD K_STAGE=\$$1_STAGE K_RSTAGE=\$$1_RSTAGE K_DEV=\$$1_DEV K_SDB=\$$1_SDB K_SDN=\$$1_SDN"
 }
@@ -63,20 +63,29 @@ on)
         if flag mu_wrong; then echo 9999; else echo 1440; fi
     fi ;;
 mount)
-    [ "$#" = 0 ] && { echo '/dev/test on /mnt/app type qnx6'; exit 0; }
+    if [ "$#" = 0 ]; then
+        echo '/dev/test on /mnt/app type qnx6'
+        flag persist_mount_missing || echo '/dev/persist on /mnt/persist type qnx6'
+        exit 0
+    fi
+    [ "$1" = -uw ] && [ "$2" = "$PERSIST" ] && { flag persist_rw_fail && exit 1; echo yes > "$FIX/persist_is_rw"; }
+    [ "$1" = -ur ] && [ "$2" = "$PERSIST" ] && flag persist_ro_fail && exit 1
     [ "$1" = -ur ] && [ "$2" = "$APP" ] && flag signal_at_app_ro && [ ! -f "$FIX/app_signalled" ] && { echo yes > "$FIX/app_signalled"; kill -TERM "$PPID"; }
     [ "$1" = -uw ] && [ "$2" = "$APP" ] && flag rw_fail && exit 1
     [ "$1" = -ur ] && [ "$2" = "$APP" ] && flag ro_fail && exit 1
     [ "$1" = -uw ] && [ "$2" = "$SD/" ] && flag sd_remount_fail && exit 1
     exit 0 ;;
 df)
-    if [ "$2" = "$APP" ]; then
+    if [ "$2" = "$PERSIST" ]; then
+        if flag persist_df_ambiguous; then echo '/dev/a 100 10 90 10% /mnt/persist/'; echo '/dev/b 100 10 90 10% /mnt/persist/'; exit 0; fi
+        FREE=60000; flag persist_low && FREE=1; echo "/dev/persist 65536 1000 $FREE 9% /mnt/persist/"
+    elif [ "$2" = "$APP" ]; then
         if flag df_ambiguous; then echo '/dev/a 100 10 90 10% /mnt/app/'; echo '/dev/b 100 10 90 10% /mnt/app/'; exit 0; fi
         FREE=249803; flag app_low && FREE=1
         echo "/dev/test 1404880 1155077 $FREE 83% /mnt/app/"
     else FREE=400000; flag sd_low && FREE=1; echo "/dev/sda0t12 500000 100000 $FREE 20% /fs/sda0/"; fi ;;
 sha1sum)
-    for K in S N; do
+    for K in S P; do
         paths $K
         [ "$1" = "$K_PAYLOAD" ] && flag ${K}_payload_hash_fail && exit 1
         [ "$1" = "$K_IMG" ] && flag ${K}_target_hash_fail && exit 1
@@ -88,25 +97,31 @@ sha1sum)
     exec /usr/bin/sha1sum "$@" ;;
 ls)
     FILE=$2; BASE=${FILE##*/}; MODE=777; OWNER='0 0'
+    [ -d "$FILE" ] && { echo "drwxr-xr-x 2 0 0 1024 Nov 12 2026 $FILE"; exit 0; }
     [ "$FILE" = "$S_IMG" ] && MODE=640
+    [ "$FILE" = "$P_IMG" ] && MODE=644
     [ -f "$FIX/meta/$BASE.mode" ] && MODE=$(cat "$FIX/meta/$BASE.mode")
     [ -f "$FIX/meta/$BASE.owner" ] && OWNER=$(cat "$FIX/meta/$BASE.owner")
     # Symbolic output reflects the applied numeric permissions; include non-777 tests.
     case "$MODE" in 644) PERM=-rw-r--r-- ;; 640) PERM=-rw-r----- ;; 750) PERM=-rwxr-x--- ;; 777) PERM=-rwxrwxrwx ;; *) PERM=-rw------- ;; esac
-    for K in S N; do
+    for K in S P; do
         paths $K
         if flag ${K}_final_attrs_wrong && [ -f "$FIX/renamed_$K" ] && [ "$FILE" = "$K_IMG" ] && [ ! -f "$FIX/rollback_done_$K" ]; then PERM=-rw-------; fi
     done
     BYTES=$(/usr/bin/wc -c < "$FILE") || exit 1
     echo "$PERM 1 $OWNER $BYTES Nov 12 2026 $FILE" ;;
 chmod)
-    for K in S N; do paths $K; [ "$2" = "$K_STAGE" ] && flag ${K}_chmod_fail && exit 1; done
+    for K in S P; do paths $K; [ "$2" = "$K_STAGE" ] && flag ${K}_chmod_fail && exit 1; done
     BASE=${2##*/}; echo "$1" > "$FIX/meta/$BASE.mode" ;;
 chown)
-    for K in S N; do paths $K; [ "$2" = "$K_STAGE" ] && flag ${K}_chown_fail && exit 1; done
+    for K in S P; do paths $K; [ "$2" = "$K_STAGE" ] && flag ${K}_chown_fail && exit 1; done
     BASE=${2##*/}; echo "$1" | /usr/bin/tr ':' ' ' > "$FIX/meta/$BASE.owner" ;;
 cp)
-    for K in S N; do
+    if [ "$2" = "$P_STAGE" ]; then
+        flag persist_cp_fail && { echo 'cp: No space left on device' >&2; exit 1; }
+        if flag persist_read_only && [ ! -f "$FIX/persist_is_rw" ]; then echo 'cp: Read-only file system' >&2; exit 1; fi
+    fi
+    for K in S P; do
         paths $K
         [ "$2" = "$K_SDB.partial" ] && flag ${K}_sd_copy_fail && exit 1
         [ "$2" = "$K_SDN.partial" ] && flag ${K}_sd_new_copy_fail && exit 1
@@ -115,7 +130,7 @@ cp)
         [ "$2" = "$K_RSTAGE" ] && flag ${K}_rollback_copy_fail && exit 1
     done
     /usr/bin/cp "$@" || exit 1
-    for K in S N; do
+    for K in S P; do
         paths $K
         [ "$2" = "$K_STAGE" ] && flag ${K}_stage_corrupt && echo CORRUPT >> "$2"
         [ "$2" = "$K_STAGE" ] && flag ${K}_signal_staging && kill -TERM "$PPID"
@@ -123,7 +138,7 @@ cp)
     done
     exit 0 ;;
 mv)
-    for K in S N; do
+    for K in S P; do
         paths $K
         if [ "$1" = "$K_STAGE" ] && [ "$2" = "$K_IMG" ]; then
             flag ${K}_rename_fail && exit 1
@@ -148,10 +163,10 @@ mv)
     done
     exec /usr/bin/mv "$@" ;;
 rm)
-    for K in S N; do paths $K; [ "$1" = "$K_STAGE" ] && flag ${K}_leftover_rm_fail && exit 1; done
+    for K in S P; do paths $K; [ "$1" = "$K_STAGE" ] && flag ${K}_leftover_rm_fail && exit 1; done
     exec /usr/bin/rm "$@" ;;
 sync)
-    for K in S N; do
+    for K in S P; do
         paths $K
         if flag ${K}_sync_before_rename_fail && [ -f "$K_STAGE" ] && [ ! -f "$FIX/renamed_$K" ]; then exit 1; fi
         if flag ${K}_sync_after_rollback_fail && [ -f "$FIX/rollback_done_$K" ]; then exit 1; fi
@@ -181,23 +196,22 @@ class CarInstallerTests(unittest.TestCase):
         base=PROJECT/'neoui_workspace/installer_tests'; base.mkdir(parents=True,exist_ok=True)
         self.temp=tempfile.TemporaryDirectory(prefix='fixture-',dir=base)
         self.root=Path(self.temp.name); self.app=self.root/'net/mmx/mnt/app'; self.sd=self.root/'net/mmx/fs/sda0'
-        self.v6=self.sd/'mod/neoui/v6'; self.skin=self.app/'eso/hmi/lsd/Resources/skin3'; self.img=self.skin/'images.mcf'
-        self.navdir=self.app/'navigation/resources/app/sk/eu'; self.nav=self.navdir/'images.cff'; self.config=self.navdir/'resourceConfig.xml'
-        # The start animation is not part of v6; nothing may ever touch it.
-        self.splash=self.root/'net/mmx/mnt/persist/var/splash.canim'
-        self.old=b'SYNTHETIC_KNOWN_V5'; self.new=b'SYNTHETIC_KNOWN_V6'; self.v4=b'SYNTHETIC_V4'; self.v3=b'SYNTHETIC_V3'; self.mib=b'SYNTHETIC_MIB'
-        self.navold=b'SYNTHETIC_NAV_ORIGINAL'; self.navnew=b'SYNTHETIC_NAV_NEOUI'; self.navconf=b'SYNTHETIC_RESOURCE_CONFIG'
-        backups=self.v6/'backups'
-        self.paths=dict(APP=self.app,SD=self.sd,V6=self.v6,SKIN=self.skin,IMG=self.img,NAV=self.nav,NAV_CONFIG=self.config,PC=self.app/'eso/bin/apps/pc',
-                        PAYLOAD=self.v6/'payloads/NeoUI_v6_skin3.mcf',NAV_PAYLOAD=self.v6/'payloads/NeoUI_v6_nav_images.cff',
-                        REF_V5=self.v6/'references/v5.mcf',REF_V4=self.v6/'references/v4.mcf',REF_V3=self.v6/'references/v3.mcf',REF_MIB=self.v6/'references/mib.mcf',REF_NAV=self.v6/'references/nav.cff',
-                        SD_BACKUP=backups/'skin3_live_v5_before_v6.mcf',SD_ATTR=backups/'skin3_live_v5_before_v6.attrs',SD_NEW_BACKUP=backups/'skin3_live_v6_before_restore.mcf',
-                        DEV_BACKUP=Path(str(self.img)+'.neoui-v5-before-v6'),STAGE=Path(str(self.img)+'.neoui-v6-stage'),RESTORE_STAGE=Path(str(self.img)+'.neoui-v5-restore-stage'),
-                        NAV_SD_BACKUP=backups/'nav_images_live_original_before_v6.cff',NAV_SD_ATTR=backups/'nav_images_live_original_before_v6.attrs',
-                        NAV_SD_NEW_BACKUP=backups/'nav_images_live_neoui_before_restore.cff',
-                        NAV_DEV_BACKUP=Path(str(self.nav)+'.neoui-original-before-v6'),NAV_STAGE=Path(str(self.nav)+'.neoui-v6-stage'),
-                        NAV_RESTORE_STAGE=Path(str(self.nav)+'.neoui-original-restore-stage'))
-        for path,data in [(self.splash,b'SYNTHETIC_ANIMATION'),(self.img,self.old),(self.nav,self.navold),(self.config,self.navconf)]:
+        self.persist=self.root/'net/mmx/mnt/persist'; self.splash=self.persist/'var/splash.canim'
+        self.v7=self.sd/'mod/neoui/v7'; self.skin=self.app/'eso/hmi/lsd/Resources/skin3'; self.img=self.skin/'images.mcf'
+        # The navigation image file is not part of v7; nothing may ever touch it.
+        self.nav=self.app/'navigation/resources/app/sk/eu/images.cff'
+        self.old=b'SYNTHETIC_KNOWN_V6'; self.new=b'SYNTHETIC_KNOWN_V7'; self.v5=b'SYNTHETIC_V5'; self.v4=b'SYNTHETIC_V4'; self.v3=b'SYNTHETIC_V3'; self.mib=b'SYNTHETIC_MIB'
+        self.b2=b'SYNTHETIC_ANIMATION_B2'; self.anim=b'SYNTHETIC_ANIMATION_V7'
+        backups=self.v7/'backups'
+        self.paths=dict(APP=self.app,SD=self.sd,V7=self.v7,PERSIST=self.persist,SKIN=self.skin,IMG=self.img,PC=self.app/'eso/bin/apps/pc',
+                        PAYLOAD=self.v7/'payloads/NeoUI_v7_skin3.mcf',SPLASH=self.splash,SPLASH_PAYLOAD=self.v7/'payloads/NeoUI_v7_splash.canim',
+                        REF_V6=self.v7/'references/v6.mcf',REF_V5=self.v7/'references/v5.mcf',REF_V4=self.v7/'references/v4.mcf',
+                        REF_V3=self.v7/'references/v3.mcf',REF_MIB=self.v7/'references/mib.mcf',REF_SPLASH=self.v7/'references/b2.canim',
+                        SD_BACKUP=backups/'skin3_live_v6_before_v7.mcf',SD_ATTR=backups/'skin3_live_v6_before_v7.attrs',SD_V7_BACKUP=backups/'skin3_live_v7_before_restore.mcf',
+                        DEV_BACKUP=Path(str(self.img)+'.neoui-v6-before-v7'),STAGE=Path(str(self.img)+'.neoui-v7-stage'),RESTORE_STAGE=Path(str(self.img)+'.neoui-v6-restore-stage'),
+                        SD_SPLASH_BACKUP=backups/'splash_live_b2_before_v7.canim',SD_SPLASH_ATTR=backups/'splash_live_b2_before_v7.attrs',
+                        SPLASH_STAGE=Path(str(self.splash)+'.neoui-v7-stage'),SPLASH_RESTORE_STAGE=Path(str(self.splash)+'.neoui-restore-stage'))
+        for path,data in [(self.splash,self.b2),(self.img,self.old),(self.nav,b'SYNTHETIC_NAV')]:
             path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(data)
         for name,data in self.package_files():
             p=self.paths[name];p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(data)
@@ -213,23 +227,26 @@ class CarInstallerTests(unittest.TestCase):
         for name in ['sh','awk','cat','wc']:
             put(self.bin/name,'#!/bin/sh\nexec /usr/bin/'+name+' "$@"\n')
         self.paths['SHA']=self.bin/'sha1sum'
-        self.approved=1;self.skin_confirmed=1;self.nav_approved=1
+        self.approved=1;self.skin_confirmed=1
         self.env=os.environ.copy();self.env['FIX']=posix(self.root)
         for n,p in self.paths.items():self.env[n]=posix(p)
-        for k,prefix in [('S',''),('N','NAV_')]:
-            for short,name in [('IMG','IMG' if k=='S' else 'NAV'),('PAYLOAD',prefix+'PAYLOAD'),('STAGE',prefix+'STAGE'),('RSTAGE',prefix+'RESTORE_STAGE'),
-                               ('DEV',prefix+'DEV_BACKUP'),('SDB',prefix+'SD_BACKUP'),('SDN',prefix+'SD_NEW_BACKUP')]:
-                self.env[k+'_'+short]=posix(self.paths[name])
+        unused=posix(self.root/'unused')
+        for k,names in [('S',['IMG','PAYLOAD','STAGE','RESTORE_STAGE','DEV_BACKUP','SD_BACKUP','SD_V7_BACKUP']),
+                        ('P',['SPLASH','SPLASH_PAYLOAD','SPLASH_STAGE','SPLASH_RESTORE_STAGE',None,'SD_SPLASH_BACKUP',None])]:
+            for short,name in zip(['IMG','PAYLOAD','STAGE','RSTAGE','DEV','SDB','SDN'],names):
+                self.env[k+'_'+short]=posix(self.paths[name]) if name else unused
 
     def package_files(self):
-        return [('PAYLOAD',self.new),('NAV_PAYLOAD',self.navnew),('REF_V5',self.old),('REF_NAV',self.navold),
-                ('REF_V4',self.v4),('REF_V3',self.v3),('REF_MIB',self.mib)]
+        return [('PAYLOAD',self.new),('SPLASH_PAYLOAD',self.anim),('REF_V6',self.old),('REF_V5',self.v5),('REF_V4',self.v4),
+                ('REF_V3',self.v3),('REF_MIB',self.mib),('REF_SPLASH',self.b2)]
 
     def constants(self):
         values={}
-        for prefix,data in [('OLD',self.old),('NEW',self.new),('V4',self.v4),('V3',self.v3),('MIB',self.mib),('NAV_OLD',self.navold),('NAV_NEW',self.navnew)]:
-            values[prefix+'_SHA']=hashlib.sha1(data).hexdigest();values[prefix+'_BYTES']=str(len(data));values[prefix+'_SHA256']=hashlib.sha256(data).hexdigest()
-        values.update(NAV_CONFIG_SHA=hashlib.sha1(self.navconf).hexdigest(),IMAGES_RES_SHA=self.meta['images.res'],VIEW_SHA=self.meta['viewhandler.zip'],
+        for prefix,data in [('OLD',self.old),('NEW',self.new),('V5',self.v5),('V4',self.v4),('V3',self.v3),('MIB',self.mib),
+                            ('SPLASH_OLD',self.b2),('SPLASH_NEW',self.anim)]:
+            values[prefix+'_SHA']=hashlib.sha1(data).hexdigest();values[prefix+'_BYTES']=str(len(data))
+            if prefix in ('OLD','NEW'):values[prefix+'_SHA256']=hashlib.sha256(data).hexdigest()
+        values.update(IMAGES_RES_SHA=self.meta['images.res'],VIEW_SHA=self.meta['viewhandler.zip'],
                       AMBIENCE_SHA=self.meta['ambienceColorMap.res'],INFO_SHA=self.meta['info.txt'])
         return values
 
@@ -242,16 +259,16 @@ class CarInstallerTests(unittest.TestCase):
     def unflag(self,*names):
         for name in names:(self.root/'flags'/name).unlink()
 
-    def marker(self,name='INSTALL_V6_NOW'):
-        (self.v6/name).touch()
+    def marker(self,name='INSTALL_V7_NOW'):
+        (self.v7/name).touch()
 
-    def unmark(self,name='INSTALL_V6_NOW'):
-        (self.v6/name).unlink()
+    def unmark(self,name='INSTALL_V7_NOW'):
+        (self.v7/name).unlink()
 
     def run_engine(self):
         values={k:posix(v) for k,v in self.paths.items()}
         values.update(self.constants())
-        values.update(RELEASE_APPROVED=str(self.approved),SKIN3_CONFIRMED=str(self.skin_confirmed),NAV_APPROVED=str(self.nav_approved))
+        values.update(RELEASE_APPROVED=str(self.approved),SKIN3_CONFIRMED=str(self.skin_confirmed))
         text='#!/bin/sh\nexport PATH='+shlex.quote(posix(self.bin))+'\n'
         text+='\n'.join(k+'='+shlex.quote(v) for k,v in values.items())+'\n'
         text+=KSH_ALIASES+'. '+shlex.quote(posix(SOURCE/'installer_core.sh'))+'\nneoui_main\nexit $?\n'
@@ -264,8 +281,8 @@ class CarInstallerTests(unittest.TestCase):
         path=self.root/'operations.log'
         return path.read_text().splitlines() if path.exists() else []
 
-    def remounts(self):
-        return [line.split()[1] for line in self.ops() if line.startswith('mount -u') and line.endswith(' '+posix(self.app))]
+    def remounts(self, path=None):
+        return [line.split()[1] for line in self.ops() if line.startswith('mount -u') and line.endswith(' '+posix(path or self.app))]
 
     def passes(self, result):
         self.assertEqual(result.returncode,0,result.stdout)
@@ -279,78 +296,88 @@ class CarInstallerTests(unittest.TestCase):
         """Failed before any application write: nothing remounted, nothing created on the unit."""
         self.fails(result)
         self.assertEqual(self.remounts(),[],result.stdout)
-        for name in ['DEV_BACKUP','NAV_DEV_BACKUP']:
-            self.assertFalse(self.paths[name].exists(),result.stdout)
+        self.assertFalse(self.paths['DEV_BACKUP'].exists(),result.stdout)
 
     def assert_untouched(self,result):
         self.assert_no_write(result)
-        self.assertEqual(self.img.read_bytes(),self.old,result.stdout);self.assertEqual(self.nav.read_bytes(),self.navold,result.stdout)
+        self.assertEqual(self.img.read_bytes(),self.old,result.stdout);self.assertEqual(self.splash.read_bytes(),self.b2,result.stdout)
 
-    def assert_state(self, result, skin, nav):
-        self.assertEqual(self.img.read_bytes(),self.old if skin=='v5' else self.new,result.stdout)
-        self.assertEqual(self.nav.read_bytes(),self.navold if nav=='original' else self.navnew,result.stdout)
-        self.assertIn(f'FINAL_STATE SKIN={skin} NAV={nav}',result.stdout)
+    def assert_files(self, result, skin, splash):
+        self.assertEqual(self.img.read_bytes(),self.old if skin=='v6' else self.new,result.stdout)
+        self.assertEqual(self.splash.read_bytes(),self.b2 if splash=='b2' else self.anim,result.stdout)
+
+    def assert_state(self, result, skin, splash):
+        self.assert_files(result,skin,splash)
+        self.assertIn(f'FINAL_STATE SKIN={skin} SPLASH={splash}',result.stdout)
 
     def assert_no_leftovers(self):
-        self.assertFalse([p for name in ['STAGE','RESTORE_STAGE','NAV_STAGE','NAV_RESTORE_STAGE'] for p in [self.paths[name]] if p.exists()])
-        self.assertFalse(list(self.app.rglob('*.partial'))+list(self.sd.rglob('*.partial')))
+        self.assertFalse([p for name in ['STAGE','RESTORE_STAGE','SPLASH_STAGE','SPLASH_RESTORE_STAGE'] for p in [self.paths[name]] if p.exists()])
+        self.assertFalse(list(self.app.rglob('*.partial'))+list(self.sd.rglob('*.partial'))+list(self.persist.rglob('*.partial')))
 
     def assert_app_read_only(self):
         mounts=self.remounts()
         if mounts:self.assertEqual(mounts[-1],'-ur')
 
+    def forget_renames(self):
+        for p in list(self.root.glob('renamed_*'))+list(self.root.glob('persist_is_rw')):p.unlink()
+
     def install(self):
         self.marker();r=self.passes(self.run_engine())
-        self.unmark()
-        for p in self.root.glob('renamed_*'):p.unlink()
+        self.unmark();self.forget_renames()
         return r
+
+    def restore(self):
+        self.marker('RESTORE_V6');return self.run_engine()
 
     def snapshot(self, base):
         return {p.relative_to(base):p.read_bytes() for p in base.rglob('*') if p.is_file()}
 
     # ---- precheck ----
 
-    def test_default_precheck_never_changes_application(self):
-        before=self.snapshot(self.app)
+    def test_default_precheck_writes_only_sd_backups(self):
+        before=self.snapshot(self.app),self.snapshot(self.persist)
         r=self.passes(self.run_engine())
-        for line in ['MODE=PRECHECK','PACKAGE_FILES_VERIFIED','SKIN_TARGET=','STATE=v5','NAV_TARGET=','STATE=original','ATTR=777 0 0',
-                     'CURRENT_STATE SKIN=v5 NAV=original','PRECHECK_OK APPLICATION_WRITES=0','END=PRECHECK_COMPLETE_NOT_INSTALL_AUTHORIZATION']:
+        for line in ['MODE=PRECHECK','TARGET='+posix(self.img),'ATTR=640 0 0','STATE=b2','ATTR=644 0 0',
+                     'PERSIST_MOUNT=','SPLASH_SD_BACKUP_VERIFIED=','PRECHECK_OK APPLICATION_WRITES=0','END=PRECHECK_COMPLETE_NOT_INSTALL_AUTHORIZATION']:
             self.assertIn(line,r.stdout)
-        self.assertEqual(before,self.snapshot(self.app));self.assertEqual(self.remounts(),[])
-        self.assertFalse(list((self.v6/'backups').glob('*')) if (self.v6/'backups').exists() else [])
+        self.assertEqual(before,(self.snapshot(self.app),self.snapshot(self.persist)))
+        self.assertEqual(self.remounts()+self.remounts(self.persist),[])
+        self.assertEqual(sorted(p.name for p in (self.v7/'backups').iterdir()),
+                         ['splash_live_b2_before_v7.attrs','splash_live_b2_before_v7.canim'])
+        self.assertEqual(self.paths['SD_SPLASH_BACKUP'].read_bytes(),self.b2)
 
     def test_capacity_budget_covers_both_files(self):
         self.new=b'NEW'*7000;self.paths['PAYLOAD'].write_bytes(self.new)
-        self.navnew=b'NAV'*3000;self.paths['NAV_PAYLOAD'].write_bytes(self.navnew)
+        self.anim=b'ANI'*3000;self.paths['SPLASH_PAYLOAD'].write_bytes(self.anim)
         k=lambda data:(len(data)+1023)//1024
         r=self.passes(self.run_engine())
-        app=102400+sum(k(o)+k(n)+k(max(o,n,key=len)) for o,n in [(self.old,self.new),(self.navold,self.navnew)])
-        sd=8192+sum(k(max(o,n,key=len)) for o,n in [(self.old,self.new),(self.navold,self.navnew)])
-        self.assertIn(f'APP_REQUIRED_KIB={app}',r.stdout);self.assertIn(f'SD_REQUIRED_KIB={sd}',r.stdout)
-        self.install();self.marker('RESTORE_V5');r=self.passes(self.run_engine())
-        app=102400+sum(k(o)+k(max(o,n,key=len)) for o,n in [(self.old,self.new),(self.navold,self.navnew)])
-        self.assertIn(f'APP_REQUIRED_KIB={app}',r.stdout)
+        self.assertIn(f'APP_REQUIRED_KIB={102400+k(self.old)+k(self.new)+k(self.new)}',r.stdout)
+        self.assertIn(f'SD_REQUIRED_KIB={8192+k(self.new)}',r.stdout)
+        self.assertIn(f'PERSIST_REQUIRED_KIB={512+k(self.b2)+k(self.anim)}',r.stdout)
 
-    def test_precheck_reports_installed_and_mixed_states(self):
-        for skin,nav in [('v6','neoui'),('v6','original'),('v5','neoui')]:
-            with self.subTest(skin=skin,nav=nav):
+    def test_precheck_accepts_installed_and_mixed_states(self):
+        for skin,splash in [('v7','v7'),('v7','b2'),('v6','v7')]:
+            with self.subTest(skin=skin,splash=splash):
                 self.reset()
-                if skin=='v6':self.img.write_bytes(self.new)
-                if nav=='neoui':self.nav.write_bytes(self.navnew)
-                r=self.passes(self.run_engine());self.assertIn(f'CURRENT_STATE SKIN={skin} NAV={nav}',r.stdout)
-                self.marker();r=self.fails(self.run_engine());self.assertIn('use RESTORE_V5 first',r.stdout);self.assertEqual(self.remounts(),[])
+                if skin=='v7':self.img.write_bytes(self.new)
+                if splash=='v7':self.splash.write_bytes(self.anim)
+                r=self.passes(self.run_engine());self.assertIn('PRECHECK_OK',r.stdout)
+                self.marker();r=self.fails(self.run_engine())
+                self.assertIn('INSTALL requires exact v6 predecessor' if skin=='v7' else 'INSTALL requires the B2 start animation',r.stdout)
+                self.assertEqual(self.remounts(),[]);self.assert_files(r,skin,splash)
 
     def test_every_missing_command_is_reported_at_once(self):
         (self.bin/'wc').unlink();(self.bin/'on').unlink();r=self.fails(self.run_engine())
         self.assertIn('missing dependency: on wc',r.stdout)
 
     def test_global_faults_stop_before_any_write(self):
-        for failure in ['firmware_fail','firmware_wrong','mu_wrong','app_low','sd_low','df_ambiguous']:
+        for failure in ['firmware_fail','firmware_wrong','mu_wrong','app_low','sd_low','df_ambiguous','persist_low',
+                        'persist_df_ambiguous','persist_mount_missing']:
             with self.subTest(failure=failure):
                 self.reset();self.marker();self.flag(failure);self.assert_untouched(self.run_engine())
 
     def test_per_file_faults_stop_before_any_write(self):
-        for failure in ['S_payload_hash_fail','N_payload_hash_fail','S_target_hash_fail','N_target_hash_fail','S_sd_copy_fail','N_sd_copy_fail']:
+        for failure in ['S_payload_hash_fail','P_payload_hash_fail','S_target_hash_fail','P_target_hash_fail','S_sd_copy_fail','P_sd_copy_fail']:
             with self.subTest(failure=failure):
                 self.reset();self.marker();self.flag(failure);self.assert_untouched(self.run_engine());self.assert_no_leftovers()
 
@@ -364,36 +391,37 @@ class CarInstallerTests(unittest.TestCase):
                     self.assert_untouched(self.run_engine())
 
     def test_unrecognised_targets_and_metadata(self):
-        for scenario in ['skin_unknown','skin_missing','nav_unknown','nav_missing','config_changed','config_missing','metadata','reader']:
+        for scenario in ['skin_unknown','skin_missing','splash_unknown','splash_factory','splash_missing','metadata','reader']:
             for armed in [False,True]:
                 with self.subTest(scenario=scenario,armed=armed):
                     self.reset()
                     if armed:self.marker()
                     if scenario=='skin_unknown':self.img.write_bytes(b'UNKNOWN')
                     elif scenario=='skin_missing':self.img.unlink()
-                    elif scenario=='nav_unknown':self.nav.write_bytes(b'UNKNOWN')
-                    elif scenario=='nav_missing':self.nav.unlink()
-                    elif scenario=='config_changed':self.config.write_bytes(b'OTHER')
-                    elif scenario=='config_missing':self.config.unlink()
+                    elif scenario=='splash_unknown':self.splash.write_bytes(b'UNKNOWN')
+                    # The factory animation is not a known state of this release.
+                    elif scenario=='splash_factory':self.splash.write_bytes(b'SYNTHETIC_FACTORY')
+                    elif scenario=='splash_missing':self.splash.unlink()
                     elif scenario=='metadata':(self.skin/'images.res').write_bytes(b'UNKNOWN')
                     else:self.paths['PC'].unlink()
                     r=self.run_engine();self.assert_no_write(r);self.assertNotIn('PRECHECK_OK',r.stdout)
 
     def test_markers_leftovers_and_invalid_backups_stop_install(self):
-        files=['STAGE','RESTORE_STAGE','SD_BACKUP.partial','SD_NEW_BACKUP.partial','DEV_BACKUP','SD_BACKUP','SD_NEW_BACKUP']
-        for scenario in ['conflict','diagnostic']+files+['NAV_'+f for f in files]:
+        files=['STAGE','RESTORE_STAGE','SD_BACKUP.partial','SD_V7_BACKUP.partial','DEV_BACKUP','SD_BACKUP','SD_V7_BACKUP',
+               'SPLASH_STAGE','SPLASH_RESTORE_STAGE','SD_SPLASH_BACKUP.partial','SD_SPLASH_BACKUP']
+        for scenario in ['conflict','diagnostic']+files:
             with self.subTest(scenario=scenario):
                 self.reset();self.marker()
-                if scenario=='conflict':self.marker('RESTORE_V5')
+                if scenario=='conflict':self.marker('RESTORE_V6')
                 elif scenario=='diagnostic':self.marker('DIAGNOSTIC_ONLY')
                 else:
                     name,_,suffix=scenario.partition('.')
                     p=Path(str(self.paths[name])+('.'+suffix if suffix else ''));p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(b'PARTIAL')
-                r=self.run_engine();self.fails(r);self.assertEqual(self.remounts(),[],r.stdout)
-                self.assertEqual(self.img.read_bytes(),self.old);self.assertEqual(self.nav.read_bytes(),self.navold)
+                # A planted unit backup exists by definition, so only the targets and remounts are checked.
+                r=self.fails(self.run_engine());self.assertEqual(self.remounts(),[],r.stdout);self.assert_files(r,'v6','b2')
 
     def test_differing_sd_attribute_record_is_refused(self):
-        for name in ['SD_ATTR','NAV_SD_ATTR']:
+        for name in ['SD_ATTR','SD_SPLASH_ATTR']:
             with self.subTest(name=name):
                 self.reset();self.marker();self.paths[name].parent.mkdir(parents=True,exist_ok=True);self.paths[name].write_text('755 1 1\n')
                 self.assert_untouched(self.run_engine())
@@ -401,34 +429,35 @@ class CarInstallerTests(unittest.TestCase):
     # ---- gates and entry points ----
 
     def test_each_release_gate_alone_blocks_install_and_restore(self):
-        for gate in ['approved','skin_confirmed','nav_approved']:
+        for gate in ['approved','skin_confirmed']:
             with self.subTest(gate=gate,mode='install'):
                 self.reset();self.marker();setattr(self,gate,0);r=self.run_engine();self.assert_untouched(r);self.assertIn('RELEASE_LOCKED',r.stdout)
             with self.subTest(gate=gate,mode='restore'):
-                self.reset();self.install();setattr(self,gate,0);self.marker('RESTORE_V5');r=self.fails(self.run_engine())
-                self.assertIn('RELEASE_LOCKED',r.stdout);self.assertEqual(self.img.read_bytes(),self.new);self.assertEqual(self.nav.read_bytes(),self.navnew)
+                self.reset();self.install();setattr(self,gate,0);self.marker('RESTORE_V6');r=self.fails(self.run_engine())
+                self.assertIn('RELEASE_LOCKED',r.stdout);self.assert_files(r,'v7','v7')
                 self.assertEqual(self.remounts(),['-uw','-ur'])
 
     def real_runner(self, unlocked=False):
         text=(SOURCE/'run.sh.in').read_text(encoding='utf-8')
-        core=self.v6/'installer_core.sh';core.write_bytes((SOURCE/'installer_core.sh').read_bytes())
+        core=self.v7/'installer_core.sh';core.write_bytes((SOURCE/'installer_core.sh').read_bytes())
         for key,value in self.constants().items():text=text.replace(f'@{key}@',value)
         text=text.replace('@CORE_SHA@',hashlib.sha1(core.read_bytes()).hexdigest()).replace('@RELEASE_ID@','fixture')
         self.assertNotRegex(text,r'@[A-Z0-9_]+@')
-        names={'PAYLOAD':'payloads/NeoUI_v6_skin3.mcf','NAV_PAYLOAD':'payloads/NeoUI_v6_nav_images.cff',
-               'REF_V5':'references/skin3_v5_payload_reference.mcf','REF_V4':'references/skin3_v4_payload_reference.mcf',
-               'REF_V3':'references/skin3_v3_payload_reference.mcf','REF_MIB':'references/skin3_MIB_pre_NeoUI_backup.mcf',
-               'REF_NAV':'references/nav_images_original_reference.cff'}
-        for name,data in self.package_files():(self.v6/names[name]).write_bytes(data)
+        names={'PAYLOAD':'payloads/NeoUI_v7_skin3.mcf','SPLASH_PAYLOAD':'payloads/NeoUI_v7_splash.canim',
+               'REF_V6':'references/skin3_v6_payload_reference.mcf','REF_V5':'references/skin3_v5_payload_reference.mcf',
+               'REF_V4':'references/skin3_v4_payload_reference.mcf','REF_V3':'references/skin3_v3_payload_reference.mcf',
+               'REF_MIB':'references/skin3_MIB_pre_NeoUI_backup.mcf','REF_SPLASH':'references/splash_b2_reference.canim'}
+        for name,data in self.package_files():(self.v7/names[name]).write_bytes(data)
         # Only device locations are redirected; every relative path comes from the template.
         for line,value in [('SD=/net/mmx/fs/sda0','SD='+shlex.quote(posix(self.sd))),('APP=/net/mmx/mnt/app','APP='+shlex.quote(posix(self.app))),
+                           ('PERSIST=/net/mmx/mnt/persist','PERSIST='+shlex.quote(posix(self.persist))),
                            ('SHA=/net/rcc/usr/bin/sha1sum','SHA='+shlex.quote(posix(self.paths['SHA'])))]:
             self.assertIn(line+'\n',text);text=text.replace(line+'\n',value+'\n')
         text=text.replace('export PATH\n','PATH='+shlex.quote(posix(self.bin))+'\nexport PATH\n'+KSH_ALIASES)
         if unlocked:
             import package_car_run
             text=package_car_run.unlock_runner(text)
-        run=self.v6/'run.sh';put(run,text)
+        run=self.v7/'run.sh';put(run,text)
         def call():
             self.__class__.runs+=1
             return subprocess.run([SHELL,posix(run)],env=self.env,text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=TIMEOUT)
@@ -436,282 +465,259 @@ class CarInstallerTests(unittest.TestCase):
 
     def test_unlocked_entry_installs_only_with_marker_and_restores(self):
         call=self.real_runner(unlocked=True)
-        r=self.passes(call());self.assertEqual(self.img.read_bytes(),self.old);self.assertEqual(self.nav.read_bytes(),self.navold)
-        self.marker();r=self.passes(call());self.assertIn('INSTALL_COMPLETED',r.stdout);self.assert_state(r,'v6','neoui')
-        self.unmark();self.marker('RESTORE_V5')
-        r=self.passes(call());self.assertIn('RESTORE_COMPLETED',r.stdout);self.assert_state(r,'v5','original')
+        r=self.passes(call());self.assert_files(r,'v6','b2')
+        self.marker();r=self.passes(call());self.assertIn('INSTALL_COMPLETED',r.stdout);self.assert_state(r,'v7','v7')
+        self.unmark();self.marker('RESTORE_V6')
+        r=self.passes(call());self.assertIn('RESTORE_COMPLETED',r.stdout);self.assert_state(r,'v6','b2')
 
     def test_real_run_template_stays_locked(self):
         call=self.real_runner()
-        r=self.passes(call());self.assertIn('PRECHECK_COMPLETE_NOT_INSTALL_AUTHORIZATION',r.stdout);self.assertIn('NAV_APPROVED=0',r.stdout)
+        r=self.passes(call());self.assertIn('PRECHECK_COMPLETE_NOT_INSTALL_AUTHORIZATION',r.stdout);self.assertIn('RELEASE_APPROVED=0',r.stdout)
         self.marker();r=call();self.assert_untouched(r);self.assertIn('RELEASE_LOCKED',r.stdout)
 
-    def test_approval_covers_only_the_exact_skin_and_navigation_file(self):
+    def test_approval_covers_only_the_exact_skin_and_start_animation(self):
         import package_car_run as p
         path=self.root/'approval.json'
-        self.assertIsNone(p.approval_for('a'*64,'n'*64,path))
+        self.assertIsNone(p.approval_for('a'*64,'s'*64,path))
         skin=dict(candidate_sha256='a'*64,date='d',approval='a',selected_skin3_evidence='s',precheck_evidence='p')
-        # A skin-only approval, as recorded for v5, cannot unlock a package that writes the navigation file.
-        path.write_text(json.dumps(skin));self.assertIsNone(p.approval_for('a'*64,'n'*64,path))
-        full=dict(skin,nav_sha256='n'*64,nav_approval='yes',nav_precheck_evidence='e')
+        path.write_text(json.dumps(skin));self.assertIsNone(p.approval_for('a'*64,'s'*64,path))
+        # A record of an earlier release, which names a navigation file, unlocks nothing.
+        path.write_text(json.dumps(dict(skin,nav_sha256='s'*64,nav_approval='y')));self.assertIsNone(p.approval_for('a'*64,'s'*64,path))
+        full=dict(skin,splash_sha256='s'*64)
         path.write_text(json.dumps(full))
-        self.assertTrue(p.approval_for('a'*64,'n'*64,path))
-        self.assertIsNone(p.approval_for('b'*64,'n'*64,path));self.assertIsNone(p.approval_for('a'*64,'m'*64,path))
-        for field in ['approval','precheck_evidence','nav_approval','nav_precheck_evidence']:
+        self.assertTrue(p.approval_for('a'*64,'s'*64,path))
+        self.assertIsNone(p.approval_for('b'*64,'s'*64,path));self.assertIsNone(p.approval_for('a'*64,'t'*64,path))
+        for field in ['date','approval','selected_skin3_evidence','precheck_evidence']:
             path.write_text(json.dumps(dict(full,**{field:''})))
-            with self.assertRaises(ValueError):p.approval_for('a'*64,'n'*64,path)
+            with self.assertRaises(ValueError):p.approval_for('a'*64,'s'*64,path)
 
-    def test_v6_never_names_the_start_animation(self):
+    def test_v7_never_names_the_navigation_file(self):
         for name in ['installer_core.sh','run.sh.in','command.sh']:
             text=(SOURCE/name).read_text(encoding='utf-8').lower()
-            for word in ['splash','persist/','canim']:
+            for word in ['navigation','images.cff','nav_','factory']:
                 self.assertNotIn(word,text,name)
 
     # ---- install ----
 
     def test_install_then_restore_and_repeated_install_guard(self):
-        self.marker();r=self.passes(self.run_engine());self.assert_state(r,'v6','neoui');self.assert_no_leftovers()
-        for name,data in [('SD_BACKUP',self.old),('DEV_BACKUP',self.old),('NAV_SD_BACKUP',self.navold),('NAV_DEV_BACKUP',self.navold)]:
+        self.marker();r=self.passes(self.run_engine());self.assert_state(r,'v7','v7');self.assert_no_leftovers()
+        for name,data in [('SD_BACKUP',self.old),('DEV_BACKUP',self.old),('SD_SPLASH_BACKUP',self.b2)]:
             self.assertEqual(self.paths[name].read_bytes(),data)
-        self.assertEqual(self.paths['SD_ATTR'].read_text().strip(),'640 0 0');self.assertEqual(self.paths['NAV_SD_ATTR'].read_text().strip(),'777 0 0')
-        self.assertEqual(self.remounts(),['-uw','-ur'])
-        # Both files are staged and verified before the first rename, and both backups precede it.
-        ops=self.ops();first=ops.index(f'mv {posix(self.paths["STAGE"])} {posix(self.img)}')
-        for name in ['STAGE','NAV_STAGE','DEV_BACKUP','NAV_SD_BACKUP']:
-            self.assertTrue([i for i,line in enumerate(ops[:first]) if posix(self.paths[name]) in line],name)
-        r=self.fails(self.run_engine());self.assertIn('requires the exact v5',r.stdout)
-        self.unmark();self.marker('RESTORE_V5')
-        r=self.passes(self.run_engine());self.assert_state(r,'v5','original');self.assert_no_leftovers()
-        self.assertEqual(self.paths['SD_NEW_BACKUP'].read_bytes(),self.new);self.assertEqual(self.paths['NAV_SD_NEW_BACKUP'].read_bytes(),self.navnew)
-        self.assertEqual(self.splash.read_bytes(),b'SYNTHETIC_ANIMATION')
-        self.assertFalse([x for x in self.ops() if 'persist' in x or 'splash' in x])
-        self.unmark('RESTORE_V5');self.marker();r=self.passes(self.run_engine());self.assert_state(r,'v6','neoui')
+        self.assertEqual(self.paths['SD_ATTR'].read_text().strip(),'640 0 0');self.assertEqual(self.paths['SD_SPLASH_ATTR'].read_text().strip(),'644 0 0')
+        self.assertEqual(self.remounts(),['-uw','-ur']);self.assertEqual(self.remounts(self.persist),[])
+        self.assertIn('PERSIST_STATE=writable_without_remount',r.stdout)
+        # The animation is staged before the skin is touched and renamed only after the skin.
+        ops=self.ops();index=lambda text:next(i for i,line in enumerate(ops) if line.startswith(text))
+        stage=index(f'cp {posix(self.paths["SPLASH_PAYLOAD"])} ');rw=index('mount -uw '+posix(self.app))
+        skin=index(f'mv {posix(self.paths["STAGE"])} ');anim=index(f'mv {posix(self.paths["SPLASH_STAGE"])} ')
+        self.assertTrue(stage<rw<skin<anim,ops)
+        r=self.fails(self.run_engine());self.assertIn('requires exact v6',r.stdout)
+        self.unmark();self.forget_renames();self.marker('RESTORE_V6')
+        r=self.passes(self.run_engine());self.assert_state(r,'v6','b2');self.assert_no_leftovers()
+        self.assertEqual(self.paths['SD_V7_BACKUP'].read_bytes(),self.new)
+        self.assertEqual(self.nav.read_bytes(),b'SYNTHETIC_NAV')
+        self.assertFalse([x for x in self.ops() if 'images.cff' in x])
+        self.unmark('RESTORE_V6');self.forget_renames();self.marker();r=self.passes(self.run_engine());self.assert_state(r,'v7','v7')
 
     def foreign_stage_owner(self, name='STAGE'):
         (self.root/'meta'/(self.paths[name].name+'.owner')).write_text('5 5\n')
 
     def test_unit_without_chown_installs_when_owner_already_matches(self):
         (self.bin/'chown').unlink();self.marker();r=self.passes(self.run_engine())
-        self.assertIn('CHOWN=missing',r.stdout);self.assert_state(r,'v6','neoui')
+        self.assertIn('CHOWN=missing',r.stdout);self.assert_state(r,'v7','v7')
 
     def test_unit_without_chown_refuses_a_differing_owner(self):
-        for name in ['STAGE','NAV_STAGE']:
+        for name in ['STAGE','SPLASH_STAGE']:
             with self.subTest(name=name):
                 self.reset();(self.bin/'chown').unlink();self.foreign_stage_owner(name);self.marker();r=self.fails(self.run_engine())
-                self.assert_state(r,'v5','original');self.assert_app_read_only()
+                self.assert_state(r,'v6','b2');self.assert_app_read_only()
 
-    def test_failures_before_the_first_rename_change_neither_file(self):
-        for target in 'SN':
-            for failure in ['device_backup_fail','stage_copy_fail','stage_corrupt','stage_hash_fail','chmod_fail','chown_fail',
-                            'sync_before_rename_fail','signal_staging']:
-                with self.subTest(target=target,failure=failure):
-                    self.reset();self.marker();self.flag(f'{target}_{failure}')
-                    if failure=='chown_fail':self.foreign_stage_owner('STAGE' if target=='S' else 'NAV_STAGE')
-                    r=self.fails(self.run_engine());self.assert_state(r,'v5','original');self.assert_no_leftovers()
-                    self.assert_app_read_only();self.assertNotIn('renamed',' '.join(p.name for p in self.root.iterdir()))
+    def test_failures_before_the_skin_rename_change_neither_file(self):
+        cases=[('S',f) for f in ['device_backup_fail','stage_copy_fail','stage_corrupt','stage_hash_fail','chmod_fail','chown_fail',
+                                 'sync_before_rename_fail','signal_staging','rename_fail']]
+        cases+=[('P',f) for f in ['stage_copy_fail','stage_corrupt','stage_hash_fail','chmod_fail','chown_fail','signal_staging']]
+        for target,failure in cases:
+            with self.subTest(target=target,failure=failure):
+                self.reset();self.marker();self.flag(f'{target}_{failure}')
+                if failure=='chown_fail':self.foreign_stage_owner('STAGE' if target=='S' else 'SPLASH_STAGE')
+                r=self.fails(self.run_engine());self.assert_state(r,'v6','b2');self.assert_no_leftovers();self.assert_app_read_only()
         with self.subTest('remount refused'):
-            self.reset();self.marker();self.flag('rw_fail');r=self.fails(self.run_engine());self.assert_state(r,'v5','original')
+            self.reset();self.marker();self.flag('rw_fail');r=self.fails(self.run_engine());self.assert_state(r,'v6','b2');self.assert_no_leftovers()
 
-    def test_rename_failure_of_either_file_leaves_both_on_the_predecessor(self):
-        for target in 'SN':
-            for failure in ['rename_fail','rename_corrupt','final_hash_fail','final_attrs_wrong','rename_then_error','signal_after_rename']:
-                with self.subTest(target=target,failure=failure):
-                    self.reset();self.marker();self.flag(f'{target}_{failure}');r=self.fails(self.run_engine())
-                    self.assert_state(r,'v5','original');self.assert_no_leftovers();self.assert_app_read_only()
-                    if failure!='rename_fail':
-                        self.assertIn(('SKIN' if target=='S' else 'NAV')+'_ROLLBACK_VERIFIED=',r.stdout)
-                    if target=='N':
-                        self.assertIn('SKIN_RESULT=rolling_back_because_the_other_file_failed',r.stdout)
-                        self.assertIn('SKIN_ROLLBACK_VERIFIED=',r.stdout)
-                    else:self.assertIn('NAV_RESULT=target_not_replaced',r.stdout)
+    def test_skin_failures_after_rename_roll_back_exact_bytes(self):
+        for failure in ['rename_corrupt','final_hash_fail','final_attrs_wrong','rename_then_error','signal_after_rename']:
+            with self.subTest(failure=failure):
+                self.reset();self.marker();self.flag('S_'+failure);r=self.fails(self.run_engine())
+                self.assert_state(r,'v6','b2');self.assertIn('ROLLBACK_VERIFIED=',r.stdout);self.assert_no_leftovers();self.assert_app_read_only()
+                self.assertEqual(self.paths['DEV_BACKUP'].read_bytes(),self.old)
+
+    def test_animation_failure_keeps_the_new_skin_and_restore_returns_it(self):
+        # As in v5: the two files are not one transaction once the skin is committed.
+        for failure in ['rename_fail','rename_corrupt','final_hash_fail','final_attrs_wrong','rename_then_error','signal_after_rename']:
+            with self.subTest(failure=failure):
+                self.reset();self.marker();self.flag('P_'+failure);r=self.fails(self.run_engine())
+                self.assert_state(r,'v7','b2');self.assert_no_leftovers();self.assert_app_read_only()
+                self.assertIn('REPLACEMENT_RESULT=new_bytes_verified_in_place',r.stdout)
+                if failure!='rename_fail':self.assertIn('SPLASH_ROLLBACK_VERIFIED=',r.stdout)
+                self.unflag('P_'+failure);self.unmark();self.forget_renames()
+                r=self.passes(self.restore());self.assert_state(r,'v6','b2')
 
     def test_signal_or_sync_failure_does_not_break_rollback(self):
-        # The navigation file is rolled back first, the skin second.
-        for target,failure in [('S','signal_during_rollback'),('S','sync_after_rollback_fail'),('N','signal_during_rollback')]:
-            with self.subTest(target=target,failure=failure):
-                self.reset();self.marker();self.flag('N_rename_corrupt',f'{target}_{failure}');r=self.fails(self.run_engine())
-                self.assert_state(r,'v5','original');self.assertNotIn('ROLLBACK_FAILED',r.stdout)
-
-    def test_sync_that_keeps_failing_stops_the_second_rollback_and_restore_recovers(self):
-        # Nothing is renamed over a working file unless sync succeeded; the verified new skin stays, and this is said.
-        self.marker();self.flag('N_rename_corrupt','N_sync_after_rollback_fail');r=self.fails(self.run_engine())
-        self.assertIn('NAV_ROLLBACK_VERIFIED=',r.stdout);self.assertIn('CRITICAL=SKIN_ROLLBACK_FAILED',r.stdout)
-        self.assert_state(r,'v6','original');self.assertIn('MIXED_STATE=',r.stdout)
-        self.unflag('N_rename_corrupt','N_sync_after_rollback_fail');self.unmark()
-        r=self.passes(self.restore());self.assert_state(r,'v5','original');self.assert_no_leftovers()
+        for flags in [('S_rename_corrupt','S_signal_during_rollback'),('S_rename_corrupt','S_sync_after_rollback_fail'),
+                      ('P_rename_corrupt','P_signal_during_rollback')]:
+            with self.subTest(flags=flags):
+                self.reset();self.marker();self.flag(*flags);r=self.fails(self.run_engine())
+                self.assert_files(r,'v6' if flags[0].startswith('S') else 'v7','b2');self.assertNotIn('ROLLBACK_FAILED',r.stdout)
 
     def test_failed_write_leaves_no_partial_file_and_next_run_succeeds(self):
-        for failure in ['N_sd_copy_fail','N_device_backup_fail','N_stage_copy_fail','S_rename_fail','N_rename_fail']:
+        for failure in ['P_sd_copy_fail','S_sd_copy_fail','S_device_backup_fail','S_stage_copy_fail','S_rename_fail','P_stage_copy_fail']:
             with self.subTest(failure=failure):
                 self.reset();self.marker();self.flag(failure);self.fails(self.run_engine());self.assert_no_leftovers()
-                self.unflag(failure);r=self.passes(self.run_engine());self.assert_state(r,'v6','neoui')
+                self.unflag(failure);r=self.passes(self.run_engine());self.assert_state(r,'v7','v7')
 
-    def test_failed_rollback_is_reported_critical_and_the_other_file_still_returns(self):
+    def test_failed_rollback_is_reported_critical(self):
         for failure in ['rollback_copy_fail','rollback_rename_fail','rollback_corrupt']:
-            for target in 'SN':
+            for target,label in [('S','CRITICAL=ROLLBACK_FAILED'),('P','CRITICAL=SPLASH_ROLLBACK_FAILED')]:
                 with self.subTest(target=target,failure=failure):
-                    self.reset();self.marker();self.flag('N_rename_corrupt',f'{target}_{failure}');r=self.fails(self.run_engine())
-                    label,other=('SKIN','NAV') if target=='S' else ('NAV','SKIN')
-                    self.assertIn(f'CRITICAL={label}_ROLLBACK_FAILED',r.stdout);self.assertIn(f'{other}_ROLLBACK_VERIFIED=',r.stdout)
-                    if target=='N':self.assertEqual(self.img.read_bytes(),self.old)
-                    else:self.assertEqual(self.nav.read_bytes(),self.navold)
-                    for name,data in [('SD_BACKUP',self.old),('DEV_BACKUP',self.old),('NAV_SD_BACKUP',self.navold),('NAV_DEV_BACKUP',self.navold)]:
+                    self.reset();self.marker();self.flag(f'{target}_rename_corrupt',f'{target}_{failure}');r=self.fails(self.run_engine())
+                    self.assertIn(label,r.stdout)
+                    for name,data in [('SD_BACKUP',self.old),('DEV_BACKUP',self.old),('SD_SPLASH_BACKUP',self.b2)]:
                         self.assertEqual(self.paths[name].read_bytes(),data)
 
-    def test_read_only_remount_failure_is_distinct_from_no_write(self):
+    def test_read_only_application_remount_failure_is_distinct_from_no_write(self):
         self.marker();self.flag('ro_fail');r=self.fails(self.run_engine())
-        self.assert_state(r,'v6','neoui');self.assertIn('INSTALL_BYTES_VERIFIED_BUT_REMOUNT_FAILED',r.stdout)
+        # The skin is in place; the animation is not renamed after this failure.
+        self.assert_state(r,'v7','b2');self.assertIn('INSTALL_BYTES_VERIFIED_BUT_REMOUNT_FAILED',r.stdout)
         self.assertIn('CRITICAL=APP_REMOUNT_RO_FAILED',r.stdout);self.assertNotIn('ROLLBACK',r.stdout)
 
-    def test_signal_after_both_files_are_committed_keeps_both(self):
+    def test_signal_after_skin_commit_keeps_the_new_skin(self):
         self.marker();self.flag('signal_at_app_ro');r=self.fails(self.run_engine())
-        self.assert_state(r,'v6','neoui');self.assertNotIn('ROLLBACK',r.stdout);self.assert_app_read_only()
+        self.assert_state(r,'v7','b2');self.assertNotIn('ROLLBACK',r.stdout);self.assert_app_read_only();self.assert_no_leftovers()
+
+    # ---- persist filesystem ----
+
+    def test_read_only_persist_is_remounted_and_returned_read_only(self):
+        self.marker();self.flag('persist_read_only');r=self.passes(self.run_engine());self.assert_state(r,'v7','v7')
+        self.assertIn('PERSIST_STATE=read_only',r.stdout);self.assertEqual(self.remounts(self.persist),['-uw','-ur'])
+
+    def test_persist_faults_leave_the_application_untouched(self):
+        for flags in [('persist_read_only','persist_rw_fail'),('persist_cp_fail',)]:
+            with self.subTest(flags=flags):
+                self.reset();self.marker();self.flag(*flags);r=self.fails(self.run_engine());self.assert_state(r,'v6','b2')
+                self.assertEqual(self.remounts(),[],r.stdout);self.assert_no_leftovers()
+
+    def test_persist_remount_read_only_failure_is_critical(self):
+        self.marker();self.flag('persist_read_only','persist_ro_fail');r=self.fails(self.run_engine())
+        self.assert_state(r,'v7','v7');self.assertIn('INSTALL_BYTES_VERIFIED_BUT_REMOUNT_FAILED',r.stdout)
+        self.assertIn('CRITICAL=PERSIST_REMOUNT_RO_FAILED',r.stdout)
 
     # ---- restore ----
 
-    def restore(self):
-        self.marker('RESTORE_V5');return self.run_engine()
-
     def test_restore_from_a_mixed_state(self):
-        for reverted,plan in [('img','PLAN SKIN_CHANGE=0 NAV_CHANGE=1'),('nav','PLAN SKIN_CHANGE=1 NAV_CHANGE=0')]:
+        for reverted,plan in [('img','PLAN SKIN_CHANGE=0 SPLASH_CHANGE=1'),('splash','PLAN SKIN_CHANGE=1 SPLASH_CHANGE=0')]:
             with self.subTest(reverted=reverted):
                 self.reset();self.install()
                 if reverted=='img':self.img.write_bytes(self.old)
-                else:self.nav.write_bytes(self.navold)
-                r=self.passes(self.restore());self.assertIn(plan,r.stdout);self.assert_state(r,'v5','original')
+                else:self.splash.write_bytes(self.b2)
+                r=self.passes(self.restore());self.assertIn(plan,r.stdout);self.assert_state(r,'v6','b2')
 
     def test_restore_with_nothing_changed(self):
         r=self.restore();self.assert_untouched(r);self.assertIn('nothing to restore',r.stdout)
 
-    def test_restore_skips_only_the_file_it_cannot_trust(self):
-        skips={'nav_unknown':'NAV','nav_missing':'NAV','nav_sd_missing':'NAV','nav_sd_bad':'NAV','nav_attrs_missing':'NAV','nav_hash_fail':'NAV',
-               'skin_unknown':'SKIN','skin_missing':'SKIN','skin_sd_missing':'SKIN','skin_attrs_wrong':'SKIN','metadata':'SKIN'}
-        for scenario,label in skips.items():
+    def test_restore_refuses_both_files_if_one_cannot_be_trusted(self):
+        # As in v5: there is no partial restore.
+        for scenario in ['skin_unknown','skin_missing','splash_unknown','splash_missing','skin_sd_missing','skin_sd_bad','skin_attrs_missing',
+                         'skin_attrs_wrong','splash_sd_missing','splash_sd_bad','splash_attrs_wrong','metadata']:
             with self.subTest(scenario=scenario):
-                self.reset();self.install()
-                if scenario=='nav_unknown':self.nav.write_bytes(b'SOMEONE_ELSES')
-                elif scenario=='nav_missing':self.nav.unlink()
-                elif scenario=='nav_sd_missing':self.paths['NAV_SD_BACKUP'].unlink()
-                elif scenario=='nav_sd_bad':self.paths['NAV_SD_BACKUP'].write_bytes(b'BAD')
-                elif scenario=='nav_attrs_missing':self.paths['NAV_SD_ATTR'].unlink()
-                elif scenario=='nav_hash_fail':self.flag('N_target_hash_fail')
-                elif scenario=='skin_unknown':self.img.write_bytes(b'SOMEONE_ELSES')
+                self.reset();self.install();mounts=self.remounts()
+                if scenario=='skin_unknown':self.img.write_bytes(b'SOMEONE_ELSES')
                 elif scenario=='skin_missing':self.img.unlink()
+                elif scenario=='splash_unknown':self.splash.write_bytes(b'SOMEONE_ELSES')
+                elif scenario=='splash_missing':self.splash.unlink()
                 elif scenario=='skin_sd_missing':self.paths['SD_BACKUP'].unlink()
+                elif scenario=='skin_sd_bad':self.paths['SD_BACKUP'].write_bytes(b'BAD')
+                elif scenario=='skin_attrs_missing':self.paths['SD_ATTR'].unlink()
                 elif scenario=='skin_attrs_wrong':self.paths['SD_ATTR'].write_text('777 0 0\n')
+                elif scenario=='splash_sd_missing':self.paths['SD_SPLASH_BACKUP'].unlink()
+                elif scenario=='splash_sd_bad':self.paths['SD_SPLASH_BACKUP'].write_bytes(b'BAD')
+                elif scenario=='splash_attrs_wrong':self.paths['SD_SPLASH_ATTR'].write_text('777 0 0\n')
                 else:(self.skin/'images.res').write_bytes(b'CHANGED')
-                skipped=self.nav if label=='NAV' else self.img
-                before=skipped.read_bytes() if skipped.exists() else None
-                r=self.restore();self.assertEqual(r.returncode,2,r.stdout)
-                self.assertIn(f'RESTORE_SKIPPED={label}',r.stdout);self.assertIn('END=RESTORE_PARTIAL',r.stdout);self.assertNotIn('RESTORE_COMPLETED',r.stdout)
-                self.assertEqual(skipped.read_bytes() if skipped.exists() else None,before,r.stdout)
-                if label=='NAV':self.assertEqual(self.img.read_bytes(),self.old,r.stdout)
-                else:self.assertEqual(self.nav.read_bytes(),self.navold,r.stdout)
-                self.assert_app_read_only()
+                files=[p.read_bytes() if p.exists() else None for p in [self.img,self.splash]]
+                r=self.fails(self.restore());self.assertEqual(self.remounts(),mounts,r.stdout)
+                self.assertEqual([p.read_bytes() if p.exists() else None for p in [self.img,self.splash]],files,r.stdout)
 
-    def test_restore_with_neither_file_trustworthy_writes_nothing(self):
-        self.install();self.img.write_bytes(b'X');self.nav.write_bytes(b'Y');mounts=self.remounts()
-        r=self.fails(self.restore());self.assertIn('nothing to restore; not restorable: SKIN NAV',r.stdout)
-        self.assertEqual(self.remounts(),mounts);self.assertEqual((self.img.read_bytes(),self.nav.read_bytes()),(b'X',b'Y'))
-
-    def test_restore_warns_about_config_and_unused_unit_backups_but_proceeds(self):
-        self.install();self.config.write_bytes(b'OTHER');self.paths['DEV_BACKUP'].write_bytes(b'BAD');self.paths['NAV_DEV_BACKUP'].write_bytes(b'BAD')
-        r=self.passes(self.restore());self.assertIn('WARNING=navigation resourceConfig.xml differs',r.stdout);self.assert_state(r,'v5','original')
-
-    def test_restore_failures_keep_what_is_already_restored_and_can_be_repeated(self):
-        cases=[('S','stage_copy_fail','v6','neoui'),('N','stage_copy_fail','v6','neoui'),('S','rename_fail','v6','neoui'),
-               ('S','rename_corrupt','v6','neoui'),('N','rename_fail','v5','neoui'),('N','rename_corrupt','v5','neoui'),
-               ('N','final_hash_fail','v5','neoui'),('N','signal_after_rename','v5','neoui'),('S','signal_after_rename','v6','neoui'),
-               ('N','sd_new_copy_fail','v6','neoui')]
-        for target,failure,skin,nav in cases:
+    def test_restore_failures_can_be_repeated(self):
+        cases=[('S','stage_copy_fail','v7','v7'),('S','rename_fail','v7','v7'),('S','rename_corrupt','v7','v7'),('S','sd_new_copy_fail','v7','v7'),
+               ('S','signal_after_rename','v7','v7'),('P','stage_copy_fail','v7','v7'),('P','rename_fail','v6','v7'),
+               ('P','rename_corrupt','v6','v7'),('P','final_hash_fail','v6','v7'),('P','signal_after_rename','v6','v7')]
+        for target,failure,skin,splash in cases:
             with self.subTest(target=target,failure=failure):
                 self.reset();self.install();self.flag(f'{target}_{failure}')
-                r=self.fails(self.restore());self.assertEqual(self.img.read_bytes(),self.old if skin=='v5' else self.new,r.stdout)
-                self.assertEqual(self.nav.read_bytes(),self.navold if nav=='original' else self.navnew,r.stdout)
-                self.assert_no_leftovers();self.assert_app_read_only()
-                self.unflag(f'{target}_{failure}')
-                r=self.passes(self.run_engine());self.assert_state(r,'v5','original')
-
-    def test_restore_requires_live_backups_when_nothing_else_can_be_done(self):
-        for name in ['SD_BACKUP','SD_ATTR','NAV_SD_BACKUP','NAV_SD_ATTR']:
-            with self.subTest(name=name):
-                self.reset();self.install()
-                # Put the other file back by hand, so the one without its backup is all that is left to do.
-                if name.startswith('NAV'):self.img.write_bytes(self.old)
-                else:self.nav.write_bytes(self.navold)
-                self.paths[name].unlink();mounts=self.remounts()
-                r=self.fails(self.restore());self.assertIn('nothing to restore',r.stdout);self.assertEqual(self.remounts(),mounts)
+                r=self.fails(self.restore());self.assert_files(r,skin,splash);self.assert_no_leftovers();self.assert_app_read_only()
+                self.unflag(f'{target}_{failure}');self.forget_renames()
+                r=self.passes(self.run_engine());self.assert_state(r,'v6','b2')
 
     # ---- interrupted runs ----
 
-    def test_power_loss_is_recovered_by_restore(self):
-        cases=[('S_power_loss_staging','v5','original'),('N_power_loss_staging','v5','original'),
-               ('S_power_loss_after_rename','v6','original'),('N_power_loss_after_rename','v6','neoui')]
-        for failure,skin,nav in cases:
+    def test_power_loss_leftovers_block_every_run_until_removed(self):
+        # As in v5: a restore does not clear temporary files of an interrupted run.
+        cases=[('P_power_loss_staging','v6','b2'),('S_power_loss_staging','v6','b2'),('S_power_loss_after_rename','v7','b2')]
+        for failure,skin,splash in cases:
             with self.subTest(failure=failure):
                 self.reset();self.marker();self.flag(failure);r=self.fails(self.run_engine())
-                self.assertNotIn('END=',r.stdout)
-                self.assertEqual(self.img.read_bytes(),self.old if skin=='v5' else self.new,r.stdout)
-                self.assertEqual(self.nav.read_bytes(),self.navold if nav=='original' else self.navnew,r.stdout)
-                self.unflag(failure)
-                if (skin,nav)!=('v6','neoui'):self.fails(self.run_engine())
-                self.unmark();r=self.passes(self.restore());self.assert_no_leftovers();self.assertIn('FINAL_STATE SKIN=v5 NAV=original',r.stdout)
-                self.unmark('RESTORE_V5');self.marker();r=self.passes(self.run_engine());self.assert_state(r,'v6','neoui')
+                self.assertNotIn('END=',r.stdout);self.assert_files(r,skin,splash)
+                self.unflag(failure);self.forget_renames();self.fails(self.run_engine())
+                self.unmark();r=self.fails(self.restore());self.assertIn('staging file exists',r.stdout);self.assert_files(r,skin,splash)
+                self.unmark('RESTORE_V6')
+                for name in ['STAGE','SPLASH_STAGE']:self.paths[name].unlink(missing_ok=True)
+                if skin=='v7':r=self.passes(self.restore());self.assert_state(r,'v6','b2')
+                else:self.marker();r=self.passes(self.run_engine());self.assert_state(r,'v7','v7')
 
-    def test_leftovers_are_cleared_only_by_restore_beside_a_known_file(self):
-        for name in ['STAGE','RESTORE_STAGE','NAV_STAGE','NAV_RESTORE_STAGE']:
-            with self.subTest(name=name):
-                self.reset();self.paths[name].write_bytes(b'PARTIAL')
-                self.fails(self.run_engine());self.assertTrue(self.paths[name].exists())
-                r=self.passes(self.restore());self.assertIn('LEFTOVER_REMOVED=',r.stdout);self.assert_state(r,'v5','original');self.assert_no_leftovers()
-                self.assert_app_read_only()
-        with self.subTest('beside an unrecognised file'):
-            self.reset();self.install();self.nav.write_bytes(b'SOMEONE_ELSES');self.paths['NAV_STAGE'].write_bytes(b'PARTIAL')
-            r=self.restore();self.assertEqual(r.returncode,2,r.stdout);self.assertTrue(self.paths['NAV_STAGE'].exists())
-        with self.subTest('removal fails'):
-            self.reset();self.paths['STAGE'].write_bytes(b'PARTIAL');self.flag('S_leftover_rm_fail')
-            r=self.fails(self.restore());self.assertIn('cannot remove leftover',r.stdout);self.assert_app_read_only()
-            self.assertEqual(self.img.read_bytes(),self.old)
+    def test_power_loss_after_the_last_rename_can_be_restored(self):
+        self.marker();self.flag('P_power_loss_after_rename');r=self.fails(self.run_engine())
+        self.assertNotIn('END=',r.stdout);self.assert_files(r,'v7','v7')
+        self.unflag('P_power_loss_after_rename');self.unmark();self.forget_renames()
+        r=self.passes(self.restore());self.assert_state(r,'v6','b2')
 
     # ---- launcher ----
 
     def run_launcher(self, extra=''):
         script=(SOURCE/'command.sh').read_text().replace('SD=/net/mmx/fs/sda0','SD='+shlex.quote(posix(self.sd)))
         script=script.replace('#!/bin/sh\n','#!/bin/sh\nexport PATH='+shlex.quote(posix(self.bin))+'\n',1)
-        run=self.v6/'run.sh'
+        run=self.v7/'run.sh'
         expected=hashlib.sha1(run.read_bytes()).hexdigest() if run.exists() else '0'*40
         if extra=='mismatch':expected='0'*40
         script=script.replace('@RUN_SHA@',expected).replace('SHA=/net/rcc/usr/bin/sha1sum','SHA='+shlex.quote(posix(self.paths['SHA'])))
-        if extra:script=script.replace('PROBE="$V6/.log-probe-$$"','PROBE="$V6/probe_fixture"')
+        if extra:script=script.replace('PROBE="$V7/.log-probe-$$"','PROBE="$V7/probe_fixture"')
         path=self.root/'launcher.sh';put(path,script)
         env=self.env|{'PATH':posix(self.bin)}
         self.__class__.runs+=1
         return subprocess.run([SHELL,posix(path)],env=env,text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=TIMEOUT)
 
     def test_launcher_logs_stdout_stderr_exit_and_appends_sessions(self):
-        put(self.v6/'run.sh','#!/bin/sh\necho STDOUT_SENTINEL\necho STDERR_SENTINEL >&2\nexit 7\n')
+        put(self.v7/'run.sh','#!/bin/sh\necho STDOUT_SENTINEL\necho STDERR_SENTINEL >&2\nexit 7\n')
         for n in [1,2]:
             r=self.run_launcher();self.assertEqual(r.returncode,7,r.stdout)
-            log=(self.v6/f'sessions/session_{n}.log').read_text()
+            log=(self.v7/f'sessions/session_{n}.log').read_text()
             self.assertIn('STDOUT_SENTINEL',log);self.assertIn('STDERR_SENTINEL',log);self.assertIn('LAUNCHER_CHILD_EXIT=7',log)
-        self.assertEqual((self.v6/'NeoUI_v6_result.txt').read_text().count('STDOUT_SENTINEL'),2)
+        self.assertEqual((self.v7/'NeoUI_v7_result.txt').read_text().count('STDOUT_SENTINEL'),2)
         self.assertEqual(self.img.read_bytes(),self.old)
 
     def test_launcher_setup_lock_remount_and_missing_run_failures(self):
         for kind in ['lock','sessions','remount','missing']:
             with self.subTest(kind=kind):
                 self.reset()
-                if kind=='lock':(self.v6/'.run-lock').mkdir()
+                if kind=='lock':(self.v7/'.run-lock').mkdir()
                 elif kind=='sessions':self.flag('sessions_fail')
-                elif kind=='remount':(self.v6/'probe_fixture').write_text('EXISTING');self.flag('sd_remount_fail')
+                elif kind=='remount':(self.v7/'probe_fixture').write_text('EXISTING');self.flag('sd_remount_fail')
                 r=self.run_launcher(kind if kind=='remount' else '')
                 self.assertNotEqual(r.returncode,0,r.stdout);self.assertEqual(self.img.read_bytes(),self.old)
 
     def test_launcher_rejects_mixed_package_entry(self):
-        put(self.v6/'run.sh','#!/bin/sh\necho SHOULD_NOT_EXECUTE\nexit 0\n')
+        put(self.v7/'run.sh','#!/bin/sh\necho SHOULD_NOT_EXECUTE\nexit 0\n')
         r=self.run_launcher('mismatch')
         self.assertNotEqual(r.returncode,0,r.stdout);self.assertNotIn('SHOULD_NOT_EXECUTE',r.stdout)
-        log=(self.v6/'sessions/session_1.log').read_text();self.assertIn('entry script checksum mismatch',log)
+        log=(self.v7/'sessions/session_1.log').read_text();self.assertIn('entry script checksum mismatch',log)
         self.assertEqual(self.img.read_bytes(),self.old)
 
 
