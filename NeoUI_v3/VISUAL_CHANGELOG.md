@@ -17,3 +17,7 @@ Prepared read-only stdout baseline collection and PC receipt review. No selected
 ## Fine line nav and media icons (2026-12-26)
 
 Redrew 35 records in the fine line style: navigation bar actions, media transport states, playlist and the Bluetooth/generic media cards. Sizes, record format and state roles are unchanged; alpha outlines differ. Gold and green accents became monochrome ice; cyan focus, dim disabled and the red mute slash remain. PC build `v3-43a9c69829e765d9a249`, candidate SHA-1 `98e856d0193cc31985d10eee8f5c619a177607f0`. Not packaged for the car and not tested on it.
+
+## Start animation B2 (2026-12-27)
+
+Pixels of the standard start animation replaced: graphite background with an ice horizon line, horizontal Skoda lockup, "Welcome to NeoUI" and a credit line; the old wording and both ring glints are fully transparent. Program, image count and sizes are the factory ones. Added to the v5 car package (precheck only). PC renderings only; never run on any car.

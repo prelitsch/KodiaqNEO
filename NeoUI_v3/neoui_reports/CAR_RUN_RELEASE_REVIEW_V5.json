@@ -1,5 +1,5 @@
 {
-  "release": "v5-a1b69290aa37-11b10ad13dcf",
+  "release": "v5-a1b69290aa37-splash-92f2e0f3dd26-install",
   "firmware": "MHI2_ER_SKG13_P4526",
   "mu": "1440",
   "target": "/net/mmx/mnt/app/eso/hmi/lsd/Resources/skin3/images.mcf",
@@ -15,9 +15,9 @@
   },
   "default_mode": "PRECHECK",
   "installer_included": true,
-  "release_approved": false,
-  "selected_skin3_confirmed": false,
-  "installation_enabled": false,
+  "release_approved": true,
+  "selected_skin3_confirmed": true,
+  "installation_enabled": true,
   "vehicle_tested": false,
   "independent_v4_restore_exact": true,
   "changed_areas": {
@@ -792,38 +792,82 @@
   },
   "simulation": {
     "status": "PASS",
-    "test_methods": 25,
-    "engine_invocations": 67,
+    "test_methods": 38,
+    "engine_invocations": 198,
     "failures": 0,
     "errors": 0,
     "context": "Git for Windows POSIX shell; synthetic files; mocked QNX firmware/mount/df/ownership/faults; not QNX hardware validation",
-    "core_sha256": "6a05d092b8b7cf73b0823eb29652672d220df25fc7202422723d5af98ce14810",
+    "core_sha256": "0878305dc3ff40c9fbe45c6f3330f4dee1453ff1f53348db99830ac7f3c6c44f",
     "launcher_sha256": "e8d28c026bf320bdc51064f067ce6fd51db9ac116ff5c57ce9e5b18fd0500076",
-    "runner_template_sha256": "70bb150f1d6f82656f787a7e4301db44289c39dc3483d932d104cca1f7cf2b11",
-    "test_source_sha256": "e708adc3c67fb6fee81d82ed88103a546431171ed36dafd8f171169454a81ddd",
+    "runner_template_sha256": "3eb339b093f1699b8f6e04e0ea6b6b1f37e78440fa1670d6240ccb8e0f846180",
+    "test_source_sha256": "b06738aa633072a950ef21d7db60eb55cfdc5de0994a6c5b6df666dd336e0b49",
     "source_files_stable_during_suite": true,
     "release_approved": false,
     "vehicle_writes_performed": false
   },
   "source_digests": {
-    "core": "6a05d092b8b7cf73b0823eb29652672d220df25fc7202422723d5af98ce14810",
+    "core": "0878305dc3ff40c9fbe45c6f3330f4dee1453ff1f53348db99830ac7f3c6c44f",
     "launcher": "e8d28c026bf320bdc51064f067ce6fd51db9ac116ff5c57ce9e5b18fd0500076",
-    "entry_template": "70bb150f1d6f82656f787a7e4301db44289c39dc3483d932d104cca1f7cf2b11",
-    "packager": "0cfe34df924314babd4338a819de0c66858e2bbd2f8e783896dff4e306c15bab",
-    "tests": "e708adc3c67fb6fee81d82ed88103a546431171ed36dafd8f171169454a81ddd",
-    "test_report": "81305c3788e8f84aaf33feb85ff204c7c7920b86c074eccc838651f2cbb1a58a",
-    "build_report": "6488c83fe384754918f2bb5c606e6c72f1c62d378a1a49e60e371104b9f98b7f"
+    "entry_template": "3eb339b093f1699b8f6e04e0ea6b6b1f37e78440fa1670d6240ccb8e0f846180",
+    "packager": "ae7bb7e77000fc42166416b29e05e7473726804e8d1c24e2df1d2869ef70cfe3",
+    "tests": "b06738aa633072a950ef21d7db60eb55cfdc5de0994a6c5b6df666dd336e0b49",
+    "test_report": "b9ff8130f1bd122c1a91c992b6caa4d6ea7defba371fc9dca9015ec8454a221e",
+    "build_report": "6488c83fe384754918f2bb5c606e6c72f1c62d378a1a49e60e371104b9f98b7f",
+    "splash_candidate": "b479e688db39466d97319175130ab287fbeaf878f3f444c2d4b8fc82b66fc7ce",
+    "splash_factory": "8a14760b5c0ffe48487a51d2e32571024010df04f03826a0b67f5042e408bf52",
+    "canim": "5e6d3065699b9ca138b6c08ba69a441e15cfb6cffa85f112481573d4ed44f2ef",
+    "splash_designs": "e60d9028bc65b79367b302f449763df8fbf230ffcca850833072faddaa24e28f",
+    "install_approval": "b2395a721b5a52a91beabfb1ddb3a83a2537ad2bb53130c88ad03f9a4c5d06db"
+  },
+  "splash": {
+    "target": "/net/mmx/mnt/persist/var/splash.canim",
+    "expected_factory": {
+      "sha1": "07c7f7cd41722baf98a5815770eeea143bf94393",
+      "sha256": "8a14760b5c0ffe48487a51d2e32571024010df04f03826a0b67f5042e408bf52",
+      "bytes": 419130
+    },
+    "candidate": {
+      "sha1": "9d28bba1067dc0728c46186c76d68cf2bc7b8bae",
+      "sha256": "b479e688db39466d97319175130ab287fbeaf878f3f444c2d4b8fc82b66fc7ce",
+      "bytes": 64013
+    },
+    "validation": {
+      "changed_images": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        6
+      ],
+      "program_identical_to_factory": true,
+      "image_sizes_identical": true,
+      "inflated_bytes": 5074480
+    },
+    "persist_required_kib": 985,
+    "ever_run_on_a_car": false,
+    "player_identified": false,
+    "tested_boot_recovery": false
   },
   "app_required_kib": 177976,
   "device_hash_policy": "mandatory SHA1+exact size; optional SHA256 must match if present; PC always verifies SHA256",
   "open_gates": [
-    "user must review this release report and approve this exact candidate before installation",
-    "the v5 screens have never been seen on the vehicle",
-    "the restyled warning lamps, traffic signs, speed limit sign, map pins and SOS graphics have been checked only as PC renderings",
-    "restore and rollback are PC-simulated, not vehicle-tested"
+    "restore and rollback are PC-simulated, not vehicle-tested",
+    "no proven recovery if the screen fails to load",
+    "the changed start animation has never run on any car",
+    "the program that plays the start animation was not found, so its limits are unknown",
+    "there is no tested recovery if the unit fails to boot after the animation is replaced"
   ],
-  "package_directory": "neoui_build\\car_packages\\v5-a1b69290aa37-11b10ad13dcf",
-  "archive": "neoui_build\\car_packages\\v5-a1b69290aa37-11b10ad13dcf.zip",
-  "archive_sha256": "4d36b51071f78e43e83d0c40964bca2f0c8f91b2611f07db0ed69e6112fe92e9",
-  "archive_bytes": 113832416
+  "install_approval": {
+    "candidate_sha256": "a1b69290aa37c44ceeb7b0dcc078dd3f3871acfb4d27863e69cee75f29b23688",
+    "splash_sha256": "b479e688db39466d97319175130ab287fbeaf878f3f444c2d4b8fc82b66fc7ce",
+    "date": "2026-12-27",
+    "approval": "I accept the risk (answer to: do you accept that the screen may not boot after install, with no recovery by these scripts? The skin and the start animation are installed together and the changed animation has never run on any car.)",
+    "selected_skin3_evidence": "v4 was installed into skin3 and the owner reported that all new designs appear and work on the unit.",
+    "precheck_evidence": "NeoUI_v5_result.txt session 1 of release v5-a1b69290aa37-splash-d35ad7841502: target is exact v4, splash target is factory, SD splash backup verified, PRECHECK_OK, APPLICATION_WRITES=0, RUN_EXIT=0."
+  },
+  "package_directory": "neoui_build\\car_packages\\v5-a1b69290aa37-splash-92f2e0f3dd26-install",
+  "archive": "neoui_build\\car_packages\\v5-a1b69290aa37-splash-92f2e0f3dd26-install.zip",
+  "archive_sha256": "1799ab0985cef2a535fc16ea002e4efaadc33daeedf81abbe7da33aa4e28bf00",
+  "archive_bytes": 114390839
 }

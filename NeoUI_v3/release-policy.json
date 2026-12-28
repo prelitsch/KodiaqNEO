@@ -6,11 +6,11 @@
   "installed_baseline": null,
   "selected_skin": null,
   "release_ready": false,
-  "current_artifact_role": "PC-validated v5 redesign on top of the v4 payload; car package is locked until this exact candidate is approved",
+  "current_artifact_role": "v6 skin and navigation image file in one run; car package is precheck-only until the owner approves these exact candidates",
   "v2_device_evidence": "User M.I.B. screenshots confirm current skin3 SHA1 and size match v2; user confirms normal startup and MENU after reboot; selected skin index remains unconfirmed",
   "future_markers": [
-    "INSTALL_V5_NOW",
-    "RESTORE_V4"
+    "INSTALL_V6_NOW",
+    "RESTORE_V5"
   ],
   "future_install_contract": "explicit review/authorization, mutually exclusive markers, identical mandatory precheck called by install in same invocation; no automatic arming",
   "current_authorization": "offline car-package preparation and user-run precheck with SD logging; installation requires subsequent release report review and explicit authorization",
@@ -19,6 +19,21 @@
     "formula": "ceil(current_bytes/1024) + ceil(payload_bytes/1024) + ceil(rollback_staging_bytes/1024) + reserve_kib",
     "reserve_kib": 102400,
     "status": "conservative preliminary budget; recompute for actual final payload, backup strategy and filesystem before release"
+  },
+  "splash": {
+    "device_target": "/net/mmx/mnt/persist/var/splash.canim",
+    "factory": {
+      "sha1": "07c7f7cd41722baf98a5815770eeea143bf94393",
+      "sha256": "8a14760b5c0ffe48487a51d2e32571024010df04f03826a0b67f5042e408bf52",
+      "bytes": 419130
+    },
+    "neoui_b2": {
+      "sha1": "9d28bba1067dc0728c46186c76d68cf2bc7b8bae",
+      "sha256": "b479e688db39466d97319175130ab287fbeaf878f3f444c2d4b8fc82b66fc7ce",
+      "bytes": 64013
+    },
+    "status": "factory file read from the car; changed animation never run on any car; playing program not identified; no tested recovery",
+    "v6": "not written and not read by the v6 release"
   },
   "known_reference_states": {
     "mib_pre_neoui": {
@@ -45,6 +60,43 @@
       "sha1": "2ae3321d2b7a832e36e6911276378098e010b86a",
       "sha256": "a0b183fa77203a49c36821200e1787b7e20601b416a98457003a8f8cb94c5781",
       "bytes": 27312984
+    },
+    "neoui_v5": {
+      "sha1": "2a48204e86b955e4ef3d0c6daf0b72b2c149dbb9",
+      "sha256": "a1b69290aa37c44ceeb7b0dcc078dd3f3871acfb4d27863e69cee75f29b23688",
+      "bytes": 22763224
+    },
+    "neoui_v6": {
+      "sha1": "2b15839ea2501818629979416e2e9336ddeec189",
+      "sha256": "fe277db275aa14fdca3380b4136365e93dfbef7d0a7728786a7ec8dad1ed3981",
+      "bytes": 22773028
     }
+  },
+  "nav": {
+    "device_target": "/net/mmx/mnt/app/navigation/resources/app/sk/eu/images.cff",
+    "original": {
+      "sha1": "7ddc1c0545b4077cb904c26b57302925ea10360e",
+      "sha256": "c0cd0d5e14bd008953661a65ad3fcffa23b81350730c0f51800b5886f9882d20",
+      "bytes": 8630989
+    },
+    "neoui_style_a": {
+      "sha1": "aa4a8c6e0fdaad82d43e3d1baa65ddaebfa9a5c3",
+      "sha256": "07df214b109297331040acb373d9200e67e06a8e98a5b9f641fef90f5d2361aa",
+      "bytes": 8627522
+    },
+    "config": {
+      "device_path": "/net/mmx/mnt/app/navigation/resources/app/sk/eu/resourceConfig.xml",
+      "access": "read only",
+      "sha1": "86d6bb32c04043f96cc8d711e1b5c19b42817e32",
+      "sha256": "d2bcf27a2b769f7a004a5836ab99225e796e5d826729bdca85cdfe9d8c10bbac",
+      "bytes": 678555
+    },
+    "install_gate": "NAV_APPROVED",
+    "approval_fields": [
+      "nav_sha256",
+      "nav_approval",
+      "nav_precheck_evidence"
+    ],
+    "status": "original copied from the car; changed images never run on any car; affects navigation under every skin"
   }
 }

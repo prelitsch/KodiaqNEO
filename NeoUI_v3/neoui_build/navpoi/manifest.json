@@ -1,0 +1,1798 @@
+{
+ "status": "off-car design candidate; not installable, never run on the unit",
+ "source": {
+  "sha1": "7ddc1c0545b4077cb904c26b57302925ea10360e",
+  "sha256": "c0cd0d5e14bd008953661a65ad3fcffa23b81350730c0f51800b5886f9882d20",
+  "bytes": 8630989
+ },
+ "candidate": {
+  "sha1": "870528e443ea40eb43da9c0c2efd0f6fad70af5f",
+  "sha256": "a9ccba63fc6dd3971acd266e71f031a76bacdafb707d16415788f12e23298e09",
+  "bytes": 8517057
+ },
+ "entries": 3347,
+ "changed": [
+  {
+   "name": "poi\\1\\skoda\\ATM-06.png",
+   "size": [
+    58,
+    58
+   ],
+   "old_sha1": "c578ca03b6f313f26803d4024c17c227e3e18c57",
+   "new_sha1": "dfff03a15334405e17627754e88bde597ac38e3b"
+  },
+  {
+   "name": "poi\\1\\skoda\\ATM-HMI.png",
+   "size": [
+    52,
+    52
+   ],
+   "old_sha1": "3baa4b63898ff7fd9b00c6febf2c6ed325217475",
+   "new_sha1": "48e8bc48b193ca4e8796d4175aac6ccc51f1ca9d"
+  },
+  {
+   "name": "poi\\1\\skoda\\Airport-06.png",
+   "size": [
+    58,
+    58
+   ],
+   "old_sha1": "aad4dbe743f993f8e1875606cf026478721195a4",
+   "new_sha1": "e79d4bf3baa7d719787b84b1090c29e3685c1180"
+  },
+  {
+   "name": "poi\\1\\skoda\\Airport-HMI.png",
+   "size": [
+    52,
+    52
+   ],
+   "old_sha1": "1c112d42ad122e2e36ce3d24f1d1faef32e9a5c6",
+   "new_sha1": "34ddfb727918db10f70ee88a0e57422d1839ad3e"
+  },
+  {
+   "name": "poi\\1\\skoda\\Amusement_Parks-06.png",
+   "size": [
+    58,
+    58
+   ],
+   "old_sha1": "403da0e504e3d6361a4a6020596bbff3f20b9a28",
+   "new_sha1": "ce4fd96d1de6ba2f36848478a63c5d82ef9339dc"
+  },
+  {
+   "name": "poi\\1\\skoda\\Amusement_Parks-HMI.png",
+   "size": [
+    52,
+    52
+   ],
+   "old_sha1": "81ea2fb43ee6e148a2a63fdbb8b9fb17b48d3808",
+   "new_sha1": "b9443365fcbbefd0a1281563782761fa5aa4a3cf"
+  },
+  {
+   "name": "poi\\1\\skoda\\Autostadt-06.png",
+   "size": [
+    58,
+    58
+   ],
+   "old_sha1": "914f5830c87ce57f3fe0d7330fc8d78bb59b031a",
+   "new_sha1": "d285dcbd672a50e6c4d40a96059f725fffbcc0dc"
+  },
+  {
+   "name": "poi\\1\\skoda\\Autostadt-HMI.png",
+   "size": [
+    52,
+    52
+   ],
+   "old_sha1": "2ac10254471b58155c50262f3f4af14102fef342",
+   "new_sha1": "eb4cbd2ac6cdc2f2b32ef9a05cee8b3f6c66c862"
+  },
+  {
+   "name": "poi\\1\\skoda\\Bank-06.png",
+   "size": [
+    58,
+    58
+   ],
+   "old_sha1": "e93130b6c8d8d118154ed512ae7c5c813b5f6458",
+   "new_sha1": "8ad85843b2621efad122b62c675ecd947495c5cc"
+  },
+  {
+   "name": "poi\\1\\skoda\\Bank-HMI.png",
+   "size": [
+    52,
+    52
+   ],
+   "old_sha1": "a7c8c91cc195b68803a19619df0311c8670ce0fe",
+   "new_sha1": "8c50c498f07cedfbd18b8ff0cdd6577a84fbd3dc"
+  },
+  {
+   "name": "poi\\1\\skoda\\Boating-06.png",
+   "size": [
+    58,
+    58
+   ],
+   "old_sha1": "cad753cf1cd1ca82c76439980e58139006fb5f57",
+   "new_sha1": "b94ceee2f37e13033488f2bb399cdae300c9a0e2"
+  },
+  {
+   "name": "poi\\1\\skoda\\Boating-HMI.png",
+   "size": [
+    52,
+    52
+   ],
+   "old_sha1": "a9cb0a37285a6f44278c5c03a9ff3dea49d8ab89",
+   "new_sha1": "2acbd91b55dbfa8ed8c5912be76faaafa9c2f924"
+  },
+  {
+   "name": "poi\\1\\skoda\\Bus_Stop-06.png",
+   "size": [
+    58,
+    58
+   ],
+   "old_sha1": "e7afb36fcd98e05a495d0ef055e2e100a6fd9162",
+   "new_sha1": "cde4e69a5682718c9138fb91de2c5366822fe493"
+  },
+  {
+   "name": "poi\\1\\skoda\\Bus_Stop-HMI.png",
+   "size": [
+    52,
+    52
+   ],
+   "old_sha1": "0d963f04efdc15c5016c6c6d6d361f0fe16604b1",
+   "new_sha1": "cc63a9a6964083e4e41777d1e9d98ae7a0135f39"
+  },
+  {
+   "name": "poi\\1\\skoda\\Car_Parks-06.png",
+   "size": [
+    58,
+    58
+   ],
+   "old_sha1": "d5750cf8b289934b5f7c12576b52acad00219a1d",
+   "new_sha1": "01a209545e55fc859deeb3a60aa6a4905a0e90fc"
+  },
+  {
+   "name": "poi\\1\\skoda\\Car_Parks-HMI.png",
+   "size": [
+    52,
+    52
+   ],
+   "old_sha1": "5c7622c56d769018b6235e44803d668f967118a3",
+   "new_sha1": "f0737a289207446f3ccca82bd6be1805900dca67"
+  },
+  {
+   "name": "poi\\1\\skoda\\Car_Rental-06.png",
+   "size": [
+    58,
+    58
+   ],
+   "old_sha1": "e7b1009d8bf80413ee7d093253e20281b196c6d2",
+   "new_sha1": "4315e4ab8f613a732f6e52631f39dc97dcab8d5e"
+  },
+  {
+   "name": "poi\\1\\skoda\\Car_Rental-HMI.png",
+   "size": [
+    52,
+    52
+   ],
+   "old_sha1": "27a8ceb6a220852f4d70de543266053d8baef29b",
+   "new_sha1": "83f21d1abc5c70cac9d8d7e1ae345d4e28e6b934"
+  },
+  {
+   "name": "poi\\1\\skoda\\Car_Transport-06.png",
+   "size": [
+    58,
+    58
+   ],
+   "old_sha1": "d93034e7dfc70873ee09952773bac724391052c9",
+   "new_sha1": "f659bb05c94126ed6fbbbf538872d49d2ac919aa"
+  },
+  {
+   "name": "poi\\1\\skoda\\Car_Transport-HMI.png",
+   "size": [
+    52,
+    52
+   ],
+   "old_sha1": "927970f2236936097134aad1ac1cddd0630f5589",
+   "new_sha1": "18fea675aa2c3963c4d1619e85c68104d7c31268"
+  },
+  {
+   "name": "poi\\1\\skoda\\Casino-06.png",
+   "size": [
+    58,
+    58
+   ],
+   "old_sha1": "6a1e0acd22e1bcc05c5b5a21e46f3bf418a66dd2",
+   "new_sha1": "4da98732932913b1239f557f95b177a54c1fb0f0"
+  },
+  {
+   "name": "poi\\1\\skoda\\Casino-HMI.png",
+   "size": [
+    52,
+    52
+   ],
+   "old_sha1": "10c5f89fe987ba6059186c137767aac4492a2e9d",
+   "new_sha1": "14f6ed5d4999cedfa7b1e52d08590c58091faa81"
+  },
+  {
+   "name": "poi\\1\\skoda\\Cemetery-06.png",
+   "size": [
+    58,
+    58
+   ],
+   "old_sha1": "2779e6db6a840bf1bb5c63e2d6df6989bac31b50",
+   "new_sha1": "2544da84206c45a9066b037dc3f18d7ad91eedcd"
+  },
+  {
+   "name": "poi\\1\\skoda\\Cemetery-HMI.png",
+   "size": [
+    52,
+    52
+   ],
+   "old_sha1": "77b657e06bf7777dd25063c91a75493f766b3046",
+   "new_sha1": "3dc7558c1c8cdef62c942dd493d31ecc8e2e7d47"
+  },
+  {
+   "name": "poi\\1\\skoda\\Charging-Station-06.png",
+   "size": [
+    58,
+    58
+   ],
+   "old_sha1": "d1ac468aad7f0775670b349419826c698b874e02",
+   "new_sha1": "5ebe5db5ab0e441149e47b2f37604f92873eddba"
+  },
+  {
+   "name": "poi\\1\\skoda\\Charging-Station-HMI.png",
+   "size": [
+    52,
+    52
+   ],
+   "old_sha1": "e3b72b135b5d3f76af4d6f6158ad0cee073fd15f",
+   "new_sha1": "2642f142439b67c9c321ac590f1045b45bbbd503"
+  },
+  {
+   "name": "poi\\1\\skoda\\Charging-Station_Fast-06.png",
+   "size": [
+    58,
+    58
+   ],
+   "old_sha1": "fd6b7506957fadb013a0e064120113108fb56e61",
+   "new_sha1": "b75217974802f18cb06f5854e882ab03097f93ca"
+  },
+  {
+   "name": "poi\\1\\skoda\\Charging-Station_Fast-HMI.png",
+   "size": [
+    52,
+    52
+   ],
+   "old_sha1": "577f194045cbe64048cbc8a5e4b074aaca3a7a64",
+   "new_sha1": "464b6f22c366d1b819a6fc4e05ed611d9d2a6951"
+  },
+  {
+   "name": "poi\\1\\skoda\\Cinema-06.png",
+   "size": [
+    58,
+    58
+   ],
+   "old_sha1": "113486ccebef403809ab4d9c7035db3a0f0aa953",
+   "new_sha1": "be61d193288c20227151ad301532f4c5744cf67e"
+  },
+  {
+   "name": "poi\\1\\skoda\\Cinema-HMI.png",
+   "size": [
+    52,
+    52
+   ],
+   "old_sha1": "7c6871e5f827186f16f965e0b51750fb26acf7b5",
+   "new_sha1": "2132813d9a99e1dd8e89bc3eeadd9940c0e0e57c"
+  },
+  {
+   "name": "poi\\1\\skoda\\Clothing_Store-06.png",
+   "size": [
+    58,
+    58
+   ],
+   "old_sha1": "3af475d16bfcc7ea195b9c38a90dc0eec8d3dd8d",
+   "new_sha1": "0e88f5b924f6209689bb19234bdcad61a55285d5"
+  },
+  {
+   "name": "poi\\1\\skoda\\Clothing_Store-HMI.png",
+   "size": [
+    52,
+    52
+   ],
+   "old_sha1": "b66c1b2125b6933e37fc61c6ef5cb2af50c5bc7c",
+   "new_sha1": "12b23d2dae897ae2c88b1fb14187eef734378f3a"
+  },
+  {
+   "name": "poi\\1\\skoda\\Coffee_Shop-06.png",
+   "size": [
+    58,
+    58
+   ],
+   "old_sha1": "fd6c23af1f4253207111461c5ca38bc87545e0a4",
+   "new_sha1": "25a5aee5e958c13e49210ecb51b89436e225bf61"
+  },
+  {
+   "name": "poi\\1\\skoda\\Coffee_Shop-HMI.png",
+   "size": [
+    52,
+    52
+   ],
+   "old_sha1": "3686859ca1a15c048f410ad9c9683b8a2b925383",
+   "new_sha1": "cdb56c21cfe09d16e080d1825cde5db6f14d67cb"
+  },
+  {
+   "name": "poi\\1\\skoda\\Companies-06.png",
+   "size": [
+    58,
+    58
+   ],
+   "old_sha1": "abb94b0896b4a6cc6c658a866224023a472a9619",
+   "new_sha1": "0be5fb150d794d4a792bf72ff45bcf806108eda2"
+  },
+  {
+   "name": "poi\\1\\skoda\\Companies-HMI.png",
+   "size": [
+    52,
+    52
+   ],
+   "old_sha1": "0e0a64b9c5e0b82f08ffcc600a193ace68b3ce5c",
+   "new_sha1": "43efa50125cac6e3923d6b9603af6e90cd2fbdbe"
+  },
+  {
+   "name": "poi\\1\\skoda\\Consumer_Electronics_Store-06.png",
+   "size": [
+    58,
+    58
+   ],
+   "old_sha1": "b36c15d48e6146092703f639c48df6e72c3a583d",
+   "new_sha1": "28aafb7cddd82e13b6396983808961b6e7759a15"
+  },
+  {
+   "name": "poi\\1\\skoda\\Consumer_Electronics_Store-HMI.png",
+   "size": [
+    52,
+    52
+   ],
+   "old_sha1": "bc4f73360a8c787f8656aac94d7f62862288749c",
+   "new_sha1": "e418bbc75bfba31973dc257aed4798da560d8bbb"
+  },
+  {
+   "name": "poi\\1\\skoda\\Convention_Center-06.png",
+   "size": [
+    58,
+    58
+   ],
+   "old_sha1": "2351c3ba9fd224b1b19d9594587f2a55411462f7",
+   "new_sha1": "c5fd737b5bacda3f9a982200d7f0bec49f1ec332"
+  },
+  {
+   "name": "poi\\1\\skoda\\Convention_Center-HMI.png",
+   "size": [
+    52,
+    52
+   ],
+   "old_sha1": "10c020fb175867df8bb512a29be91b59b56196c3",
+   "new_sha1": "91b1a7ad00533142a26b74272693dff44edec3e2"
+  },
+  {
+   "name": "poi\\1\\skoda\\Education-06.png",
+   "size": [
+    58,
+    58
+   ],
+   "old_sha1": "064ef84c8a91d36a9130c3eafae5669118b118de",
+   "new_sha1": "13bc86a4b8ba85f9d6c29c3cc2a54e20a7e56694"
+  },
+  {
+   "name": "poi\\1\\skoda\\Education-HMI.png",
+   "size": [
+    52,
+    52
+   ],
+   "old_sha1": "f2fd8bf7e2cc5d4162554a7082e4a543a9b0d6a4",
+   "new_sha1": "4cd19d0ef97e41b1a5a3ee697580e5ffd0b94332"
+  },
+  {
+   "name": "poi\\1\\skoda\\Embassy-06.png",
+   "size": [
+    58,
+    58
+   ],
+   "old_sha1": "d1b560322bf871d1e8591cc41da8928242259c45",
+   "new_sha1": "45a61b46cd10edd42562c3d6b129fc773cea6ab0"
+  },
+  {
+   "name": "poi\\1\\skoda\\Embassy-HMI.png",
+   "size": [
+    52,
+    52
+   ],
+   "old_sha1": "4dad3b031cd114072d08a6871390ae9a7bfa1912",
+   "new_sha1": "5306642682ab7a22dc54997cef18c6be01908143"
+  },
+  {
+   "name": "poi\\1\\skoda\\Gas_Station-06.png",
+   "size": [
+    58,
+    58
+   ],
+   "old_sha1": "99c9a3289683042c27d2d9494a29fda8ae0b88ce",
+   "new_sha1": "4c16565b2a71f006dc5721de0208478a5abb2dc2"
+  },
+  {
+   "name": "poi\\1\\skoda\\Gas_Station-HMI.png",
+   "size": [
+    52,
+    52
+   ],
+   "old_sha1": "daa4ff124799abb0294388f0fbf5b16e41212a91",
+   "new_sha1": "a9c69928a7daa1c06ba96856cdecc4d658e6c98b"
+  },
+  {
+   "name": "poi\\1\\skoda\\Golf-06.png",
+   "size": [
+    58,
+    58
+   ],
+   "old_sha1": "78459eb21468e9c8733be8227b3ee89617f042ea",
+   "new_sha1": "5946296f7e2579752eeb9d2d7ac27bfbcf876ec3"
+  },
+  {
+   "name": "poi\\1\\skoda\\Golf-HMI.png",
+   "size": [
+    52,
+    52
+   ],
+   "old_sha1": "e54d052f1a601689ef2dbc82526d8ab859f76717",
+   "new_sha1": "012084dcfbd7c2997b2107dc01c0ff6203de6d59"
+  },
+  {
+   "name": "poi\\1\\skoda\\Government-06.png",
+   "size": [
+    58,
+    58
+   ],
+   "old_sha1": "44618bbf87acd4702fb370eec19c11e74bd7c9f9",
+   "new_sha1": "60b6f593ee5fcf765d92ffe8739f9e11a1fe0faf"
+  },
+  {
+   "name": "poi\\1\\skoda\\Government-HMI.png",
+   "size": [
+    52,
+    52
+   ],
+   "old_sha1": "9f9c8434e596b3a9cfcabbbdd4c275e4f26e7a8b",
+   "new_sha1": "03aab1fd2519be4b157ae6fbc09e6876e184b9c1"
+  },
+  {
+   "name": "poi\\1\\skoda\\Hospital-06.png",
+   "size": [
+    58,
+    58
+   ],
+   "old_sha1": "f504857574c0843f2373bd01ab42e31522d66333",
+   "new_sha1": "571d3683d48925db9032fbd38525f9529ba57341"
+  },
+  {
+   "name": "poi\\1\\skoda\\Hospital-HMI.png",
+   "size": [
+    52,
+    52
+   ],
+   "old_sha1": "6b2f271dff301f7bcabee4ab1547cd72e975fbeb",
+   "new_sha1": "6c5729d1b87aefa61bcce76e9e8f99f71c383494"
+  },
+  {
+   "name": "poi\\1\\skoda\\Hotels_and_Motels-06.png",
+   "size": [
+    58,
+    58
+   ],
+   "old_sha1": "2c5f6b01fc56103321adf74a8fdf7690fcb30809",
+   "new_sha1": "bd9be318ad65bc9c39b13009d8afc1a28a7ba7da"
+  },
+  {
+   "name": "poi\\1\\skoda\\Hotels_and_Motels-HMI.png",
+   "size": [
+    52,
+    52
+   ],
+   "old_sha1": "488f8f63be3a74da79b6ec8d8490fe1f3353839c",
+   "new_sha1": "cb1cc693bac234e991eabc4888fbe742cb005ae2"
+  },
+  {
+   "name": "poi\\1\\skoda\\LPG_Gas_Station-06.png",
+   "size": [
+    58,
+    58
+   ],
+   "old_sha1": "03b98373edb1879f4fa9d19064df9170952a0bca",
+   "new_sha1": "3770cc094739ffebaf2c5f930a9631d283b7452a"
+  },
+  {
+   "name": "poi\\1\\skoda\\LPG_Gas_Station-HMI.png",
+   "size": [
+    52,
+    52
+   ],
+   "old_sha1": "c038a165c9ae1418f872780ae4ba4999db7adfd9",
+   "new_sha1": "75d98092615faf756da5b86eb37912d259409bc1"
+  },
+  {
+   "name": "poi\\1\\skoda\\Medical_Servie-06.png",
+   "size": [
+    58,
+    58
+   ],
+   "old_sha1": "a4bc0304e3bb58a4bd89fc6257e0fd83506d00f4",
+   "new_sha1": "2fe1cd54934803dd542000dc737ba6d02c6bcb58"
+  },
+  {
+   "name": "poi\\1\\skoda\\Medical_Servie-HMI.png",
+   "size": [
+    52,
+    52
+   ],
+   "old_sha1": "6e11b5204b0a7623a80028c32916faf187f14f96",
+   "new_sha1": "9d96e80b7e98479b70f8c57059ac417f44f66e0b"
+  },
+  {
+   "name": "poi\\1\\skoda\\Monuments-06.png",
+   "size": [
+    58,
+    58
+   ],
+   "old_sha1": "c7c9e15bac55fb721e093979a1e3387443d2d3cf",
+   "new_sha1": "076191b0fdbd1153501efe2a5f17c2763ad51233"
+  },
+  {
+   "name": "poi\\1\\skoda\\Monuments-HMI.png",
+   "size": [
+    52,
+    52
+   ],
+   "old_sha1": "6915dc1c2ba4f54f85479314ca47c8dbae46c2b9",
+   "new_sha1": "5258ccc78275cf5a8d1e83feb06d36e51ef6f683"
+  },
+  {
+   "name": "poi\\1\\skoda\\Motorway_Exit_Access-06.png",
+   "size": [
+    58,
+    58
+   ],
+   "old_sha1": "2d3aefd5db04d45e876d7af27a2f374c843aae87",
+   "new_sha1": "798e0630bac8cb333858a580cea4d726ed68d75d"
+  },
+  {
+   "name": "poi\\1\\skoda\\Motorway_Exit_Access-HMI.png",
+   "size": [
+    52,
+    52
+   ],
+   "old_sha1": "61805d53895eb816e32bc570869829ad5d60dcf8",
+   "new_sha1": "402c6bfa33d959a06f81f8c80d205324e4f8dfff"
+  },
+  {
+   "name": "poi\\1\\skoda\\Museums-06.png",
+   "size": [
+    58,
+    58
+   ],
+   "old_sha1": "c6a0e99ba66100f51a1de1f2b2906fae01d74c70",
+   "new_sha1": "ba75ec876db3eddc9ebbb92cb6b9f36dd25ce2a0"
+  },
+  {
+   "name": "poi\\1\\skoda\\Museums-HMI.png",
+   "size": [
+    52,
+    52
+   ],
+   "old_sha1": "39b125c47df42b3b6bf7ffbc70c474307401b1e0",
+   "new_sha1": "aebeb589daed0df43642e2c36c503d3fe389a597"
+  },
+  {
+   "name": "poi\\1\\skoda\\Natural_gas_filling_station-06.png",
+   "size": [
+    58,
+    58
+   ],
+   "old_sha1": "e3331414aae4c2b4ff2d0aa1ec672f46b7791309",
+   "new_sha1": "7002cbf28f9f09b688bb115bba9f23a7395ec785"
+  },
+  {
+   "name": "poi\\1\\skoda\\Natural_gas_filling_station-HMI.png",
+   "size": [
+    52,
+    52
+   ],
+   "old_sha1": "c2a0031ae86c1a86bd354927b161a00b569378bd",
+   "new_sha1": "cc503b9fd818ee7dccf55f2a3706f091cccbffc3"
+  },
+  {
+   "name": "poi\\1\\skoda\\Nightlife-06.png",
+   "size": [
+    58,
+    58
+   ],
+   "old_sha1": "0913b9466561b0dc7fa7b9105ea84e75995bc7c8",
+   "new_sha1": "749d1c0a018a84026f1b15da600091292cca4ec9"
+  },
+  {
+   "name": "poi\\1\\skoda\\Nightlife-HMI.png",
+   "size": [
+    52,
+    52
+   ],
+   "old_sha1": "326c9c324eb1ef5a9d8649618d3a5963111e3392",
+   "new_sha1": "8e6c4dff3f0366ab5a1875bd50efd5936bdb6d30"
+  },
+  {
+   "name": "poi\\1\\skoda\\POI_Stack\\POI_Stack-06.png",
+   "size": [
+    66,
+    66
+   ],
+   "old_sha1": "e2f788641db422c7a3b2fd4b5919a59e6787e2f8",
+   "new_sha1": "12880815778d232e51d188ec715050aad5ce4a7f"
+  },
+  {
+   "name": "poi\\1\\skoda\\Park-06.png",
+   "size": [
+    58,
+    58
+   ],
+   "old_sha1": "96558e7619c5fd8538ff687da48e0267610dd3e5",
+   "new_sha1": "aa80564b88667e9ddf38b119101111278faaca93"
+  },
+  {
+   "name": "poi\\1\\skoda\\Park-HMI.png",
+   "size": [
+    52,
+    52
+   ],
+   "old_sha1": "fdd3759c22051c0db5e9e412b70a5957ff83164e",
+   "new_sha1": "10ca5e23f2113b07648f597ca76c055854437a19"
+  },
+  {
+   "name": "poi\\1\\skoda\\Performing_Arts-06.png",
+   "size": [
+    58,
+    58
+   ],
+   "old_sha1": "e2b9e2e9c93b1b593fccbff6b558f8b58f38a510",
+   "new_sha1": "e2fbbaaf4e5e2fedcbfbc394722426381591937b"
+  },
+  {
+   "name": "poi\\1\\skoda\\Performing_Arts-HMI.png",
+   "size": [
+    52,
+    52
+   ],
+   "old_sha1": "7a09774a4edaac32555f95a413e2c293e69852ed",
+   "new_sha1": "e80b9314e1c8bda0e6ee6e5d03cc1277e8e4e923"
+  },
+  {
+   "name": "poi\\1\\skoda\\Pharmacy-06.png",
+   "size": [
+    58,
+    58
+   ],
+   "old_sha1": "08c41cc903097017ac2db72e05d5618d89a27d8f",
+   "new_sha1": "a200f433e6b9c1c1edcffd3ba4ea08a83d5e6863"
+  },
+  {
+   "name": "poi\\1\\skoda\\Pharmacy-HMI.png",
+   "size": [
+    52,
+    52
+   ],
+   "old_sha1": "363f6e18a9b1ac391b513c38c3a17ca05f2fad35",
+   "new_sha1": "1ed870b2f10af2722cde15085796448f3abc2422"
+  },
+  {
+   "name": "poi\\1\\skoda\\Place_of_Worship-06.png",
+   "size": [
+    58,
+    58
+   ],
+   "old_sha1": "dafb3b7a49c9d76de1b596fd988e7364cf403ac6",
+   "new_sha1": "bc6d0f678e86d31707190f9e450286a7dcfce20c"
+  },
+  {
+   "name": "poi\\1\\skoda\\Place_of_Worship-HMI.png",
+   "size": [
+    52,
+    52
+   ],
+   "old_sha1": "5e28577cc594a16217d9d8b7f145c03fadff7355",
+   "new_sha1": "4d50ba77b659b3ecb181b932a133d2055cbb20ac"
+  },
+  {
+   "name": "poi\\1\\skoda\\Police-06.png",
+   "size": [
+    58,
+    58
+   ],
+   "old_sha1": "d7ecf56e33cab0c030698bc8ffe70852bfb28b7b",
+   "new_sha1": "9ce2f30e1abf8c0b72491deadffa735362e108c0"
+  },
+  {
+   "name": "poi\\1\\skoda\\Police-HMI.png",
+   "size": [
+    52,
+    52
+   ],
+   "old_sha1": "9216f3aaa1c34df2d9acafa03066d65a5aca164e",
+   "new_sha1": "10c4f829b5a07f62a439a551816c7e6507da5ece"
+  },
+  {
+   "name": "poi\\1\\skoda\\Post_Office-06.png",
+   "size": [
+    58,
+    58
+   ],
+   "old_sha1": "26020c07a74808eeb7e0276d3ee104e21104f28f",
+   "new_sha1": "ebb9e07d68f5f79bfc72d5550e5255e8ce448f62"
+  },
+  {
+   "name": "poi\\1\\skoda\\Post_Office-HMI.png",
+   "size": [
+    52,
+    52
+   ],
+   "old_sha1": "eeaf48e2e29a1f3dc3960512236d02a5e682b0bd",
+   "new_sha1": "e5c13c2b4c41a6d47221cc05b80a8c6236a8153e"
+  },
+  {
+   "name": "poi\\1\\skoda\\Rest_Area-06.png",
+   "size": [
+    58,
+    58
+   ],
+   "old_sha1": "5ae059f7603af65367bb121b110fd162f4ca89d6",
+   "new_sha1": "47a7ca788572aab078984e18dcc798369273cf72"
+  },
+  {
+   "name": "poi\\1\\skoda\\Rest_Area-HMI.png",
+   "size": [
+    52,
+    52
+   ],
+   "old_sha1": "3ef0224d863cb78aac3d0f011bbec42939153930",
+   "new_sha1": "80e206a74fe583ddba0a3e080d6d99ce64c63e00"
+  },
+  {
+   "name": "poi\\1\\skoda\\Restaurants-06.png",
+   "size": [
+    58,
+    58
+   ],
+   "old_sha1": "b60be4e74764c7003c48468b541765cad0c5bf22",
+   "new_sha1": "1afadf4619c270b34c37996c53179cea149ce972"
+  },
+  {
+   "name": "poi\\1\\skoda\\Restaurants-HMI.png",
+   "size": [
+    52,
+    52
+   ],
+   "old_sha1": "ddad5a8a9dcc587447deda98525e2ec429e3e1a4",
+   "new_sha1": "4ac5691dd9202b065f857dee6f922a9373b6582d"
+  },
+  {
+   "name": "poi\\1\\skoda\\Shopping_Centres-06.png",
+   "size": [
+    58,
+    58
+   ],
+   "old_sha1": "e315a2f5e29e2bfe371e02bd8230866a64bcac4c",
+   "new_sha1": "95a9a5f565d506d3a697d1774f1c8a513870e436"
+  },
+  {
+   "name": "poi\\1\\skoda\\Shopping_Centres-HMI.png",
+   "size": [
+    52,
+    52
+   ],
+   "old_sha1": "3f118b6c5542a8283667d0d8561c726fe1c566fe",
+   "new_sha1": "3e8e2a969912c81cec9b908e6353bc0e04674d0d"
+  },
+  {
+   "name": "poi\\1\\skoda\\Skiing-06.png",
+   "size": [
+    58,
+    58
+   ],
+   "old_sha1": "191a1a9139069f4b40cba5aae0b415e3098743d4",
+   "new_sha1": "0ddf25fe5c5aa7619ee326b02de707d7b3ca8238"
+  },
+  {
+   "name": "poi\\1\\skoda\\Skiing-HMI.png",
+   "size": [
+    52,
+    52
+   ],
+   "old_sha1": "cdc346274115d9ee3aee33c5ba569ae728a31d93",
+   "new_sha1": "fd885c9d39be0bc4832f851f10dd000a3a8c3519"
+  },
+  {
+   "name": "poi\\1\\skoda\\Sports_Complexes-06.png",
+   "size": [
+    58,
+    58
+   ],
+   "old_sha1": "415e24b6367ffadbd59221ca970c77e434ce7b67",
+   "new_sha1": "22077d8497d036f8ac48ba32b055e2bf4cdea9d2"
+  },
+  {
+   "name": "poi\\1\\skoda\\Sports_Complexes-HMI.png",
+   "size": [
+    52,
+    52
+   ],
+   "old_sha1": "18b605b2432737572b1c0a1d1ca5b5ba6d51a331",
+   "new_sha1": "3177cf391c0b72c082b70b83d778788d24257a76"
+  },
+  {
+   "name": "poi\\1\\skoda\\Tourist_Attractions-06.png",
+   "size": [
+    58,
+    58
+   ],
+   "old_sha1": "a80faeeb806bdf22e22db0cddb19dce90168938d",
+   "new_sha1": "bcf5d9fabbc85d9e59a94b4c370aad6e9c18551e"
+  },
+  {
+   "name": "poi\\1\\skoda\\Tourist_Attractions-HMI.png",
+   "size": [
+    52,
+    52
+   ],
+   "old_sha1": "84b076ab22b307267bf45060901c263e4d4e966a",
+   "new_sha1": "3d9090a04489e13dcc719aa122f1c525b702d3f5"
+  },
+  {
+   "name": "poi\\1\\skoda\\Tourist_Information-06.png",
+   "size": [
+    58,
+    58
+   ],
+   "old_sha1": "ddb1346a930a2da712f8348e0a8860b7d0b6e3e0",
+   "new_sha1": "b9e113a0a06b6cc0af44070521af3144379c2bc6"
+  },
+  {
+   "name": "poi\\1\\skoda\\Tourist_Information-HMI.png",
+   "size": [
+    52,
+    52
+   ],
+   "old_sha1": "1121b0cc8b36a99247d8baf8e54da0a80d3d570b",
+   "new_sha1": "05624dcf7c96a8675fdbdbcbb6815e4250bc657e"
+  },
+  {
+   "name": "poi\\1\\skoda\\Train_Station-06.png",
+   "size": [
+    58,
+    58
+   ],
+   "old_sha1": "d7ee21ac97be6a147f7b014a8ad1787100939d7f",
+   "new_sha1": "248eb69e9184a459c5d3a3315437f8db5d703d9f"
+  },
+  {
+   "name": "poi\\1\\skoda\\Train_Station-HMI.png",
+   "size": [
+    52,
+    52
+   ],
+   "old_sha1": "3559ad34a9bc81b906eb8825fb3a0fa2583ce0e8",
+   "new_sha1": "5a2de3711483cf48f9fdb650b4a3471f141edd95"
+  },
+  {
+   "name": "poi\\1\\skoda\\Wine_and_Spirits-06.png",
+   "size": [
+    58,
+    58
+   ],
+   "old_sha1": "729491f5a07801955d46a738faebd4775efa3ca8",
+   "new_sha1": "0588ab7ee4f5c32f10c649b9916f43c1db3b9823"
+  },
+  {
+   "name": "poi\\1\\skoda\\Wine_and_Spirits-HMI.png",
+   "size": [
+    52,
+    52
+   ],
+   "old_sha1": "d320c8c2373f88c863efe8236929d6bb5d9631e1",
+   "new_sha1": "42182c94f97f0c5e74b999ddbb13a2b1be203892"
+  },
+  {
+   "name": "poi\\skoda\\ATM-06.png",
+   "size": [
+    44,
+    39
+   ],
+   "old_sha1": "e1e338beb73208ba114c3c7a59ca06238c5b4e96",
+   "new_sha1": "e3e86aebd45dad3b68e84d5d40f9a1a7a5b14627"
+  },
+  {
+   "name": "poi\\skoda\\ATM-HMI.png",
+   "size": [
+    39,
+    39
+   ],
+   "old_sha1": "9e3be466ca10c80b87a55644016b8f82ee1e9c18",
+   "new_sha1": "643795df2f0cb15c728757defb0e9c4441d06b77"
+  },
+  {
+   "name": "poi\\skoda\\Airport-06.png",
+   "size": [
+    44,
+    39
+   ],
+   "old_sha1": "1510bf0a2b9d9bd5fd722dc51bdf31c39acd61df",
+   "new_sha1": "a04bf3ad15ff3bdb391b126ae72a0df89577f453"
+  },
+  {
+   "name": "poi\\skoda\\Airport-HMI.png",
+   "size": [
+    39,
+    39
+   ],
+   "old_sha1": "d71c705c545cb07af8277e88ba0ab2dd9637b206",
+   "new_sha1": "6c5851cee1066d47a85089c0af8126afed73d81b"
+  },
+  {
+   "name": "poi\\skoda\\Amusement_Parks-06.png",
+   "size": [
+    44,
+    39
+   ],
+   "old_sha1": "eae6dd337eaa3d47501001155c541973c311bd3b",
+   "new_sha1": "7545630df1aa91570f2f805eccf2a228ec663c5b"
+  },
+  {
+   "name": "poi\\skoda\\Amusement_Parks-HMI.png",
+   "size": [
+    39,
+    39
+   ],
+   "old_sha1": "398a13f63aa41f5a00e5629cbf8ad5d1bed9e491",
+   "new_sha1": "ac9e27637545d56b22cc8c59040df4d173a722b5"
+  },
+  {
+   "name": "poi\\skoda\\Autostadt-06.png",
+   "size": [
+    44,
+    39
+   ],
+   "old_sha1": "a087915de4a7865233271d4273225c0015276d49",
+   "new_sha1": "93eaf1f41287aef5c8864432d1444018da25ed7c"
+  },
+  {
+   "name": "poi\\skoda\\Autostadt-HMI.png",
+   "size": [
+    39,
+    39
+   ],
+   "old_sha1": "03e84aef61fe9da4d69855824451b1dc6b29d03b",
+   "new_sha1": "d0299080727e9f99e41a69d9b36e2c19b75b9d74"
+  },
+  {
+   "name": "poi\\skoda\\Bank-06.png",
+   "size": [
+    44,
+    39
+   ],
+   "old_sha1": "20424bf8fa6678a2b9a9822716090b4d6e781080",
+   "new_sha1": "8aac724beef3264d01b4d85d6f7b821bad0da525"
+  },
+  {
+   "name": "poi\\skoda\\Bank-HMI.png",
+   "size": [
+    39,
+    39
+   ],
+   "old_sha1": "427ec797abf67dc170e49d2cd66860a553a93e52",
+   "new_sha1": "25efb0725dc695774a4dca4c8cdf0cec7e11c8d0"
+  },
+  {
+   "name": "poi\\skoda\\Boating-06.png",
+   "size": [
+    44,
+    39
+   ],
+   "old_sha1": "2b5f2dbc061cb7c9e9d4a088ff54539e6fd96100",
+   "new_sha1": "58f4aca89575b5b093234909d29a90fac28e4b92"
+  },
+  {
+   "name": "poi\\skoda\\Boating-HMI.png",
+   "size": [
+    39,
+    39
+   ],
+   "old_sha1": "48db245a2e1d433d25add68f82f876d52bdb37d3",
+   "new_sha1": "b899ec25f7e8e564a50c0ea5d8c7ce21fcd930cc"
+  },
+  {
+   "name": "poi\\skoda\\Bus_Stop-06.png",
+   "size": [
+    44,
+    39
+   ],
+   "old_sha1": "0ce9682c4bab3bfcb5577e1be9ca6e63d9fabe5e",
+   "new_sha1": "6cd90f3b618000b041710c67dd39f64e2232dff1"
+  },
+  {
+   "name": "poi\\skoda\\Bus_Stop-HMI.png",
+   "size": [
+    39,
+    39
+   ],
+   "old_sha1": "7714299a2457c06f898e6a612bb9998a44db3753",
+   "new_sha1": "18133dd3594cbb1d66d8c9ec05db547756a7eec8"
+  },
+  {
+   "name": "poi\\skoda\\Car_Parks-06.png",
+   "size": [
+    44,
+    39
+   ],
+   "old_sha1": "35472170eab5bd039d7e84fa67dd385aaf2fc06c",
+   "new_sha1": "a491f22d2784e82b466c556a9a8cb735b431f5b8"
+  },
+  {
+   "name": "poi\\skoda\\Car_Parks-HMI.png",
+   "size": [
+    39,
+    39
+   ],
+   "old_sha1": "892a2ff1d69bbab8af6c7722ed9ecd8f2f58c97b",
+   "new_sha1": "76af89ad8f29f55a47ba0a8a7aa9ada3c93c195b"
+  },
+  {
+   "name": "poi\\skoda\\Car_Rental-06.png",
+   "size": [
+    44,
+    39
+   ],
+   "old_sha1": "dfdb96c1fec813298e2d6dec7b06ac022aacd556",
+   "new_sha1": "298f7b246c933335f1f60ab61023a275f4d2feb7"
+  },
+  {
+   "name": "poi\\skoda\\Car_Rental-HMI.png",
+   "size": [
+    39,
+    39
+   ],
+   "old_sha1": "b55407eab296ea376815c57f95b5c46f677e7178",
+   "new_sha1": "bb647fa20f5088ab056425caab9d3d85b6b7c56a"
+  },
+  {
+   "name": "poi\\skoda\\Car_Transport-06.png",
+   "size": [
+    44,
+    39
+   ],
+   "old_sha1": "b3777813da3718d31f9e7e9a4946a691c566d646",
+   "new_sha1": "5e815d8133a7aa9821f2e3865acb5a321c204963"
+  },
+  {
+   "name": "poi\\skoda\\Car_Transport-HMI.png",
+   "size": [
+    39,
+    39
+   ],
+   "old_sha1": "5148d8e73a25da5a4e246e136496604fadf87791",
+   "new_sha1": "dba9b12026c2e7b42abc07d6d0eb9214791021c6"
+  },
+  {
+   "name": "poi\\skoda\\Casino-06.png",
+   "size": [
+    44,
+    39
+   ],
+   "old_sha1": "703316bef78d443be803ee3eb7244bee21949150",
+   "new_sha1": "f9b6bffe52fa064d6759de09943e86d47a70c174"
+  },
+  {
+   "name": "poi\\skoda\\Casino-HMI.png",
+   "size": [
+    39,
+    39
+   ],
+   "old_sha1": "f3e8e1e44354b3befa43d5a4ee0f6d1ee3bb962d",
+   "new_sha1": "2ea11ecb66e15cdfc9e1809f827c5432ceffd839"
+  },
+  {
+   "name": "poi\\skoda\\Cemetery-06.png",
+   "size": [
+    44,
+    39
+   ],
+   "old_sha1": "49ba5bc5f5bc650c068101f328119545a556c25f",
+   "new_sha1": "43cc724d52a5b8692f076f35cdbf4c625dabd823"
+  },
+  {
+   "name": "poi\\skoda\\Cemetery-HMI.png",
+   "size": [
+    39,
+    39
+   ],
+   "old_sha1": "dd0b3980fc2f025b6d208b8d5f0f815fff35ba78",
+   "new_sha1": "3a6881e2b6f64b9e5577febdf59a85bec3f35b3c"
+  },
+  {
+   "name": "poi\\skoda\\Charging-Station-06.png",
+   "size": [
+    44,
+    39
+   ],
+   "old_sha1": "d4418ec4a05aca6f0dfb0f6430b0fe87015c4961",
+   "new_sha1": "6581f58e49ebe5a161920d68752f08aeab2bc6a8"
+  },
+  {
+   "name": "poi\\skoda\\Charging-Station-HMI.png",
+   "size": [
+    39,
+    39
+   ],
+   "old_sha1": "5422f37fe7aa2c95b08bcd22027d008515cbb715",
+   "new_sha1": "afa1081dbf56feae1fa3f3c6e3a95d7af8f3a51f"
+  },
+  {
+   "name": "poi\\skoda\\Charging-Station_Fast-06.png",
+   "size": [
+    44,
+    39
+   ],
+   "old_sha1": "86f5702171a9c3bd447e15f2ddd080763b95776c",
+   "new_sha1": "42af82c2907086ef879b4afc4810a781b7271b38"
+  },
+  {
+   "name": "poi\\skoda\\Charging-Station_Fast-HMI.png",
+   "size": [
+    39,
+    39
+   ],
+   "old_sha1": "65c872f2c306e9e5e86f4f0be4d3f3aa27a0bb7f",
+   "new_sha1": "53627086d87a60338fb9d2ab3429f595b321453d"
+  },
+  {
+   "name": "poi\\skoda\\Cinema-06.png",
+   "size": [
+    44,
+    39
+   ],
+   "old_sha1": "bc5dae95856a5b6c8854166ea33be20e7c9bbaf2",
+   "new_sha1": "eb0eb5fdf4d18fdb71ba9fac45d87ce20c43440a"
+  },
+  {
+   "name": "poi\\skoda\\Cinema-HMI.png",
+   "size": [
+    39,
+    39
+   ],
+   "old_sha1": "d97ec7ed81caa7376e2033d1c8cffed855758847",
+   "new_sha1": "e92820bcaad985f62095d8b85c93487fa7517ccf"
+  },
+  {
+   "name": "poi\\skoda\\Clothing_Store-06.png",
+   "size": [
+    44,
+    39
+   ],
+   "old_sha1": "e8d8c7229180126d77ecb2d5f18da77a523695be",
+   "new_sha1": "bbdb101dfd30d05f1459d2a4edc08fca34518600"
+  },
+  {
+   "name": "poi\\skoda\\Clothing_Store-HMI.png",
+   "size": [
+    39,
+    39
+   ],
+   "old_sha1": "8e4e27f255eb6760477dc98ea144845574f8d3cc",
+   "new_sha1": "41022658cbaacf3a2b220dee185bae19e18dc76b"
+  },
+  {
+   "name": "poi\\skoda\\Coffee_Shop-06.png",
+   "size": [
+    44,
+    39
+   ],
+   "old_sha1": "23aa0244b2ddd8fb64780b17406aad54a35d17ec",
+   "new_sha1": "dff6e102c815e6f17759ea01dc76d112fe1e966f"
+  },
+  {
+   "name": "poi\\skoda\\Coffee_Shop-HMI.png",
+   "size": [
+    39,
+    39
+   ],
+   "old_sha1": "793150e4a45df128a2f5abb32e9521ceebb06166",
+   "new_sha1": "2e4b36e4e458771804b8c5b97fbf73dd0ebb050c"
+  },
+  {
+   "name": "poi\\skoda\\Companies-06.png",
+   "size": [
+    44,
+    39
+   ],
+   "old_sha1": "f8d44c3fce256584c2f6e6826d5988363a0191fd",
+   "new_sha1": "3bb65e0dc298b6330c86161130247ee7fec83804"
+  },
+  {
+   "name": "poi\\skoda\\Companies-HMI.png",
+   "size": [
+    39,
+    39
+   ],
+   "old_sha1": "9924abb55a3b7dfa18cb51954c10fbb0dc3e849f",
+   "new_sha1": "a68a4a7948c9c787f001104beae0c43bf50436b2"
+  },
+  {
+   "name": "poi\\skoda\\Consumer_Electronics_Store-06.png",
+   "size": [
+    44,
+    39
+   ],
+   "old_sha1": "912715db8c9cccd413cc91dda197963158bb22f2",
+   "new_sha1": "4e469895697167ff625cb7306b29d3f98b1d055d"
+  },
+  {
+   "name": "poi\\skoda\\Consumer_Electronics_Store-HMI.png",
+   "size": [
+    39,
+    39
+   ],
+   "old_sha1": "962f829c5516681cf5d1132bf2f324403c4f6fb3",
+   "new_sha1": "a56cab9552db977b5e637c2678b6c312c032c1a2"
+  },
+  {
+   "name": "poi\\skoda\\Convention_Center-06.png",
+   "size": [
+    44,
+    39
+   ],
+   "old_sha1": "856639175ea077c1122348c80d76f4aae984fda4",
+   "new_sha1": "b8651230bfad6f8cbbd9f5ea44db75695123a46b"
+  },
+  {
+   "name": "poi\\skoda\\Convention_Center-HMI.png",
+   "size": [
+    39,
+    39
+   ],
+   "old_sha1": "b146d08dff33f603fb79a64190b814e46e52d83a",
+   "new_sha1": "9d6822afe03405e2621c0c8074fadae0fdd7b57f"
+  },
+  {
+   "name": "poi\\skoda\\Education-06.png",
+   "size": [
+    44,
+    39
+   ],
+   "old_sha1": "a78426e51db30812952c5fe2b86ae8084b7adaeb",
+   "new_sha1": "08bebacbc1fc7f884f1f51628b19e87cb919e708"
+  },
+  {
+   "name": "poi\\skoda\\Education-HMI.png",
+   "size": [
+    39,
+    39
+   ],
+   "old_sha1": "df36c2cea2f5335b9d74e4f4d713f9e6e2f941c7",
+   "new_sha1": "69803704f7126384e32ddb07efbac0a03a4d2e8f"
+  },
+  {
+   "name": "poi\\skoda\\Embassy-06.png",
+   "size": [
+    44,
+    39
+   ],
+   "old_sha1": "ac012e5026a8c5821767064c8210e2001166b257",
+   "new_sha1": "721723818143b053403fb3c5157b95e36b05da33"
+  },
+  {
+   "name": "poi\\skoda\\Embassy-HMI.png",
+   "size": [
+    39,
+    39
+   ],
+   "old_sha1": "19b5dc6def3881d1b6374d2585ed977d10f99012",
+   "new_sha1": "c86230bc36841a9c5ab86718e3970e5fddf4e8b9"
+  },
+  {
+   "name": "poi\\skoda\\Gas_Station-06.png",
+   "size": [
+    44,
+    39
+   ],
+   "old_sha1": "63653431056a2d395d2675f2bfd582c730ff4823",
+   "new_sha1": "ce7885ba0f8fe10d6b34541b7950c319b2689d1f"
+  },
+  {
+   "name": "poi\\skoda\\Gas_Station-HMI.png",
+   "size": [
+    39,
+    39
+   ],
+   "old_sha1": "a831e1355c5d63ecdeef25a5a15e86e89c7a3d22",
+   "new_sha1": "c57fe19f09c879184e6e27243bbb76d5c6f9b6b1"
+  },
+  {
+   "name": "poi\\skoda\\Golf-06.png",
+   "size": [
+    44,
+    39
+   ],
+   "old_sha1": "ddcba0618fdf68bef627f2a4ea0098c0f330c37e",
+   "new_sha1": "75f754837bdccbbf64e11df72b0ae3e5ba4d4c53"
+  },
+  {
+   "name": "poi\\skoda\\Golf-HMI.png",
+   "size": [
+    39,
+    39
+   ],
+   "old_sha1": "41bb1f18f61efa57e6134400954d621f1e23ac74",
+   "new_sha1": "824f972858397747cc08f5dd27b94cf1506db490"
+  },
+  {
+   "name": "poi\\skoda\\Government-06.png",
+   "size": [
+    44,
+    39
+   ],
+   "old_sha1": "f73c5b0ecd24f238ccd2b8a2774707b817964e42",
+   "new_sha1": "a8b9a8996fb7f536468f4493f5f4bba25678c6d2"
+  },
+  {
+   "name": "poi\\skoda\\Government-HMI.png",
+   "size": [
+    39,
+    39
+   ],
+   "old_sha1": "e845586b902427fca0d9695842f61a93c8271172",
+   "new_sha1": "e6294c26e508505506839f707ee6c0613220fca5"
+  },
+  {
+   "name": "poi\\skoda\\Hospital-06.png",
+   "size": [
+    44,
+    39
+   ],
+   "old_sha1": "a7c5632d35891055af6b8d831d2ec03c411b981c",
+   "new_sha1": "31421a2ee3c693794334ba3a4b8a801b733950a4"
+  },
+  {
+   "name": "poi\\skoda\\Hospital-HMI.png",
+   "size": [
+    39,
+    39
+   ],
+   "old_sha1": "ee4cd504d6f791b2c96e5023e83591542ee06cbd",
+   "new_sha1": "620e955659f2108afba343fa53ca007eae97a319"
+  },
+  {
+   "name": "poi\\skoda\\Hotels_and_Motels-06.png",
+   "size": [
+    44,
+    39
+   ],
+   "old_sha1": "8597d71b77fb60a0cca2e515f656992674f72e45",
+   "new_sha1": "4b4dd804a4ccf00df4a85d486899fd4997ba6569"
+  },
+  {
+   "name": "poi\\skoda\\Hotels_and_Motels-HMI.png",
+   "size": [
+    39,
+    39
+   ],
+   "old_sha1": "b97ec4e39514d147da8eb2f288bcf6ad3b6c346d",
+   "new_sha1": "468ed3a305aebda981be03591d2544197a51d5a8"
+  },
+  {
+   "name": "poi\\skoda\\LPG_Gas_Station-06.png",
+   "size": [
+    44,
+    39
+   ],
+   "old_sha1": "84802b8831ee6732a7b6bb0f78c3c5088c71dcb9",
+   "new_sha1": "b36e7a03fcfc4ffef20ce16f1c0d7ecaf7d26dd9"
+  },
+  {
+   "name": "poi\\skoda\\LPG_Gas_Station-HMI.png",
+   "size": [
+    39,
+    39
+   ],
+   "old_sha1": "e4d570a0c416d8896caf222fa875844864fca6ba",
+   "new_sha1": "b51f7ce483669ca9e99ed15a273d425f2ca2b01f"
+  },
+  {
+   "name": "poi\\skoda\\Medical_Servie-06.png",
+   "size": [
+    44,
+    39
+   ],
+   "old_sha1": "c1121bc06f177100845aa35d2e42ea021bdbfd0c",
+   "new_sha1": "64a631726ca1370fe3f092ff5bfd9d9aaea451eb"
+  },
+  {
+   "name": "poi\\skoda\\Medical_Servie-HMI.png",
+   "size": [
+    39,
+    39
+   ],
+   "old_sha1": "fee6c5ce16bed40af9a867f3f64ae5dd6fc7a662",
+   "new_sha1": "19d9247ad1c238ac2aa983a349679d2fda39edcb"
+  },
+  {
+   "name": "poi\\skoda\\Monuments-06.png",
+   "size": [
+    44,
+    39
+   ],
+   "old_sha1": "086a9eac790a451e545a12d2693573ef1fb53d13",
+   "new_sha1": "109ff27da2002f514631e744f9e7b9f373557e81"
+  },
+  {
+   "name": "poi\\skoda\\Monuments-HMI.png",
+   "size": [
+    39,
+    39
+   ],
+   "old_sha1": "4df003416b53794aee1bf2408caf4240e20f0822",
+   "new_sha1": "81635fd6d8ef04b55dcb8db1f538ee79c10be53c"
+  },
+  {
+   "name": "poi\\skoda\\Motorway_Exit_Access-06.png",
+   "size": [
+    44,
+    39
+   ],
+   "old_sha1": "cece9b1dbff32f1c7a642d2f36946810730b6869",
+   "new_sha1": "410f4ed95e4c9b9648881deb09f0ad0d1319b261"
+  },
+  {
+   "name": "poi\\skoda\\Motorway_Exit_Access-HMI.png",
+   "size": [
+    39,
+    39
+   ],
+   "old_sha1": "4a6e18fcce418919088df614e1724fc653b18442",
+   "new_sha1": "ce7b01f22e80be07256eb7a501657db226e675e6"
+  },
+  {
+   "name": "poi\\skoda\\Museums-06.png",
+   "size": [
+    44,
+    39
+   ],
+   "old_sha1": "4d809258a9629a385872d99eb26bbb7413fb7d48",
+   "new_sha1": "a9fc46ce5df6c1d6eb69505993581972a9c36e80"
+  },
+  {
+   "name": "poi\\skoda\\Museums-HMI.png",
+   "size": [
+    39,
+    39
+   ],
+   "old_sha1": "b5a4e16ef1bad0dbf1d19290751acdf2805c2015",
+   "new_sha1": "374acd99e0d6a194c1aa47fcff774d8a9253bd43"
+  },
+  {
+   "name": "poi\\skoda\\Natural_gas_filling_station-06.png",
+   "size": [
+    44,
+    39
+   ],
+   "old_sha1": "105d15ddff56db96e3541fd5d1c342d2659e89ee",
+   "new_sha1": "d1e4f883e21043117bbe3a64a9ab9b993c734042"
+  },
+  {
+   "name": "poi\\skoda\\Natural_gas_filling_station-HMI.png",
+   "size": [
+    39,
+    39
+   ],
+   "old_sha1": "be4729cba6fecb2133193c545d456a0f0c54d143",
+   "new_sha1": "4f769b4697f1032dba5edb747ca7649105e3342c"
+  },
+  {
+   "name": "poi\\skoda\\Nightlife-06.png",
+   "size": [
+    44,
+    39
+   ],
+   "old_sha1": "39ea23c6e30b31dbd232473f6b4405efc534704d",
+   "new_sha1": "adf56f15704c6939f2d8546b41973fab364f25ef"
+  },
+  {
+   "name": "poi\\skoda\\Nightlife-HMI.png",
+   "size": [
+    39,
+    39
+   ],
+   "old_sha1": "75ea376a56d34cd3688ea160c83b361d1b34a799",
+   "new_sha1": "32fafdcd723e6aceb9f088b3859dee3a632e6ad5"
+  },
+  {
+   "name": "poi\\skoda\\POI_Stack\\POI_Stack-06.png",
+   "size": [
+    50,
+    47
+   ],
+   "old_sha1": "48ca6be739adc2a4a7e4c4c21dd0174e9b28d287",
+   "new_sha1": "be5632a2bcd0b8f25e2a443fd50ee75c71497246"
+  },
+  {
+   "name": "poi\\skoda\\Park-06.png",
+   "size": [
+    44,
+    39
+   ],
+   "old_sha1": "4eec4daee4141f70b317c810ae8a22f49512bc88",
+   "new_sha1": "573efe6a1879fe47d5f7e6e14f91814fb6d3cbb5"
+  },
+  {
+   "name": "poi\\skoda\\Park-HMI.png",
+   "size": [
+    39,
+    39
+   ],
+   "old_sha1": "8c3c8c5bd442a7e451e2a3e577f589088a027416",
+   "new_sha1": "4233c4087929d04ea4e358bb0c3f0ef724aac443"
+  },
+  {
+   "name": "poi\\skoda\\Performing_Arts-06.png",
+   "size": [
+    44,
+    39
+   ],
+   "old_sha1": "36e701635e0ff0d49999c4889c8cdc6d768ce5fe",
+   "new_sha1": "5ccc8016242e13a7d676d57e87dac5043466e907"
+  },
+  {
+   "name": "poi\\skoda\\Performing_Arts-HMI.png",
+   "size": [
+    39,
+    39
+   ],
+   "old_sha1": "135857446cb81248e8c1dcadf5822edabc46472a",
+   "new_sha1": "c467658b79fdffb39715124d45300919872b1487"
+  },
+  {
+   "name": "poi\\skoda\\Pharmacy-06.png",
+   "size": [
+    44,
+    39
+   ],
+   "old_sha1": "7a80587590e9cac1181def8dee139540c55706d2",
+   "new_sha1": "579301481851791cbbccb330f451790df7ec9baa"
+  },
+  {
+   "name": "poi\\skoda\\Pharmacy-HMI.png",
+   "size": [
+    39,
+    39
+   ],
+   "old_sha1": "fe5767ad1fa069c928b6915c05c71fc2ee53c4bf",
+   "new_sha1": "9a86037329e18c873f0eda5e3e4996065207981a"
+  },
+  {
+   "name": "poi\\skoda\\Place_of_Worship-06.png",
+   "size": [
+    44,
+    39
+   ],
+   "old_sha1": "43d1b896745c9dc8e7091100a3490b22d1d82495",
+   "new_sha1": "d73540c673257171b8160d9a6b66a1f17ad7938c"
+  },
+  {
+   "name": "poi\\skoda\\Place_of_Worship-HMI.png",
+   "size": [
+    39,
+    39
+   ],
+   "old_sha1": "9411a09dc63a310348ae9ecce96f411f73011b3e",
+   "new_sha1": "d0439e62377a3583e2ad495a6579f5d9d43c68b0"
+  },
+  {
+   "name": "poi\\skoda\\Police-06.png",
+   "size": [
+    44,
+    39
+   ],
+   "old_sha1": "a30efc2c275e4fd172fd75516f9878a1892d2eec",
+   "new_sha1": "7f4e1a1a6700be604c1011f1c2faf6d16c6a33bd"
+  },
+  {
+   "name": "poi\\skoda\\Police-HMI.png",
+   "size": [
+    39,
+    39
+   ],
+   "old_sha1": "5347193131d98e7b9fa7e09fca34d74cfd941f7a",
+   "new_sha1": "47bc63903269d70a121792b765af982e7720e8e2"
+  },
+  {
+   "name": "poi\\skoda\\Post_Office-06.png",
+   "size": [
+    44,
+    39
+   ],
+   "old_sha1": "888e8dcc001ad0e079fe11a2b70230bd3b334496",
+   "new_sha1": "bb0289ea22fc22bf6993249b0385da258e557303"
+  },
+  {
+   "name": "poi\\skoda\\Post_Office-HMI.png",
+   "size": [
+    39,
+    39
+   ],
+   "old_sha1": "3cce5a1dde774ace313ecdf75ebfd7e484fd3c10",
+   "new_sha1": "8c70fd2e769fa219b2ed70e7b2d0b5171ae929ba"
+  },
+  {
+   "name": "poi\\skoda\\Rest_Area-06.png",
+   "size": [
+    44,
+    39
+   ],
+   "old_sha1": "c54504d1bdd5395423bd8e86e47af871972e647b",
+   "new_sha1": "8fa6e8ec294863a5605efe1ec3d7af293cc5bf2d"
+  },
+  {
+   "name": "poi\\skoda\\Rest_Area-HMI.png",
+   "size": [
+    39,
+    39
+   ],
+   "old_sha1": "c617668111926800ab5795415d14d5475643dfc1",
+   "new_sha1": "13d3c9b61f8e7ff3f5c83e826cef075a654cb9e8"
+  },
+  {
+   "name": "poi\\skoda\\Restaurants-06.png",
+   "size": [
+    44,
+    39
+   ],
+   "old_sha1": "b2a88df370528a3c24a79aa9dcd648ca0e779fa9",
+   "new_sha1": "63d4aa4141cd4fb103c0e1917ac9d8af7d3238c2"
+  },
+  {
+   "name": "poi\\skoda\\Restaurants-HMI.png",
+   "size": [
+    39,
+    39
+   ],
+   "old_sha1": "d4384109cda4ecb0dbb363b1da0aa72a009d5654",
+   "new_sha1": "bebe6b06e64154683008cebef145d9d4789e9b62"
+  },
+  {
+   "name": "poi\\skoda\\Shopping_Centres-06.png",
+   "size": [
+    44,
+    39
+   ],
+   "old_sha1": "e31547668257a282f3e1365a166b184ab3ee494c",
+   "new_sha1": "9e5c88316218d5d1654d818ad20c3893535320fb"
+  },
+  {
+   "name": "poi\\skoda\\Shopping_Centres-HMI.png",
+   "size": [
+    39,
+    39
+   ],
+   "old_sha1": "8cc84a84084a833091f9c2a89e5a5369eaa65b41",
+   "new_sha1": "a4fb7aa3dc0f77d5ed83dee9c00ec220e70f7e4b"
+  },
+  {
+   "name": "poi\\skoda\\Skiing-06.png",
+   "size": [
+    44,
+    39
+   ],
+   "old_sha1": "9d4889d3fa7a72135c2d2afb302aab9f608700e4",
+   "new_sha1": "106c0dfb34020ddac1c8ccc7b3a5f67fc31a3564"
+  },
+  {
+   "name": "poi\\skoda\\Skiing-HMI.png",
+   "size": [
+    39,
+    39
+   ],
+   "old_sha1": "ce0caf5698f8db6e1e6679c16d74852d9adda32b",
+   "new_sha1": "3229247aa143be4bfad23e338d62933758a4d132"
+  },
+  {
+   "name": "poi\\skoda\\Sports_Complexes-06.png",
+   "size": [
+    44,
+    39
+   ],
+   "old_sha1": "0a83916130110e6d3cbb9f68b040a435a04ef5ee",
+   "new_sha1": "8efc369e52454c88fd78472e676fded08310c7a4"
+  },
+  {
+   "name": "poi\\skoda\\Sports_Complexes-HMI.png",
+   "size": [
+    39,
+    39
+   ],
+   "old_sha1": "acfab80fd27a7cac3a44c33863a3c659c0b6935e",
+   "new_sha1": "00c37f7622dd77ca05f1b2dcbe40266d8a4f0244"
+  },
+  {
+   "name": "poi\\skoda\\Tourist_Attractions-06.png",
+   "size": [
+    44,
+    39
+   ],
+   "old_sha1": "4fa49412ecb70b9e3170bca4101038bf7881d449",
+   "new_sha1": "60eb8568c68fe988167e187df45367e9cf54a932"
+  },
+  {
+   "name": "poi\\skoda\\Tourist_Attractions-HMI.png",
+   "size": [
+    39,
+    39
+   ],
+   "old_sha1": "850cb825386dde36ff95c9d3308f645458615002",
+   "new_sha1": "0db4787ff02769745e476fe000987cf3f787fee5"
+  },
+  {
+   "name": "poi\\skoda\\Tourist_Information-06.png",
+   "size": [
+    44,
+    39
+   ],
+   "old_sha1": "1b4dd910e21a1ff3b4c38bbd26b7afa7f3a149ce",
+   "new_sha1": "1596c49b10a3f4dbd595743bae5eebf5cb69a15b"
+  },
+  {
+   "name": "poi\\skoda\\Tourist_Information-HMI.png",
+   "size": [
+    39,
+    39
+   ],
+   "old_sha1": "92bde1e84931cb406628fc3b1873ead407dbb654",
+   "new_sha1": "01b59a2adb0064d8dbd6ce7592fb5b34d9098626"
+  },
+  {
+   "name": "poi\\skoda\\Train_Station-06.png",
+   "size": [
+    44,
+    39
+   ],
+   "old_sha1": "1b3f3e4507e825ff2542146c8a12e881b523fd7b",
+   "new_sha1": "373b5a0e236f8722a68422f43f31a4301ef33179"
+  },
+  {
+   "name": "poi\\skoda\\Train_Station-HMI.png",
+   "size": [
+    39,
+    39
+   ],
+   "old_sha1": "e24b7e8456e08d08604f96cfc6742c50dbd68ca6",
+   "new_sha1": "1d9328a883864bd39a74261d6705ce0bd0c093fd"
+  },
+  {
+   "name": "poi\\skoda\\Wine_and_Spirits-06.png",
+   "size": [
+    44,
+    39
+   ],
+   "old_sha1": "2a6989be9e5451a6d17683a63889a937b87db4ed",
+   "new_sha1": "477c1927be318284d45acae05a67ac8186fbdbae"
+  },
+  {
+   "name": "poi\\skoda\\Wine_and_Spirits-HMI.png",
+   "size": [
+    39,
+    39
+   ],
+   "old_sha1": "e9e970a987719ab8c4e237f09286427281510c0b",
+   "new_sha1": "c917079c8f28fdeca44761d06fa7ed09fde37662"
+  }
+ ]
+}

@@ -1,8 +1,8 @@
-# NeoUI v5 car-run review package v5-a1b69290aa37-11b10ad13dcf
+# NeoUI v5 INSTALL package v5-a1b69290aa37-splash-92f2e0f3dd26-install
 
-STATUS: PC-VALIDATED REVIEW PACKAGE ONLY. Nothing here has been run or seen on the vehicle. Installation is locked (RELEASE_APPROVED=0, SKIN3_CONFIRMED=0): a marker alone cannot write. A run is PRECHECK only.
+STATUS: INSTALL-CAPABLE for this exact skin and start animation only, on the owner's recorded approval of 2026-12-27. No marker is supplied: without INSTALL_V5_NOW a run is still PRECHECK only. PC-validated only: not yet installed or seen on the vehicle.
 
-Firmware MHI2_ER_SKG13_P4526 / MU1440 only. Replaces only /net/mmx/mnt/app/eso/hmi/lsd/Resources/skin3/images.mcf.
+Firmware MHI2_ER_SKG13_P4526 / MU1440 only. Writes /net/mmx/mnt/app/eso/hmi/lsd/Resources/skin3/images.mcf and the start animation (below).
 Expected predecessor (v4): 27312984 bytes, SHA1 2ae3321d2b7a832e36e6911276378098e010b86a, SHA256 a0b183fa77203a49c36821200e1787b7e20601b416a98457003a8f8cb94c5781.
 Candidate (v5): 22763224 bytes, SHA1 2a48204e86b955e4ef3d0c6daf0b72b2c149dbb9, SHA256 a1b69290aa37c44ceeb7b0dcc078dd3f3871acfb4d27863e69cee75f29b23688.
 
@@ -10,8 +10,20 @@ Changed records: 731 of 2345 (cards 10, tiles 40, controls 52, silver 95, dials 
 
 Safety graphics: this release restyles warning and status lamps, traffic warning signs including the speed limit sign, map pins and SOS graphics (group "safety"). Look at those sheets before approving; confirm on the car that each symbol and colour still reads as before.
 
+## Start animation
+
+Replaces only /net/mmx/mnt/persist/var/splash.canim (on the persist filesystem). The NOR SPLASH partition and the factory splashscreen folder are not written.
+Expected predecessor (factory standard animation): 419130 bytes, SHA1 07c7f7cd41722baf98a5815770eeea143bf94393, SHA256 8a14760b5c0ffe48487a51d2e32571024010df04f03826a0b67f5042e408bf52.
+Candidate (B2 NeoUI): 64013 bytes, SHA1 9d28bba1067dc0728c46186c76d68cf2bc7b8bae, SHA256 b479e688db39466d97319175130ab287fbeaf878f3f444c2d4b8fc82b66fc7ce.
+The program and image sizes are the factory ones; images [0, 1, 2, 3, 4, 6] have different pixels. review/previews/splash_*.png are PC renderings from an approximate renderer.
+
+WARNING: this changed animation has never run on any car. The program that plays it was not found. There is no tested recovery if the unit fails to boot. RESTORE_V4 needs a unit that boots far enough to open the M.I.B. menu.
+
+Order of an install: splash staged beside the target, then the skin, then the splash rename. If the splash step fails after the skin was installed, the factory animation is kept or put back and the log ends with FINAL_STATE SKIN=v5 SPLASH=factory. INSTALL then refuses to run again until RESTORE_V4 has returned the skin to v4. SPLASH=UNKNOWN or any CRITICAL line: do not reboot or switch off.
+persist is remounted writable only if creating the staging file reports a read-only filesystem, and is then returned to read-only. Free space required there: 985 KiB.
+
 Application free space required: 177976 KiB, measured again on every run. The v2 and v3 backups left on the unit by earlier installs are not touched.
-Simulation: 25 test methods, 67 engine runs on PC with mocked QNX tools. Restore and rollback have never run on this vehicle.
+Simulation: 38 test methods, 198 engine runs on PC with mocked QNX tools. Restore and rollback have never run on this vehicle.
 
 Changed image IDs:
 
@@ -25,9 +37,9 @@ Changed image IDs:
 - class b finish (144): 23, 76-79, 129-130, 432-439, 548-589, 629, 732-733, 924-943, 983, 1171, 1174, 1176, 1208-1241, 1243, 1468-1489, 1671, 1741, 1990
 - safety (132): 197-205, 207-302, 337, 393-400, 409, 451, 691, 797, 981, 1161-1162, 1175, 1183-1187, 1244, 1755, 1842, 1914, 2288
 
-To install, review this package and approve this exact candidate; a new package is then generated. Do not edit gate constants or hashes.
+Approval: "I accept the risk (answer to: do you accept that the screen may not boot after install, with no recovery by these scripts? The skin and the start animation are installed together and the changed animation has never run on any car.)"
 
 
-Archive: `neoui_build\car_packages\v5-a1b69290aa37-11b10ad13dcf.zip`
+Archive: `neoui_build\car_packages\v5-a1b69290aa37-splash-92f2e0f3dd26-install.zip`
 
-ZIP SHA256: `4d36b51071f78e43e83d0c40964bca2f0c8f91b2611f07db0ed69e6112fe92e9`
+ZIP SHA256: `1799ab0985cef2a535fc16ea002e4efaadc33daeedf81abbe7da33aa4e28bf00`

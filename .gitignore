@@ -25,3 +25,7 @@ NeoUI_v3/output/
 Kodiaq Backup/
 Complete initial SD Card Data/
 qnxprobe-main/
+
+# Files copied from the car and built start-screen animations stay local
+*.canim
+NeoUI_v3/neoui_workspace/

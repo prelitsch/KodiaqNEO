@@ -1,5 +1,19 @@
 # NeoUI v3 current state
 
+## Latest state, 2026-12-28
+
+This section and the dated sections at the end supersede older statements below.
+
+**On the car:** v5 skin and the B2 start screen.
+
+| File | SHA-1 | Bytes |
+|---|---|---|
+| `skin3/images.mcf` (v5) | `2a48204e86b955e4ef3d0c6daf0b72b2c149dbb9` | 22,763,224 |
+| `/mnt/persist/var/splash.canim` (B2) | `9d28bba1067dc0728c46186c76d68cf2bc7b8bae` | 64,013 |
+| navigation `images.cff` (factory) | `7ddc1c0545b4077cb904c26b57302925ea10360e` | 8,630,989 |
+
+**Next:** run the v6 precheck in the car. The package is on the SD card (verified by checksum) and has not run yet. Result log: `mod/neoui/v6/NeoUI_v6_result.txt`.
+
 ## Stabilization pass, 2026-12-26
 
 This section supersedes the package and test statements below. Fixed: `build.ps1` aborting when its output was redirected; the packager and installer test picking the WSL `bash` alias; the collector test's redirection parser and missing `cat` mock; the collector receipt when `info.txt` has no final newline; three tracing scripts not finding `lsd.jxe` under `Complete initial SD Card Data/`; installer handling of a second signal or failed sync during rollback, incomplete temporary files and misleading outcome lines. Installation gates are unchanged and locked.
@@ -47,3 +61,30 @@ Owner installed `v3-a29276762ef1-45e9fee56406-install`; photos after it show MEN
 ## v4 on the car, 2026-12-26
 
 Owner approved and installed `v4-a0b183fa7720-03ceb2fb9a31-install` and reports that it works and all the new designs show. The installer console result was not reviewed here, and RESTORE has never run on the car. The car should now hold candidate SHA-1 `2ae3321d2b7a832e36e6911276378098e010b86a` (confirm with the next precheck); the next release must use it as the expected predecessor instead of v3. The owner wants further design improvements later.
+
+## v5 with the changed start animation, 2026-12-27
+
+The car splash backup ran successfully: `/mnt/persist/var/splash.canim` is 419130 bytes, SHA-1 `07c7f7cd41722baf98a5815770eeea143bf94393`, identical to the factory standard animation, mode 644, owner root.
+
+The v5 car engine now also handles the B2 start animation (64013 bytes, SHA-256 `b479e688db39466d97319175130ab287fbeaf878f3f444c2d4b8fc82b66fc7ce`): precheck verifies and backs up the car's file, install stages it, replaces the skin, then renames the animation, and RESTORE_V4 returns whichever of the two is changed. The new package has `-splash-` in its name and is precheck only; see `CAR_RUN_RELEASE_REVIEW_V5.md`. The earlier v5 package without the animation is kept.
+
+Not established: the changed animation has never run on any car, the program that plays it was not found, there is no tested recovery if the unit fails to boot, and it is unknown whether persist is writable as mounted, what `df` prints for it, or how much space it has. A future approval record must name `splash_sha256` as well as `candidate_sha256`.
+
+## v5 on the car, 2026-12-27
+
+Owner accepted the risk and installed `v5-a1b69290aa37-splash-92f2e0f3dd26-install`: `INSTALL_COMPLETED`, SKIN=v5 SPLASH=neoui. Photos show the new start screen playing after reboot. RESTORE has never run on the car. Media, phone and settings screens have not been checked since v5.
+
+## v6 prepared, 2026-12-28
+
+Car photos showed leftover old graphics: page arrows, green leaf and blue map badges (`LEFTOVER_TRACE.md`).
+
+- Skin v6 changes 18 records against v5 (arrows, leaf B and its backdrop): 22,773,028 bytes, SHA-1 `2b15839ea2501818629979416e2e9336ddeec189` (`V6_BUILD.json`).
+- Map badges live in the navigation `images.cff`, outside every skin, so the change applies to all skins. Style A (slate, rounded) changes 204 of 3347 entries: 8,627,522 bytes, SHA-1 `aa4a8c6e0fdaad82d43e3d1baa65ddaebfa9a5c3`.
+- The original navigation files were backed up from the car with `tools/nav_backup/` and match the firmware extract.
+- Precheck package `v6-fe277db275aa-nav-618616a1077a` (see `CAR_RUN_RELEASE_REVIEW_V6.md`). All install gates are 0; `changesets/install-approval.json` still holds the v5 approval only.
+
+The installer now replaces two files: skin and navigation images. It no longer handles the start screen. PC tests: 38 methods, 246 engine runs, all passing. One double fault (sync fails during rollback) can leave skin v6 with factory badges; restore recovers.
+
+Not established: the two-file engine and the new badges have never run on the car, it is unknown whether navigation keeps `images.cff` open, and there is no tested recovery if the screen or navigation fails to load. Installing needs explicit approval covering both files.
+
+Car files, the start screen artwork builds (`neoui_build/splash/`) and `neoui_workspace/` stay local and out of Git.

@@ -1,0 +1,55 @@
+{
+  "status": "OFFLINE BUILD; NOT PACKAGED FOR THE CAR",
+  "source_sha1": "2a48204e86b955e4ef3d0c6daf0b72b2c149dbb9",
+  "bytes": 22773028,
+  "sha1": "2b15839ea2501818629979416e2e9336ddeec189",
+  "sha256": "fe277db275aa14fdca3380b4136365e93dfbef7d0a7728786a7ec8dad1ed3981",
+  "records": 2345,
+  "changed": [
+    1555,
+    1647,
+    1648,
+    1649,
+    1650,
+    1651,
+    1652,
+    2096,
+    2097,
+    2098,
+    2099,
+    2100,
+    2101,
+    2102,
+    2103,
+    2104,
+    2105,
+    2106
+  ],
+  "groups": {
+    "arrows": [
+      1647,
+      1648,
+      1649,
+      1650,
+      1651,
+      1652
+    ],
+    "leaf_option_b": [
+      1555,
+      2096,
+      2097,
+      2098,
+      2099,
+      2100,
+      2101,
+      2102,
+      2103,
+      2104,
+      2105
+    ],
+    "green_score_backdrop": [
+      2106
+    ]
+  },
+  "restore_to_v5_exact": true
+}
