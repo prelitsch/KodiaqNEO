@@ -1,0 +1,154 @@
+{
+  "release": "v8-664016f984e5-splash-ef26c2931cc1-install",
+  "firmware": "MHI2_ER_SKG13_P4526",
+  "mu": "1440",
+  "target": "/net/mmx/mnt/app/eso/hmi/lsd/Resources/skin3/images.mcf",
+  "candidate": {
+    "bytes": 22100256,
+    "sha1": "13290f1c342f73a78de0052d7fe083f72b4af1af",
+    "sha256": "664016f984e5a6636c94b6cb6a071bb8522af5cd0ee542a38eea0f1205689d6b"
+  },
+  "expected_v7": {
+    "sha1": "b2ce9a695ebed7e7c1fa8578a73dfdc525f6d57f",
+    "sha256": "07ad7718ea25289daf1e80d32e54501bde193451fac3e648a90d75a399d3c199",
+    "bytes": 22100940
+  },
+  "splash": {
+    "target": "/net/mmx/mnt/persist/var/splash.canim",
+    "expected_v7": {
+      "sha1": "e57bc0cf47449f66220c68945ad76148454d4548",
+      "sha256": "feff6046c06034d35ae66b111be9e3d1131c76c65c390cf10bdaf550e3e3d535",
+      "bytes": 145804
+    },
+    "candidate": {
+      "bytes": 142868,
+      "sha1": "4834fa384be0e2b1ff09931a3a437deae60f2075",
+      "sha256": "3812a5d6ff866d5436ed6db7ef6ecd7815a444f3bff0b47116498b2ea9aa8bc5"
+    },
+    "validation": {
+      "screen": [
+        1280,
+        640
+      ],
+      "image_count": 7,
+      "program_identical_to_v7": true,
+      "image_sizes_identical_to_v7": true,
+      "changed_images": [
+        0,
+        6
+      ],
+      "zlib_stream_complete": true
+    },
+    "ever_run_on_a_car": false
+  },
+  "not_written": {
+    "navigation_images": "/net/mmx/mnt/app/navigation/resources/app/sk/eu/images.cff"
+  },
+  "default_mode": "PRECHECK",
+  "installer_included": true,
+  "release_approved": true,
+  "selected_skin3_confirmed": true,
+  "installation_enabled": true,
+  "vehicle_tested": false,
+  "independent_v7_restore_exact": true,
+  "changed_areas": {
+    "1_list_buttons": 2,
+    "2_dock_highlights": 7,
+    "3_popups_and_arrows": 13,
+    "4_scrollbar_thumb": 1
+  },
+  "changed_ids": {
+    "1_list_buttons": [
+      1131,
+      1134
+    ],
+    "2_dock_highlights": [
+      1135,
+      1712,
+      1713,
+      1714,
+      1715,
+      1716,
+      1719
+    ],
+    "3_popups_and_arrows": [
+      183,
+      185,
+      187,
+      190,
+      192,
+      968,
+      971,
+      1113,
+      1371,
+      1372,
+      1374,
+      1375,
+      1888
+    ],
+    "4_scrollbar_thumb": [
+      83
+    ]
+  },
+  "metadata_info_provenance": "M.I.B._More-Incredible-Bash-3.6.0.zip :: M.I.B._More-Incredible-Bash-3.6.0/mod/images/SKG13_P4526/skin3/info.txt",
+  "validation": {
+    "record_count": 2345,
+    "changed_records": 23,
+    "unchanged_records": 2322,
+    "geometry_preserved": true,
+    "exact_v7_restore": true
+  },
+  "simulation": {
+    "status": "PASS",
+    "test_methods": 38,
+    "engine_invocations": 231,
+    "failures": 0,
+    "errors": 0,
+    "context": "Git for Windows POSIX shell; synthetic files; mocked QNX firmware/mount/df/ownership/faults; not QNX hardware validation",
+    "core_sha256": "cc136d3ec88330d2fe4bc446e184c2f06efda5ded2faf6c5064bdc0699e2c6ad",
+    "launcher_sha256": "8ddb223f2ea0c9adfedac063cf911b406588ab3ed27718c8d635393c45e6da8b",
+    "runner_template_sha256": "6789d81a86b9eac5b4a2d989b225905abaa33fe605b4cb02cdabfa31e38489d1",
+    "test_source_sha256": "4d17f030fb15f1b21d8617cbcf8a124e0ba84672385bbe9c907abc41b6d9870e",
+    "source_files_stable_during_suite": true,
+    "release_approved": false,
+    "vehicle_writes_performed": false
+  },
+  "source_digests": {
+    "core": "cc136d3ec88330d2fe4bc446e184c2f06efda5ded2faf6c5064bdc0699e2c6ad",
+    "launcher": "8ddb223f2ea0c9adfedac063cf911b406588ab3ed27718c8d635393c45e6da8b",
+    "entry_template": "6789d81a86b9eac5b4a2d989b225905abaa33fe605b4cb02cdabfa31e38489d1",
+    "packager": "c7fa7a0e1c8fb90d9195dbecab31b3313402d5e47acc4f97f3b2c97bb533d673",
+    "tests": "4d17f030fb15f1b21d8617cbcf8a124e0ba84672385bbe9c907abc41b6d9870e",
+    "test_report": "ef52a888ce66b445664a93c895b6208847ce474b5aed6e33ab39ac94e8d515ef",
+    "build_report": "4b693a396216c8aaacc48868d8f61bce399fe59fc033397e95efc52b0c25d325",
+    "policy": "6cac1e91cbcd21363bfaf53b68f4f268a930e6303ef3b54172107c124720f4f8",
+    "splash_candidate": "3812a5d6ff866d5436ed6db7ef6ecd7815a444f3bff0b47116498b2ea9aa8bc5",
+    "splash_v7": "feff6046c06034d35ae66b111be9e3d1131c76c65c390cf10bdaf550e3e3d535",
+    "canim": "5e6d3065699b9ca138b6c08ba69a441e15cfb6cffa85f112481573d4ed44f2ef",
+    "install_approval": "a77ef7d096d0648db5ba066a8ae9efcf648e36edc063db8d2b3ff5e95ec439ee"
+  },
+  "app_required_kib": 167149,
+  "app_free_kib_last_seen": 249803,
+  "sd_required_kib": 29775,
+  "persist_required_kib": 795,
+  "device_hash_policy": "mandatory SHA1+exact size; optional skin SHA256 must match if present; PC always verifies SHA256",
+  "open_gates": [
+    "install, rollback and restore of this release are PC-simulated only",
+    "no proven recovery if the screen or navigation fails to load or the unit does not boot; restore needs the M.I.B. menu to open",
+    "the two files are not one transaction: if the start animation fails after the skin was replaced, the new skin stays",
+    "temporary files left by an interrupted run stop every later run, including RESTORE_V7, and no script removes them",
+    "RESTORE_V7 returns the v7 start animation, not the factory one"
+  ],
+  "install_approval": {
+    "candidate_sha256": "664016f984e5a6636c94b6cb6a071bb8522af5cd0ee542a38eea0f1205689d6b",
+    "splash_sha256": "3812a5d6ff866d5436ed6db7ef6ecd7815a444f3bff0b47116498b2ea9aa8bc5",
+    "date": "2026-12-28",
+    "approval": "Approve and build",
+    "selected_skin3_evidence": "v7 was installed into skin3 (END=INSTALL_COMPLETED, session log) and the owner's car photos show the new look.",
+    "precheck_evidence": "No v8 precheck run in the car. The owner answered 'Approve and build' to the question whether to build the v8 install package without a separate precheck. The install run performs its own full precheck. Compared on the PC: installer_core.sh, run.sh and command.sh differ from the v7 scripts that installed on the car only in names, versions, hashes, sizes, marker names, predecessor states and one added reference check."
+  },
+  "package_directory": "neoui_build\\car_packages\\v8-664016f984e5-splash-ef26c2931cc1-install",
+  "archive": "neoui_build\\car_packages\\v8-664016f984e5-splash-ef26c2931cc1-install.zip",
+  "archive_sha256": "42b96035ce5ed43b4a420e28c0566e71c5ad1677fca8c7db7d41398dfd9fc75b",
+  "archive_bytes": 176300585
+}

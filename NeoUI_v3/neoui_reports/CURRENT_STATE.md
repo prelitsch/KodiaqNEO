@@ -106,3 +106,15 @@ Precheck passed, the owner accepted the risk for both files, and `v6-fe277db275a
 **Install:** the owner waived a separate precheck visit and approved the build; `v7-07ad7718ea25-splash-7084448f7b79-install` ran and the owner reports success. No console photo or log was reviewed.
 
 **Not established:** the v7 screens after reboot, RESTORE_V6 on the car, and recovery if the unit fails to start. No list selection highlight or settings card was made (no mapped bitmap), and navigation guidance arrows are still cyan. RESTORE_V6 returns the v6 skin and the B2 start screen.
+
+## v8, navigation findings and the v9 package, 2026-12-28/29
+
+**On the car:** v8 skin (SHA-1 `13290f1c342f73a78de0052d7fe083f72b4af1af`, 22,100,256 bytes) and v8 start screen (`4834fa384be0e2b1ff09931a3a437deae60f2075`). Installed and verified per console photo and log. The open items in the sections above about the v7 screens and the navigation badges are superseded.
+
+**Navigation badges, cause found:** navigation uses the valid style folder with the highest version. The mounted map style ISO (10.0.1213) wins over the app partition folder (10.0.1104), so the v6 file was never read. A temporary SD card override with version 10.0.9999 showed the new badges on the car; it was then switched off.
+
+**Built, not yet installed:** package `v9-nav-c394c41fd54b-install`. One run installs the v9 skin (route options and Position window restyle; several images are shared with other popups and windows) and then the permanent navigation style (folder version 10.0.1214 on the app partition, subtler group markers). See `COMBINED_RELEASE_REVIEW_V9_NAV.md`. PC tests with mocked unit tools: skin 45/45, navigation 17/17, combined 14/14. The SD card copy was verified on the PC (233 files).
+
+**Not established:** v9 screens on the car, whether the unit reads the app partition style folder instead of the ISO, run time, RESTORE_V8 and RESTORE_NAV on the car, recovery if the unit fails to start.
+
+**Space:** the unit has room for this release only by an estimate with about 13 MB margin; a later skin release needs the old on-unit backups dealt with first.

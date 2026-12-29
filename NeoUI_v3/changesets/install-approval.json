@@ -1,8 +1,11 @@
 {
-  "candidate_sha256": "07ad7718ea25289daf1e80d32e54501bde193451fac3e648a90d75a399d3c199",
-  "splash_sha256": "feff6046c06034d35ae66b111be9e3d1131c76c65c390cf10bdaf550e3e3d535",
+  "candidate_sha256": "d851479c5d60d1cd69dc53bf9cf1988fc6780ccc4ae5d55f17cb44ec5f7b77d7",
+  "splash_sha256": "3812a5d6ff866d5436ed6db7ef6ecd7815a444f3bff0b47116498b2ea9aa8bc5",
+  "nav_sha256": "d096281a29b23525d4e0a8866aa6f97f2b0ecd08453ac000c72e38c21ecaa251",
   "date": "2026-12-28",
-  "approval": "Create v7 images and make an installer build, without precheck. We already know everyhing worked last time. If you change only images and all scripts were ok, I approve the install build!",
-  "selected_skin3_evidence": "v6 was installed into skin3 (END=INSTALL_COMPLETED) and the owner saw the changed leaf icon after a full reboot.",
-  "precheck_evidence": "No v7 precheck run in the car; the owner waived the separate run. The install run performs its own full precheck. Condition checked on the PC: installer_core.sh, run.sh and command.sh differ from the v5 scripts that installed skin and start animation on the car only in names, versions, hashes, marker names, predecessor states and two added reference checks."
+  "approval": "I approve the installation right now. Build a whole package so I can install it in one go, both v9 + Navigation styling update, ok?",
+  "selected_skin3_evidence": "v8 was installed into skin3 (owner's console photo: SKIN=v8 SPLASH=v8, INSTALL_COMPLETED); the post-reboot screens were not separately recorded.",
+  "precheck_evidence": "No separate v9 precheck was run in the car. The install run performs its own full precheck before any write. After being told of the shared-image side effects the owner answered: 'Yes, keep as built'. Both quotes were relayed to the packaging agent by the coordinating chat session.",
+  "nav_approval": "I approve the installation right now. Build a whole package so I can install it in one go, both v9 + Navigation styling update, ok?",
+  "nav_precheck_evidence": "No precheck of the permanent navigation installer was run in the car. It has never run on the unit. The combined run performs the navigation check before any write. Its expectation of the folder on the unit comes from the earlier navigation probe."
 }

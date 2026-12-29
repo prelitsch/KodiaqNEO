@@ -1,0 +1,163 @@
+{
+  "status": "OFFLINE BUILD; NOT PACKAGED FOR THE CAR",
+  "source_sha1": "13290f1c342f73a78de0052d7fe083f72b4af1af",
+  "source_bytes": 22100256,
+  "bytes": 22090820,
+  "sha1": "334dd819447a5a2378f02c3379531de36fff6222",
+  "sha256": "d851479c5d60d1cd69dc53bf9cf1988fc6780ccc4ae5d55f17cb44ec5f7b77d7",
+  "records": 2345,
+  "changed": [
+    133,
+    135,
+    136,
+    310,
+    311,
+    312,
+    313,
+    1001,
+    1002,
+    1150,
+    1151,
+    1245,
+    1246,
+    1247,
+    1680,
+    2298
+  ],
+  "groups": {
+    "route_panel": [
+      133,
+      135,
+      136,
+      1245,
+      1246,
+      1247,
+      2298
+    ],
+    "position_window": [
+      310,
+      311,
+      312,
+      313,
+      1001,
+      1002,
+      1150,
+      1151,
+      1680
+    ]
+  },
+  "restore_to_v8_exact": true,
+  "start_screen": "unchanged (v8)",
+  "not_changed": [
+    "1372 (route panel frame): already graphite since v8, as in the approved preview.",
+    "1721 (pressed title/close plate).",
+    "Separator lines, text and layout are firmware."
+  ],
+  "side_effects": {
+    "2298": "Flat fill black -> graphite (22,22,24). Also logical 91 (flying window gradient, about 15 views), 243 (push-up window gradient, about 60 views: car, media, phone, navigation, sound), 403 (subspeller gradient, 10 views) and 2859 (firmware scaling test image).",
+    "1680": "Logical 368 is the frame of every interactive split-screen window in Nmg, Nmn and Nwm, not only Position.",
+    "1151, 1150": "Logical 309/310 are the title and close buttons of those split-screen windows. The pressed plate 1721 (logical 311) is unchanged, so pressing still shows the old v8 look.",
+    "1001": "Also the drop-down arrow in setting lists (logical 1345, 1346, 1347; many car, sound, phone and navigation setup views).",
+    "1002": "Logical 1336 is the general close icon: about 70 views (popups, media, phone, web, messages) get the round close button.",
+    "310, 311, 312, 313": "Also the premium GPS icons (logical 2542-2545, view Ni); latitude and longitude also in view Nmihm.",
+    "1247, 1246, 1245, 135, 133, 136": "View Nmn route options only."
+  },
+  "records_detail": {
+    "133": {
+      "width": 40,
+      "height": 40,
+      "old_sha1": "0ee2423e2d8594e081f0dd8fb6b0c71ac08a395b",
+      "new_sha1": "5d64870ea81a588f3812c9d02e43e7897d7bd02a"
+    },
+    "135": {
+      "width": 40,
+      "height": 40,
+      "old_sha1": "95a29f9393ce7bdf34b9dfa54760e23a4bc98ccd",
+      "new_sha1": "324140d47f79a76aa7aa2b11e3813d0b11b67e8a"
+    },
+    "136": {
+      "width": 40,
+      "height": 40,
+      "old_sha1": "7081f85acd4d0056c90fe15cd5a638a43dc31163",
+      "new_sha1": "36ef0bb316398432c8e43e4fc483e76446c54dca"
+    },
+    "310": {
+      "width": 52,
+      "height": 52,
+      "old_sha1": "92a5ba70e9354f87d7fabbe8f11b09bee53200d1",
+      "new_sha1": "474b0025d79a3778aac997b97c218fd1e1208d7f"
+    },
+    "311": {
+      "width": 52,
+      "height": 52,
+      "old_sha1": "96b88488f10c1a67cea5db639784d277867be5c7",
+      "new_sha1": "e919197d58b341ca441051ea2a87c23fb420577a"
+    },
+    "312": {
+      "width": 52,
+      "height": 52,
+      "old_sha1": "1a04b97f7c4f898b5437ac5ff855d989a8c3c21c",
+      "new_sha1": "a080a43bc5efeec23b76264a1c11d738061ab1c2"
+    },
+    "313": {
+      "width": 52,
+      "height": 52,
+      "old_sha1": "f25110c6cb1e1d7cc7eaaf649e9c2bd7c3d088ba",
+      "new_sha1": "9469c480d4e7b8efcd5197f8209d2511a058e718"
+    },
+    "1001": {
+      "width": 78,
+      "height": 52,
+      "old_sha1": "487cbf002ba9f2e253aec2502769ad6edbdfc0c9",
+      "new_sha1": "ec86fc815825a19aea1a5bfcfd1df0754ce787c0"
+    },
+    "1002": {
+      "width": 78,
+      "height": 52,
+      "old_sha1": "e1905557eac6f7f3948dcdff4ebfad6854fefbb3",
+      "new_sha1": "81780dfb754d63a01c1230a1646cbc941894bd98"
+    },
+    "1150": {
+      "width": 71,
+      "height": 71,
+      "old_sha1": "d8da548008197cecc4888a9401d51b70dd68fcb8",
+      "new_sha1": "35eeb635291c4aed00c8abc6064c2cf5f49bef50"
+    },
+    "1151": {
+      "width": 71,
+      "height": 71,
+      "old_sha1": "07548b904196440ce452968d14897811e637b765",
+      "new_sha1": "b261d3e93a323c9dc88b4b507e19d1b99131c78d"
+    },
+    "1245": {
+      "width": 72,
+      "height": 72,
+      "old_sha1": "ae6a94a401fe8eb9f392d2a85995316c4e5846b8",
+      "new_sha1": "3cceb24563775bddec45a6f8a1186db6b42902d2"
+    },
+    "1246": {
+      "width": 72,
+      "height": 72,
+      "old_sha1": "c0101115fd43215d9066df1a4048ee0fa6e4d4ee",
+      "new_sha1": "60ff4c35ae8021bbf04d89e8b5b2b9577e0ed95d"
+    },
+    "1247": {
+      "width": 72,
+      "height": 72,
+      "old_sha1": "842fa4f742ac903674434bd246f4f4900dd68976",
+      "new_sha1": "ef071737f1c8dc06acc4822ed859524af516bf5b"
+    },
+    "1680": {
+      "width": 100,
+      "height": 160,
+      "old_sha1": "038c96d21bcff0304c0c62f864ed4d45db9b6a56",
+      "new_sha1": "1cee888ce626ec565e3aa3ce5b649b20a5280ee0"
+    },
+    "2298": {
+      "width": 800,
+      "height": 480,
+      "old_sha1": "ba10b4e103a9a310ed2d2ac70acde853c7dc7ede",
+      "new_sha1": "da929990cffb8d5a6799690dbb0d019b7781845a"
+    }
+  }
+}

@@ -1,0 +1,149 @@
+{
+  "release": "v9-d851479c5d60-splash-e5988e306d4f-install",
+  "firmware": "MHI2_ER_SKG13_P4526",
+  "mu": "1440",
+  "target": "/net/mmx/mnt/app/eso/hmi/lsd/Resources/skin3/images.mcf",
+  "candidate": {
+    "bytes": 22090820,
+    "sha1": "334dd819447a5a2378f02c3379531de36fff6222",
+    "sha256": "d851479c5d60d1cd69dc53bf9cf1988fc6780ccc4ae5d55f17cb44ec5f7b77d7"
+  },
+  "expected_v8": {
+    "sha1": "13290f1c342f73a78de0052d7fe083f72b4af1af",
+    "sha256": "664016f984e5a6636c94b6cb6a071bb8522af5cd0ee542a38eea0f1205689d6b",
+    "bytes": 22100256
+  },
+  "splash": {
+    "target": "/net/mmx/mnt/persist/var/splash.canim",
+    "expected_v8": {
+      "sha1": "4834fa384be0e2b1ff09931a3a437deae60f2075",
+      "sha256": "3812a5d6ff866d5436ed6db7ef6ecd7815a444f3bff0b47116498b2ea9aa8bc5",
+      "bytes": 142868
+    },
+    "candidate": {
+      "bytes": 142868,
+      "sha1": "4834fa384be0e2b1ff09931a3a437deae60f2075",
+      "sha256": "3812a5d6ff866d5436ed6db7ef6ecd7815a444f3bff0b47116498b2ea9aa8bc5"
+    },
+    "validation": {
+      "screen": [
+        1280,
+        640
+      ],
+      "image_count": 7,
+      "unchanged_from_v8": true,
+      "written_by_this_release": false,
+      "zlib_stream_complete": true
+    },
+    "written_by_this_release": false,
+    "installed_by": "v8 release"
+  },
+  "not_written": {
+    "navigation_images": "/net/mmx/mnt/app/navigation/resources/app/sk/eu/images.cff"
+  },
+  "default_mode": "PRECHECK",
+  "installer_included": true,
+  "release_approved": true,
+  "selected_skin3_confirmed": true,
+  "installation_enabled": true,
+  "vehicle_tested": false,
+  "independent_v8_restore_exact": true,
+  "changed_areas": {
+    "route_panel": 7,
+    "position_window": 9
+  },
+  "changed_ids": {
+    "route_panel": [
+      133,
+      135,
+      136,
+      1245,
+      1246,
+      1247,
+      2298
+    ],
+    "position_window": [
+      310,
+      311,
+      312,
+      313,
+      1001,
+      1002,
+      1150,
+      1151,
+      1680
+    ]
+  },
+  "metadata_info_provenance": "M.I.B._More-Incredible-Bash-3.6.0.zip :: M.I.B._More-Incredible-Bash-3.6.0/mod/images/SKG13_P4526/skin3/info.txt",
+  "validation": {
+    "record_count": 2345,
+    "changed_records": 16,
+    "unchanged_records": 2329,
+    "geometry_preserved": true,
+    "exact_v8_restore": true
+  },
+  "simulation": {
+    "status": "PASS",
+    "test_methods": 45,
+    "engine_invocations": 266,
+    "failures": 0,
+    "errors": 0,
+    "context": "Git for Windows POSIX shell; synthetic files; mocked QNX firmware/mount/df/ownership/faults; not QNX hardware validation",
+    "core_sha256": "e5eaea01d80918e90fcc0bac049da2ac0126ebcec68512be520d0c56a1a7b16c",
+    "launcher_sha256": "0698ed4e03fdccd9b4ffde496b17354bc9c6d525e5f5aa030f67593d8a565a8f",
+    "runner_template_sha256": "576b831263d513d1100f188bdd94b3753ff434afa9de15d30df1f743e5180166",
+    "test_source_sha256": "ede36ab5b3204a582a2c2bf5d8817b2c87b740d742bf0333dd425db2264b3d43",
+    "source_files_stable_during_suite": true,
+    "release_approved": false,
+    "vehicle_writes_performed": false
+  },
+  "source_digests": {
+    "core": "e5eaea01d80918e90fcc0bac049da2ac0126ebcec68512be520d0c56a1a7b16c",
+    "launcher": "0698ed4e03fdccd9b4ffde496b17354bc9c6d525e5f5aa030f67593d8a565a8f",
+    "entry_template": "576b831263d513d1100f188bdd94b3753ff434afa9de15d30df1f743e5180166",
+    "packager": "4ee9e2ba94fac68aa737165eccf6576bc2c8a0f22ca2fd3407c392475beb4436",
+    "tests": "ede36ab5b3204a582a2c2bf5d8817b2c87b740d742bf0333dd425db2264b3d43",
+    "test_report": "4d9a92f3e170fa2a6ada9e89c1b0fa1e17e9722699f2ec837e3ef20a528fe977",
+    "build_report": "acc6f44e83710e45cd96bef7841edfeab7ad511dd821d16f0ce9728689b99815",
+    "policy": "6e8096d43f2b4b95c4b2528110202b79ee004e086676f5d32a06671dbb4fee24",
+    "splash_candidate": "3812a5d6ff866d5436ed6db7ef6ecd7815a444f3bff0b47116498b2ea9aa8bc5",
+    "splash_v8": "3812a5d6ff866d5436ed6db7ef6ecd7815a444f3bff0b47116498b2ea9aa8bc5",
+    "canim": "5e6d3065699b9ca138b6c08ba69a441e15cfb6cffa85f112481573d4ed44f2ef",
+    "install_approval": "30f42af5ed449736cad7772a632aa0e22d061105c394d47f1ebd751cd631be24"
+  },
+  "app_required_kib": 167140,
+  "app_free_kib_last_seen": 201797,
+  "sd_required_kib": 29775,
+  "persist_required_kib": 792,
+  "device_hash_policy": "mandatory SHA1+exact size; optional skin SHA256 must match if present; PC always verifies SHA256",
+  "side_effects": {
+    "2298": "Flat fill black -> graphite (22,22,24). Also logical 91 (flying window gradient, about 15 views), 243 (push-up window gradient, about 60 views: car, media, phone, navigation, sound), 403 (subspeller gradient, 10 views) and 2859 (firmware scaling test image).",
+    "1680": "Logical 368 is the frame of every interactive split-screen window in Nmg, Nmn and Nwm, not only Position.",
+    "1151, 1150": "Logical 309/310 are the title and close buttons of those split-screen windows. The pressed plate 1721 (logical 311) is unchanged, so pressing still shows the old v8 look.",
+    "1001": "Also the drop-down arrow in setting lists (logical 1345, 1346, 1347; many car, sound, phone and navigation setup views).",
+    "1002": "Logical 1336 is the general close icon: about 70 views (popups, media, phone, web, messages) get the round close button.",
+    "310, 311, 312, 313": "Also the premium GPS icons (logical 2542-2545, view Ni); latitude and longitude also in view Nmihm.",
+    "1247, 1246, 1245, 135, 133, 136": "View Nmn route options only."
+  },
+  "open_gates": [
+    "install, rollback and restore of this release are PC-simulated only",
+    "no proven recovery if the screen or navigation fails to load or the unit does not boot; restore needs the M.I.B. menu to open",
+    "temporary files left by an interrupted run stop every later run, including RESTORE_V8, and no script removes them",
+    "no release of the start animation here: neither install nor restore writes it, and RESTORE_V8 changes the skin only"
+  ],
+  "install_approval": {
+    "candidate_sha256": "d851479c5d60d1cd69dc53bf9cf1988fc6780ccc4ae5d55f17cb44ec5f7b77d7",
+    "splash_sha256": "3812a5d6ff866d5436ed6db7ef6ecd7815a444f3bff0b47116498b2ea9aa8bc5",
+    "nav_sha256": "d096281a29b23525d4e0a8866aa6f97f2b0ecd08453ac000c72e38c21ecaa251",
+    "date": "2026-12-28",
+    "approval": "I approve the installation right now. Build a whole package so I can install it in one go, both v9 + Navigation styling update, ok?",
+    "selected_skin3_evidence": "v8 was installed into skin3 (owner's console photo: SKIN=v8 SPLASH=v8, INSTALL_COMPLETED); the post-reboot screens were not separately recorded.",
+    "precheck_evidence": "No separate v9 precheck was run in the car. The install run performs its own full precheck before any write. After being told of the shared-image side effects the owner answered: 'Yes, keep as built'. Both quotes were relayed to the packaging agent by the coordinating chat session.",
+    "nav_approval": "I approve the installation right now. Build a whole package so I can install it in one go, both v9 + Navigation styling update, ok?",
+    "nav_precheck_evidence": "No precheck of the permanent navigation installer was run in the car. It has never run on the unit. The combined run performs the navigation check before any write. Its expectation of the folder on the unit comes from the earlier navigation probe."
+  },
+  "package_directory": "neoui_build\\car_packages\\v9-d851479c5d60-splash-e5988e306d4f-install",
+  "archive": "neoui_build\\car_packages\\v9-d851479c5d60-splash-e5988e306d4f-install.zip",
+  "archive_sha256": "6481476e75bdf55a0cec4f27757aadc0ec5f4b49894a3e04923a40b39ce362d9",
+  "archive_bytes": 197775238
+}

@@ -1,7 +1,7 @@
 #!/bin/sh
 # POSIX/QNX install engine. Paths and release constants come only from run.sh.
 # This file defines functions; sourcing it performs no filesystem operation.
-emit() { echo "NeoUI_v7: $*"; }
+emit() { echo "NeoUI_v9: $*"; }
 checkpoint() { emit "$*" && sync; }
 bad() { emit "FAILED=$*"; return 1; }
 regular() { [ -f "$1" ] && [ ! -L "$1" ]; }
@@ -67,7 +67,7 @@ firmware() {
     [ "$TRAIN" = MHI2_ER_SKG13_P4526 ] && [ "$MU_VALUE" = 1440 ] || { bad 'unsupported firmware/MU'; return 1; }
 }
 # ---- start animation (persist filesystem) ----
-# Reads only. Sets SPLASH_STATE to b2 or v7; anything else fails closed.
+# Reads only. Sets SPLASH_STATE to v8 or v9; anything else fails closed.
 splash_precheck() {
     verify "$SPLASH_PAYLOAD" "$SPLASH_NEW_SHA" "$SPLASH_NEW_BYTES" || return 1
     verify "$REF_SPLASH" "$SPLASH_OLD_SHA" "$SPLASH_OLD_BYTES" || return 1
@@ -79,8 +79,8 @@ splash_precheck() {
     SPLASH_SHA=$(file_sha1 "$SPLASH") || { bad 'splash hash unavailable'; return 1; }
     SPLASH_BYTES=$(size "$SPLASH") || return 1
     SPLASH_ATTR=$(attrs "$SPLASH") || { bad 'unrecognized splash owner/mode'; return 1; }
-    if [ "$SPLASH_SHA" = "$SPLASH_OLD_SHA" ] && [ "$SPLASH_BYTES" = "$SPLASH_OLD_BYTES" ]; then SPLASH_STATE=b2
-    elif [ "$SPLASH_SHA" = "$SPLASH_NEW_SHA" ] && [ "$SPLASH_BYTES" = "$SPLASH_NEW_BYTES" ]; then SPLASH_STATE=v7
+    if [ "$SPLASH_SHA" = "$SPLASH_OLD_SHA" ] && [ "$SPLASH_BYTES" = "$SPLASH_OLD_BYTES" ]; then SPLASH_STATE=v8
+    elif [ "$SPLASH_SHA" = "$SPLASH_NEW_SHA" ] && [ "$SPLASH_BYTES" = "$SPLASH_NEW_BYTES" ]; then SPLASH_STATE=v9
     else bad "unknown splash state: SHA1=$SPLASH_SHA BYTES=$SPLASH_BYTES"; return 1; fi
     emit "SPLASH_TARGET=$SPLASH STATE=$SPLASH_STATE SHA1=$SPLASH_SHA BYTES=$SPLASH_BYTES ATTR=$SPLASH_ATTR"
     if [ -e "$SD_SPLASH_BACKUP" ] || [ -L "$SD_SPLASH_BACKUP" ]; then verify "$SD_SPLASH_BACKUP" "$SPLASH_OLD_SHA" "$SPLASH_OLD_BYTES" || return 1; fi
@@ -97,7 +97,7 @@ splash_facts() {
     emit 'PERSIST_WRITABILITY=not_tested; precheck writes nothing on the unit'
 }
 save_splash_backup() {
-    mkdir -p "$V7/backups" || return 1
+    mkdir -p "$V9/backups" || return 1
     if [ -e "$SD_SPLASH_BACKUP" ]; then
         verify "$SD_SPLASH_BACKUP" "$SPLASH_OLD_SHA" "$SPLASH_OLD_BYTES" || return 1
     else
@@ -118,7 +118,7 @@ save_splash_backup() {
 }
 # Chooses what gets written and what a rollback would put back.
 splash_prepare() {
-    verify "$SD_SPLASH_BACKUP" "$SPLASH_OLD_SHA" "$SPLASH_OLD_BYTES" || { bad 'B2 splash SD backup missing/invalid'; return 1; }
+    verify "$SD_SPLASH_BACKUP" "$SPLASH_OLD_SHA" "$SPLASH_OLD_BYTES" || { bad 'v8 splash SD backup missing/invalid'; return 1; }
     regular "$SD_SPLASH_ATTR" || { bad 'splash attribute backup missing'; return 1; }
     SAVED=$(cat "$SD_SPLASH_ATTR") || return 1
     [ "$SAVED" = "$SPLASH_ATTR" ] || { bad 'current splash owner/mode differs from saved predecessor'; return 1; }
@@ -136,7 +136,7 @@ splash_prepare() {
 splash_stage() {
     PHASE=SPLASH_STAGING
     checkpoint 'SPLASH_STAGING_BEGIN' || return 1
-    SP_ERROR_FILE="$V7/backups/persist_stage_error.txt"
+    SP_ERROR_FILE="$V9/backups/persist_stage_error.txt"
     SP_STAGE_OWNED=1
     if cp "$SP_SOURCE" "$SPLASH_STAGE" 2>"$SP_ERROR_FILE"; then
         emit 'PERSIST_STATE=writable_without_remount'
@@ -203,12 +203,12 @@ persist_ro() {
 report_state() {
     STATE_SKIN=UNKNOWN; STATE_SPLASH=UNKNOWN
     if NOW_SHA=$(file_sha1 "$IMG"); then
-        [ "$NOW_SHA" = "$OLD_SHA" ] && STATE_SKIN=v6
-        [ "$NOW_SHA" = "$NEW_SHA" ] && STATE_SKIN=v7
+        [ "$NOW_SHA" = "$OLD_SHA" ] && STATE_SKIN=v8
+        [ "$NOW_SHA" = "$NEW_SHA" ] && STATE_SKIN=v9
     fi
     if NOW_SHA=$(file_sha1 "$SPLASH"); then
-        [ "$NOW_SHA" = "$SPLASH_OLD_SHA" ] && STATE_SPLASH=b2
-        [ "$NOW_SHA" = "$SPLASH_NEW_SHA" ] && STATE_SPLASH=v7
+        [ "$NOW_SHA" = "$SPLASH_NEW_SHA" ] && STATE_SPLASH=v9
+        [ "$NOW_SHA" = "$SPLASH_OLD_SHA" ] && STATE_SPLASH=v8
     fi
     emit "FINAL_STATE SKIN=$STATE_SKIN SPLASH=$STATE_SPLASH"
 }
@@ -223,7 +223,9 @@ precheck() {
     [ -x "$SHA" ] || { bad 'SHA1 utility missing'; return 1; }
     firmware || return 1
     verify "$PAYLOAD" "$NEW_SHA" "$NEW_BYTES" || return 1
-    verify "$REF_V6" "$OLD_SHA" "$OLD_BYTES" || return 1
+    verify "$REF_V8" "$OLD_SHA" "$OLD_BYTES" || return 1
+    verify "$REF_V7" "$V7_SHA" "$V7_BYTES" || return 1
+    verify "$REF_V6" "$V6_SHA" "$V6_BYTES" || return 1
     verify "$REF_V5" "$V5_SHA" "$V5_BYTES" || return 1
     verify "$REF_V4" "$V4_SHA" "$V4_BYTES" || return 1
     verify "$REF_V3" "$V3_SHA" "$V3_BYTES" || return 1
@@ -234,22 +236,22 @@ precheck() {
     echo 'TARGET_LS_RAW:'; ls -ldn "$IMG"
     CURRENT_ATTR=$(attrs "$IMG") || { bad 'unrecognized numeric owner/mode; reject special permission bits'; return 1; }
     emit "TARGET=$IMG SHA1=$CURRENT_SHA BYTES=$CURRENT_BYTES ATTR=$CURRENT_ATTR"
-    if [ "$CURRENT_SHA" = "$OLD_SHA" ] && [ "$CURRENT_BYTES" = "$OLD_BYTES" ]; then SKIN_STATE=v6
-    elif [ "$CURRENT_SHA" = "$NEW_SHA" ] && [ "$CURRENT_BYTES" = "$NEW_BYTES" ]; then SKIN_STATE=v7
+    if [ "$CURRENT_SHA" = "$OLD_SHA" ] && [ "$CURRENT_BYTES" = "$OLD_BYTES" ]; then SKIN_STATE=v8
+    elif [ "$CURRENT_SHA" = "$NEW_SHA" ] && [ "$CURRENT_BYTES" = "$NEW_BYTES" ]; then SKIN_STATE=v9
     else SKIN_STATE=unknown; fi
-    if [ "$ACTION" = INSTALL ] && [ "$SKIN_STATE" != v6 ]; then bad 'INSTALL requires exact v6 predecessor'; return 1; fi
+    if [ "$ACTION" = INSTALL ] && [ "$SKIN_STATE" != v8 ]; then bad 'INSTALL requires exact v8 predecessor'; return 1; fi
     [ "$SKIN_STATE" != unknown ] || { bad 'unknown installed state'; return 1; }
     splash_precheck || return 1
-    if [ "$ACTION" = INSTALL ] && [ "$SPLASH_STATE" != b2 ]; then bad 'INSTALL requires the B2 start animation'; return 1; fi
-    if [ "$ACTION" = RESTORE ] && [ "$SKIN_STATE" = v6 ] && [ "$SPLASH_STATE" = b2 ]; then
-        bad 'RESTORE requires exact current v7 payload or the v7 start animation; nothing to restore'; return 1
+    if [ "$ACTION" = INSTALL ] && [ "$SPLASH_STATE" != v8 ]; then bad 'INSTALL requires the v8 start animation'; return 1; fi
+    if [ "$ACTION" = RESTORE ] && [ "$SKIN_STATE" = v8 ] && [ "$SPLASH_STATE" = v8 ]; then
+        bad 'RESTORE requires exact current v9 payload or the v9 start animation; nothing to restore'; return 1
     fi
-    for STALE in "$STAGE" "$RESTORE_STAGE" "$SD_BACKUP.partial" "$SD_V7_BACKUP.partial"; do
+    for STALE in "$STAGE" "$RESTORE_STAGE" "$SD_BACKUP.partial" "$SD_V9_BACKUP.partial"; do
         [ ! -e "$STALE" ] && [ ! -L "$STALE" ] || { bad "interrupted/unknown staging file exists; preserve and review: $STALE"; return 1; }
     done
     if [ -e "$DEV_BACKUP" ] || [ -L "$DEV_BACKUP" ]; then verify "$DEV_BACKUP" "$OLD_SHA" "$OLD_BYTES" || return 1; fi
     if [ -e "$SD_BACKUP" ] || [ -L "$SD_BACKUP" ]; then verify "$SD_BACKUP" "$OLD_SHA" "$OLD_BYTES" || return 1; fi
-    if [ -e "$SD_V7_BACKUP" ] || [ -L "$SD_V7_BACKUP" ]; then verify "$SD_V7_BACKUP" "$NEW_SHA" "$NEW_BYTES" || return 1; fi
+    if [ -e "$SD_V9_BACKUP" ] || [ -L "$SD_V9_BACKUP" ]; then verify "$SD_V9_BACKUP" "$NEW_SHA" "$NEW_BYTES" || return 1; fi
     for SPEC in "images.res:$IMAGES_RES_SHA" "viewhandler.zip:$VIEW_SHA" "ambienceColorMap.res:$AMBIENCE_SHA" "info.txt:$INFO_SHA"; do
         NAME=${SPEC%%:*}; EXPECTED=${SPEC#*:}; F="$SKIN/$NAME"
         regular "$F" || { bad "metadata absent/linked: $NAME"; return 1; }
@@ -280,17 +282,17 @@ precheck() {
     verify "$IMG" "$CURRENT_SHA" "$CURRENT_BYTES" || return 1
     LAST_ATTR=$(attrs "$IMG") || return 1
     [ "$LAST_ATTR" = "$CURRENT_ATTR" ] || { bad 'target attributes changed during precheck'; return 1; }
-    if [ "$SPLASH_STATE" = b2 ]; then save_splash_backup || return 1
-    else emit 'SPLASH_SD_BACKUP=not_made; the unit no longer holds the B2 file'; fi
+    if [ "$SPLASH_STATE" = v8 ]; then save_splash_backup || return 1
+    else emit 'SPLASH_SD_BACKUP=not_made; the unit no longer holds the v8 file'; fi
     verify "$SPLASH" "$SPLASH_SHA" "$SPLASH_BYTES" || return 1
     checkpoint 'PRECHECK_OK APPLICATION_WRITES=0' || return 1
 }
 save_sd_backup() {
-    mkdir -p "$V7/backups" || return 1
+    mkdir -p "$V9/backups" || return 1
     if [ -e "$SD_BACKUP" ] || [ -L "$SD_BACKUP" ]; then
         verify "$SD_BACKUP" "$OLD_SHA" "$OLD_BYTES" || return 1
     else
-        checkpoint 'SD_LIVE_V6_BACKUP_BEGIN' || return 1
+        checkpoint 'SD_LIVE_V8_BACKUP_BEGIN' || return 1
         cp "$IMG" "$SD_BACKUP.partial" && verify "$SD_BACKUP.partial" "$OLD_SHA" "$OLD_BYTES" || { discard "$SD_BACKUP.partial"; bad 'SD backup copy failed'; return 1; }
         mv "$SD_BACKUP.partial" "$SD_BACKUP" && sync || return 1
         verify "$SD_BACKUP" "$OLD_SHA" "$OLD_BYTES" || return 1
@@ -304,10 +306,10 @@ save_sd_backup() {
         sync || return 1
         [ "$(cat "$SD_ATTR")" = "$CURRENT_ATTR" ] || return 1
     fi
-    checkpoint 'SD_LIVE_V6_BACKUP_VERIFIED' || return 1
+    checkpoint 'SD_LIVE_V8_BACKUP_VERIFIED' || return 1
 }
 load_saved_attrs() {
-    regular "$SD_ATTR" || { bad 'live v6 attribute backup missing'; return 1; }
+    regular "$SD_ATTR" || { bad 'live v8 attribute backup missing'; return 1; }
     SAVED_ATTR=$(cat "$SD_ATTR") || return 1
     echo "$SAVED_ATTR" | awk 'NF==3 && $1~/^[0-7][0-7][0-7]$/ && $2~/^[0-9]+$/ && $3~/^[0-9]+$/ {ok=1} END{if(NR!=1||!ok)exit 1}' || return 1
     set -- $SAVED_ATTR; SAVED_MODE=$1; SAVED_UID=$2; SAVED_GID=$3
@@ -320,7 +322,7 @@ finish_ro() {
 }
 rollback() {
     RB_SOURCE=$DEV_BACKUP; RB_SHA=$OLD_SHA; RB_BYTES=$OLD_BYTES
-    [ "$ACTION" = RESTORE ] && { RB_SOURCE=$SD_V7_BACKUP; RB_SHA=$NEW_SHA; RB_BYTES=$NEW_BYTES; }
+    [ "$ACTION" = RESTORE ] && { RB_SOURCE=$SD_V9_BACKUP; RB_SHA=$NEW_SHA; RB_BYTES=$NEW_BYTES; }
     emit "ROLLBACK_BEGIN=exact_predecessor_SHA1_$RB_SHA"
     verify "$RB_SOURCE" "$RB_SHA" "$RB_BYTES" || { emit 'CRITICAL=ROLLBACK_BACKUP_INVALID'; return 1; }
     [ ! -e "$RESTORE_STAGE" ] && [ ! -L "$RESTORE_STAGE" ] || { emit 'CRITICAL=ROLLBACK_STAGE_ALREADY_EXISTS'; return 1; }
@@ -372,12 +374,12 @@ skin_prepare() {
         save_sd_backup || { bad 'SD backup/attribute inventory failed; application untouched'; return 1; }
     else
         verify "$SD_BACKUP" "$OLD_SHA" "$OLD_BYTES" || return 1
-        if [ -e "$SD_V7_BACKUP" ]; then verify "$SD_V7_BACKUP" "$NEW_SHA" "$NEW_BYTES" || return 1
+        if [ -e "$SD_V9_BACKUP" ]; then verify "$SD_V9_BACKUP" "$NEW_SHA" "$NEW_BYTES" || return 1
         else
-            cp "$IMG" "$SD_V7_BACKUP.partial" && verify "$SD_V7_BACKUP.partial" "$NEW_SHA" "$NEW_BYTES" && mv "$SD_V7_BACKUP.partial" "$SD_V7_BACKUP" && sync || { discard "$SD_V7_BACKUP.partial"; bad 'live v7 SD backup before restore failed'; return 1; }
+            cp "$IMG" "$SD_V9_BACKUP.partial" && verify "$SD_V9_BACKUP.partial" "$NEW_SHA" "$NEW_BYTES" && mv "$SD_V9_BACKUP.partial" "$SD_V9_BACKUP" && sync || { discard "$SD_V9_BACKUP.partial"; bad 'live v9 SD backup before restore failed'; return 1; }
         fi
     fi
-    load_saved_attrs || { bad 'invalid saved v6 attributes'; return 1; }
+    load_saved_attrs || { bad 'invalid saved v8 attributes'; return 1; }
     [ "$SAVED_ATTR" = "$CURRENT_ATTR" ] || { bad 'current owner/mode differs from saved predecessor'; return 1; }
     verify "$IMG" "$BEFORE_SHA" "$BEFORE_BYTES" || return 1
 }
@@ -417,9 +419,11 @@ perform_write() {
     BEFORE_SHA=$CURRENT_SHA; BEFORE_BYTES=$CURRENT_BYTES
     SKIN_CHANGE=1; SPLASH_CHANGE=1
     if [ "$ACTION" = RESTORE ]; then
-        [ "$SKIN_STATE" = v6 ] && SKIN_CHANGE=0
-        [ "$SPLASH_STATE" = b2 ] && SPLASH_CHANGE=0
+        [ "$SKIN_STATE" = v8 ] && SKIN_CHANGE=0
+        [ "$SPLASH_STATE" = v8 ] && SPLASH_CHANGE=0
     fi
+    # Same animation before and after: it is verified by precheck and never staged or renamed.
+    [ "$SPLASH_OLD_SHA" = "$SPLASH_NEW_SHA" ] && SPLASH_CHANGE=0
     emit "PLAN SKIN_CHANGE=$SKIN_CHANGE SPLASH_CHANGE=$SPLASH_CHANGE"
     if [ "$SKIN_CHANGE" = 1 ]; then skin_prepare || return 1; fi
     if [ "$SPLASH_CHANGE" = 1 ]; then splash_prepare || return 1; fi
@@ -437,13 +441,15 @@ neoui_main() {
     PHASE=PRECHECK; RW_ATTEMPTED=0; REPLACE_ATTEMPTED=0; REPLACED=0; RENAMED=0; ACTION=PRECHECK
     SPLASH_CHANGE=0; SP_STAGE_OWNED=0; SP_REPLACE_ATTEMPTED=0; SP_RENAMED=0; SP_REPLACED=0; PERSIST_RW=0
     trap interrupted 1 2 15
-    if [ -e "$V7/DIAGNOSTIC_ONLY" ]; then bad 'leftover DIAGNOSTIC_ONLY marker'; return 1; fi
-    if [ -e "$V7/INSTALL_V7_NOW" ] && [ -e "$V7/RESTORE_V6" ]; then bad 'conflicting INSTALL_V7_NOW/RESTORE_V6 markers'; return 1; fi
-    [ -e "$V7/INSTALL_V7_NOW" ] && ACTION=INSTALL
-    [ -e "$V7/RESTORE_V6" ] && ACTION=RESTORE
+    if [ -e "$V9/DIAGNOSTIC_ONLY" ]; then bad 'leftover DIAGNOSTIC_ONLY marker'; return 1; fi
+    if [ -e "$V9/INSTALL_V9_NOW" ] && [ -e "$V9/RESTORE_V8" ]; then bad 'conflicting INSTALL_V9_NOW/RESTORE_V8 markers'; return 1; fi
+    [ -e "$V9/INSTALL_V9_NOW" ] && ACTION=INSTALL
+    [ -e "$V9/RESTORE_V8" ] && ACTION=RESTORE
     emit "MODE=$ACTION RELEASE_APPROVED=$RELEASE_APPROVED"
     precheck || { emit 'END=FAILED_PRECHECK APPLICATION_WRITES=0'; return 1; }
     if [ "$ACTION" = PRECHECK ]; then emit 'END=PRECHECK_COMPLETE_NOT_INSTALL_AUTHORIZATION'; return 0; fi
+    # Set by a caller with more checks to run before the first write. It can only end a run early.
+    if [ "${NEOUI_CHECK_ONLY:-0}" = 1 ]; then emit "END=CHECK_ONLY_COMPLETE ACTION=$ACTION APPLICATION_WRITES=0"; return 0; fi
     if perform_write; then emit "END=${ACTION}_COMPLETED"; return 0; fi
     emit "END=FAILED ACTION=$ACTION PHASE=$PHASE; read exact outcome above; do not assume no change"
     return 1

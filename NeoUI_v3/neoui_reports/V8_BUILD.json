@@ -1,0 +1,217 @@
+{
+  "status": "OFFLINE BUILD; NOT PACKAGED FOR THE CAR",
+  "source_sha1": "b2ce9a695ebed7e7c1fa8578a73dfdc525f6d57f",
+  "bytes": 22100256,
+  "sha1": "13290f1c342f73a78de0052d7fe083f72b4af1af",
+  "sha256": "664016f984e5a6636c94b6cb6a071bb8522af5cd0ee542a38eea0f1205689d6b",
+  "records": 2345,
+  "changed": [
+    83,
+    183,
+    185,
+    187,
+    190,
+    192,
+    968,
+    971,
+    1113,
+    1131,
+    1134,
+    1135,
+    1371,
+    1372,
+    1374,
+    1375,
+    1712,
+    1713,
+    1714,
+    1715,
+    1716,
+    1719,
+    1888
+  ],
+  "groups": {
+    "1_list_buttons": [
+      1131,
+      1134
+    ],
+    "2_dock_highlights": [
+      1135,
+      1712,
+      1713,
+      1714,
+      1715,
+      1716,
+      1719
+    ],
+    "3_popups_and_arrows": [
+      183,
+      185,
+      187,
+      190,
+      192,
+      968,
+      971,
+      1113,
+      1371,
+      1372,
+      1374,
+      1375,
+      1888
+    ],
+    "4_scrollbar_thumb": [
+      83
+    ]
+  },
+  "restore_to_v7_exact": true,
+  "start_screen": {
+    "file": "splash_v8_neoui.canim",
+    "bytes": 142868,
+    "sha1": "4834fa384be0e2b1ff09931a3a437deae60f2075",
+    "sha256": "3812a5d6ff866d5436ed6db7ef6ecd7815a444f3bff0b47116498b2ea9aa8bc5",
+    "dog_brightness": 0.85
+  },
+  "not_changed": [
+    "Shuffle and repeat icons 952-954, 956: white masks, the car colours them lime (FF96FF00)."
+  ],
+  "records_detail": {
+    "83": {
+      "width": 25,
+      "height": 51,
+      "old_sha1": "d1b471026e6c7dce32b5add4d6dc00c7b337543e",
+      "new_sha1": "130aefd1bac994b9c8123bca3786949d2b70a8f4"
+    },
+    "183": {
+      "width": 38,
+      "height": 67,
+      "old_sha1": "ed96f1fa84864c6cb3c1ee78115910806601cb56",
+      "new_sha1": "2bab114c71308d145654dfe6b8b003c94d76a998"
+    },
+    "185": {
+      "width": 38,
+      "height": 67,
+      "old_sha1": "88be9e98d65cca86d993c167e1ed2d49248b4da0",
+      "new_sha1": "127a33743b64fe638fa7f7183ff70eda61c3c961"
+    },
+    "187": {
+      "width": 67,
+      "height": 38,
+      "old_sha1": "39c85e06c7b9f4eecf058804ee4b5d05a9895431",
+      "new_sha1": "c0de321047e79dc1946d73dabb6c6a5f6a5b3ea0"
+    },
+    "190": {
+      "width": 67,
+      "height": 38,
+      "old_sha1": "f02365ca691c0fd3438f4c49004c0ebac553849e",
+      "new_sha1": "a42b985592f5e1bea4b856244ad2b6298577ebb3"
+    },
+    "192": {
+      "width": 67,
+      "height": 38,
+      "old_sha1": "0ad7ce539dba74604ad6b48679472cbef54d9c87",
+      "new_sha1": "460975a1e6caaa8e673f1ee6463b33d9760e32a6"
+    },
+    "968": {
+      "width": 97,
+      "height": 40,
+      "old_sha1": "b2f12547faa44762b40f9ee2a39e058bdbe58cca",
+      "new_sha1": "e8cf961c9f5515f37e79c4cd90b73261b651b27f"
+    },
+    "971": {
+      "width": 97,
+      "height": 40,
+      "old_sha1": "975dc44a61c8dae2649e820edbc33fc125cd6b36",
+      "new_sha1": "8ecf88187c65332f63ac47bc05c3665a20b16679"
+    },
+    "1113": {
+      "width": 67,
+      "height": 66,
+      "old_sha1": "426dd1c853e3a2a5ed3f6ab2b8fc57babc2c5e09",
+      "new_sha1": "c1b312e0d1bdca1f890c13c9648fa9987c10a3d3"
+    },
+    "1131": {
+      "width": 50,
+      "height": 94,
+      "old_sha1": "39520b17c7855d6ea49317f6b2a270bec8e5b701",
+      "new_sha1": "5b28f782e57b578ef14ee200d7fc6dff1665d640"
+    },
+    "1134": {
+      "width": 50,
+      "height": 94,
+      "old_sha1": "f2c2932ab9e48fd8ba17462879639b19f146662f",
+      "new_sha1": "5a78fc37b2cb9658b07b8b0b04d92ec5488c3c2d"
+    },
+    "1135": {
+      "width": 50,
+      "height": 94,
+      "old_sha1": "51d02431a31438effd96323150eae026c4ec8d95",
+      "new_sha1": "b0e07b38d9a2cc0d56838696721a7326045f6618"
+    },
+    "1371": {
+      "width": 76,
+      "height": 76,
+      "old_sha1": "73f48404f7ddfb64583d69d93f3529f9c44f6973",
+      "new_sha1": "ff74ed2b1730259ba31724872a5b67cc67a99bb2"
+    },
+    "1372": {
+      "width": 76,
+      "height": 76,
+      "old_sha1": "73f48404f7ddfb64583d69d93f3529f9c44f6973",
+      "new_sha1": "ff74ed2b1730259ba31724872a5b67cc67a99bb2"
+    },
+    "1374": {
+      "width": 76,
+      "height": 76,
+      "old_sha1": "dfaeed236af34d530cc4b5c48c15c87462272ae0",
+      "new_sha1": "89b477f0da66484f3a81561e45ecae73f90860ad"
+    },
+    "1375": {
+      "width": 76,
+      "height": 76,
+      "old_sha1": "139a6e37af2147c3c68b07ab05c9f42cfb35ff30",
+      "new_sha1": "6cced15bfe949480b684fe181f824a9dcdc4efd9"
+    },
+    "1712": {
+      "width": 182,
+      "height": 92,
+      "old_sha1": "0415d3ce57bbc5005afa91b78530fd04150c8187",
+      "new_sha1": "3fe38287246766a08d4df0ce36e6ea7ba435ca33"
+    },
+    "1713": {
+      "width": 182,
+      "height": 92,
+      "old_sha1": "0415d3ce57bbc5005afa91b78530fd04150c8187",
+      "new_sha1": "3fe38287246766a08d4df0ce36e6ea7ba435ca33"
+    },
+    "1714": {
+      "width": 182,
+      "height": 92,
+      "old_sha1": "0415d3ce57bbc5005afa91b78530fd04150c8187",
+      "new_sha1": "3fe38287246766a08d4df0ce36e6ea7ba435ca33"
+    },
+    "1715": {
+      "width": 182,
+      "height": 92,
+      "old_sha1": "ba0dffb64ce2b442bd135c76eef881c98b89a07e",
+      "new_sha1": "8caf7428c80d602dc08b025a7a9e502f8ed29a37"
+    },
+    "1716": {
+      "width": 182,
+      "height": 92,
+      "old_sha1": "ba0dffb64ce2b442bd135c76eef881c98b89a07e",
+      "new_sha1": "8caf7428c80d602dc08b025a7a9e502f8ed29a37"
+    },
+    "1719": {
+      "width": 182,
+      "height": 92,
+      "old_sha1": "0415d3ce57bbc5005afa91b78530fd04150c8187",
+      "new_sha1": "3fe38287246766a08d4df0ce36e6ea7ba435ca33"
+    },
+    "1888": {
+      "width": 196,
+      "height": 196,
+      "old_sha1": "7c395f20f306e6d3ee53de48b4870f3d307bc55e",
+      "new_sha1": "aade3e89fc19875f85f47b20fdecbbc60de028f2"
+    }
+  }
+}
